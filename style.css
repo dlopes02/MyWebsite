@@ -248,6 +248,7 @@ button {
   position: relative;
   display: inline-flex;
   align-items: center;
+  gap: 10px;
   min-height: 40px;
   font-family: var(--font-display);
   font-size: 1.06rem;
@@ -256,10 +257,71 @@ button {
   transition: color 180ms ease, transform 180ms ease;
 }
 
+.logo-mark {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  filter: drop-shadow(0 0 10px rgba(76, 201, 240, 0.28));
+  transition: filter 240ms ease;
+}
+
+.logo-diamond {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border: 1.5px solid rgba(76, 201, 240, 0.85);
+  border-radius: 5px;
+  background: rgba(12, 18, 28, 0.78);
+  rotate: 45deg;
+  transition: rotate 420ms cubic-bezier(0.16, 1, 0.3, 1), border-color 240ms ease, background 240ms ease;
+}
+
+.logo-svg {
+  position: relative;
+  z-index: 1;
+}
+
+.logo-blade,
+.logo-prism,
+.logo-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
 .logo:hover,
 .logo:focus-visible {
   color: var(--accent-2);
   transform: translateY(-1px);
+}
+
+.logo:hover .logo-mark,
+.logo:focus-visible .logo-mark {
+  filter: drop-shadow(0 0 14px rgba(142, 246, 208, 0.55));
+}
+
+.logo:hover .logo-diamond,
+.logo:focus-visible .logo-diamond {
+  rotate: 135deg;
+  border-color: var(--accent-2);
+  background: rgba(142, 246, 208, 0.1);
+}
+
+.logo:hover .logo-blade,
+.logo:focus-visible .logo-blade {
+  transform: translateX(-1px);
+}
+
+.logo:hover .logo-prism,
+.logo:focus-visible .logo-prism {
+  transform: translateX(2px);
+}
+
+.logo:hover .logo-spark,
+.logo:focus-visible .logo-spark {
+  transform: rotate(90deg) scale(1.2);
 }
 
 .nav-links {

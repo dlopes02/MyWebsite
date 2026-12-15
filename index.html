@@ -25,7 +25,27 @@
 
   <header class="site-header">
     <nav class="navbar" aria-label="Navegação principal" data-i18n-attr="aria-label:nav.aria">
-      <a href="#home" class="logo">David Lopes</a>
+      <a href="#home" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <span class="logo-diamond"></span>
+          <svg class="logo-svg" viewBox="0 0 32 32" width="17" height="17" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="dlBladeGrad" x1="5" y1="4" x2="10" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="100%" stop-color="#94d8f8" />
+              </linearGradient>
+              <linearGradient id="dlPrismGrad" x1="12" y1="4" x2="27" y2="28" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4cc9f0" />
+                <stop offset="100%" stop-color="#8ef6d0" />
+              </linearGradient>
+            </defs>
+            <path class="logo-blade" d="M5 7.5L9.5 4V28L5 24.5V7.5Z" fill="url(#dlBladeGrad)" />
+            <path class="logo-prism" d="M12.5 4L27 16L12.5 28V22.4L20.3 16L12.5 9.6V4Z" fill="url(#dlPrismGrad)" />
+            <path class="logo-spark" d="M13.5 13.4L16.1 16L13.5 18.6L10.9 16L13.5 13.4Z" fill="#8ef6d0" />
+          </svg>
+        </span>
+        <span>David Lopes</span>
+      </a>
       <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-expanded="false" data-i18n-attr="aria-label:nav.menu">
         <span></span>
         <span></span>
