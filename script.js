@@ -905,6 +905,7 @@ function setupProjectTilt() {
       });
     });
 
+    const heroVisual = document.querySelector('.hero-visual');
     const portraitCard = document.querySelector('.portrait-card');
     if (portraitCard) {
       portraitCard.addEventListener('mousemove', (e) => {
@@ -914,10 +915,14 @@ function setupProjectTilt() {
         const rotateX = -(percentY * 10).toFixed(2);
         const rotateY = (percentX * 10).toFixed(2);
         portraitCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+        heroVisual?.style.setProperty('--ghost-x', `${(-percentX * 22).toFixed(1)}px`);
+        heroVisual?.style.setProperty('--ghost-y', `${(-percentY * 22).toFixed(1)}px`);
       });
 
       portraitCard.addEventListener('mouseleave', () => {
         portraitCard.style.transform = '';
+        heroVisual?.style.setProperty('--ghost-x', '0px');
+        heroVisual?.style.setProperty('--ghost-y', '0px');
       });
     }
   }
