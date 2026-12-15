@@ -357,6 +357,56 @@ function setupCursorGlow() {
   });
 }
 
+function setupCustomCursor() {
+  const dot = document.querySelector('.custom-cursor-dot');
+  const ring = document.querySelector('.custom-cursor-ring');
+  if (
+    !dot ||
+    !ring ||
+    !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return;
+  }
+
+  let initialized = false;
+  const interactiveSelector = 'a, button, .skill-card, .project-card, [role="button"]';
+
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerType === 'touch') return;
+
+    if (!initialized) {
+      initialized = true;
+      document.body.classList.add('has-custom-cursor');
+    }
+
+    const pos = `${event.clientX.toFixed(1)}px ${event.clientY.toFixed(1)}px`;
+    dot.style.translate = pos;
+    ring.style.translate = pos;
+    dot.classList.add('is-visible');
+    ring.classList.add('is-visible');
+
+    const isInteractive = Boolean(event.target.closest(interactiveSelector));
+    dot.classList.toggle('is-hover', isInteractive);
+    ring.classList.toggle('is-hover', isInteractive);
+  }, { passive: true });
+
+  document.addEventListener('pointerdown', () => {
+    dot.classList.add('is-pressed');
+    ring.classList.add('is-pressed');
+  });
+
+  document.addEventListener('pointerup', () => {
+    dot.classList.remove('is-pressed');
+    ring.classList.remove('is-pressed');
+  });
+
+  document.addEventListener('pointerleave', () => {
+    dot.classList.remove('is-visible');
+    ring.classList.remove('is-visible');
+  });
+}
+
 function setupMagneticButtons() {
   if (
     !window.matchMedia('(hover: hover)').matches ||
@@ -830,6 +880,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupActiveNav();
   setupScrollEffects();
   setupCursorGlow();
+  setupCustomCursor();
   setupMagneticButtons();
   setupRevealAnimations();
   setupImageModal();
