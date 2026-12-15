@@ -50,7 +50,7 @@
     const videoSrc = urlParams.get('src');
     const player = document.getElementById('video-player');
 
-    if (videoSrc) {
+    if (videoSrc && /^files\/[A-Za-z0-9_.-]+\.(mp4|webm|ogg)$/i.test(videoSrc)) {
       player.src = "../" + videoSrc;
       
       // Definir o volume para 10% (0.1)

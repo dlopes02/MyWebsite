@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV | David Lopes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .cv-page {
+      width: 210mm;
+      height: 297mm;
+      display: grid;
+      grid-template-columns: 71mm 1fr;
+      overflow: hidden;
+    }
+
+    /* Left Sidebar */
+    .sidebar {
+      background: #133955;
+      color: #f1f5f9;
+      padding: 13mm 7.5mm 12mm;
+      display: flex;
+      flex-direction: column;
+      gap: 7mm;
+    }
+
+    .photo-wrap {
+      width: 48mm;
+      height: 48mm;
+      margin: 0 auto 1mm;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #ffffff;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
+      background: #e2e8f0;
+    }
+
+    .photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .side-pill {
+      border: 1.5px solid #38bdf8;
+      border-radius: 999px;
+      padding: 2mm 4mm;
+      text-align: center;
+      font-size: 9pt;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 3.5mm;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3mm;
+      font-size: 8.4pt;
+      line-height: 1.35;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 2.6mm;
+      word-break: break-word;
+    }
+
+    .contact-badge {
+      flex: 0 0 6mm;
+      height: 6mm;
+      border-radius: 50%;
+      background: #0284c7;
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 7pt;
+      font-weight: 800;
+    }
+
+    .contact-list a {
+      color: #e2e8f0;
+      text-decoration: underline;
+      text-decoration-color: rgba(125, 211, 252, 0.55);
+      text-underline-offset: 2px;
+    }
+
+    .side-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 2.4mm;
+      font-size: 8.6pt;
+      line-height: 1.4;
+      color: #e2e8f0;
+      padding-left: 1mm;
+    }
+
+    .side-bullets li::before {
+      content: "•";
+      color: #38bdf8;
+      font-weight: 800;
+      margin-right: 2.2mm;
+    }
+
+    /* Main Content */
+    .main {
+      padding: 13mm 11mm 11mm 10mm;
+      display: flex;
+      flex-direction: column;
+      gap: 6.2mm;
+    }
+
+    .header {
+      padding-bottom: 4.5mm;
+      border-bottom: 2px solid #0f172a;
+    }
+
+    .header h1 {
+      font-size: 27pt;
+      font-weight: 800;
+      color: #1e293b;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+
+    .header .role {
+      margin-top: 2mm;
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #475569;
+      letter-spacing: 0.04em;
+    }
+
+    .section-title {
+      font-size: 10.5pt;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      padding-bottom: 1.8mm;
+      border-bottom: 1.4px solid #133955;
+      margin-bottom: 3.5mm;
+    }
+
+    .timeline {
+      border-left: 1.6px solid #133955;
+      padding-left: 4.5mm;
+      display: flex;
+      flex-direction: column;
+      gap: 3.6mm;
+    }
+
+    .entry {
+      position: relative;
+    }
+
+    .entry::before {
+      content: "";
+      position: absolute;
+      left: -5.9mm;
+      top: 1.4mm;
+      width: 2.4mm;
+      height: 2.4mm;
+      border-radius: 50%;
+      background: #133955;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 3mm;
+    }
+
+    .entry-title {
+      font-size: 9.2pt;
+      font-weight: 700;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    .entry-date {
+      flex-shrink: 0;
+      font-size: 8pt;
+      font-weight: 600;
+      color: #64748b;
+    }
+
+    .entry-sub {
+      font-size: 8.5pt;
+      color: #475569;
+      margin-top: 0.5mm;
+    }
+
+    .entry ul {
+      margin-top: 1.2mm;
+      padding-left: 4mm;
+      font-size: 8.5pt;
+      line-height: 1.42;
+      color: #334155;
+    }
+
+    .entry ul li + li {
+      margin-top: 0.7mm;
+    }
+
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.8mm 5mm;
+      font-size: 8.4pt;
+      line-height: 1.42;
+      color: #334155;
+    }
+
+    .tech-group strong {
+      display: block;
+      font-size: 8.6pt;
+      color: #0f172a;
+      margin-bottom: 0.6mm;
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+      font-size: 8.5pt;
+      color: #334155;
+    }
+
+    .lang-grid strong {
+      display: block;
+      font-size: 9pt;
+      color: #0f172a;
+      margin-bottom: 1.2mm;
+    }
+
+    .lang-grid ul {
+      padding-left: 4mm;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-page">
+    <aside class="sidebar">
+      <div class="photo-wrap">
+        <img src="../files/me.jpg" alt="David Lopes" />
+      </div>
+
+      <div>
+        <div class="side-pill">Morada</div>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-badge">PT</span>
+            <span>Lisboa — Loures</span>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="side-pill">Contactos</div>
+        <ul class="contact-list">
+          <li>
+            <span class="contact-badge">TEL</span>
+            <span>(+351) 966 898 553</span>
+          </li>
+          <li>
+            <span class="contact-badge">@</span>
+            <a href="mailto:davidjplopes@gmail.com">davidjplopes@gmail.com</a>
+          </li>
+          <li>
+            <span class="contact-badge">WEB</span>
+            <a href="https://dlopes02.github.io/MyWebsite/" target="_blank" rel="noreferrer">dlopes02.github.io/MyWebsite</a>
+          </li>
+          <li>
+            <span class="contact-badge">IN</span>
+            <a href="https://www.linkedin.com/in/david-lopes-774a16228/" target="_blank" rel="noreferrer">linkedin.com/in/david-lopes-774a16228</a>
+          </li>
+          <li>
+            <span class="contact-badge">GH</span>
+            <a href="https://github.com/dlopes02" target="_blank" rel="noreferrer">github.com/dlopes02</a>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="side-pill">Soft Skills</div>
+        <ul class="side-bullets">
+          <li>Organização e gestão de tempo</li>
+          <li>Criatividade</li>
+          <li>Calmo em situações stressantes</li>
+          <li>Pensamento crítico</li>
+          <li>Vontade de aprender</li>
+        </ul>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <h1>David Lopes</h1>
+        <p class="role">Front-End Developer · UI Designer · Engenheiro de Multimédia</p>
+      </header>
+
+      <section>
+        <h2 class="section-title">Experiência Profissional</h2>
+        <div class="timeline">
+          <div class="entry">
+            <div class="entry-head">
+              <div class="entry-title">Assistente de Passageiros com Mobilidade Reduzida</div>
+              <div class="entry-date">02/2023 – Atual</div>
+            </div>
+            <div class="entry-sub">Myway – Portway · Aeroporto Humberto Delgado, Lisboa</div>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head">
+              <div class="entry-title">Estágio — Modelador 3D</div>
+              <div class="entry-date">04/2022 – 08/2022</div>
+            </div>
+            <div class="entry-sub">LNEC — Laboratório Nacional de Engenharia Civil</div>
+            <ul>
+              <li>Produção e modelação de peças 3D utilizando Blender.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head">
+              <div class="entry-title">Estágio — Ajudante Informático</div>
+              <div class="entry-date">03/2019 – 06/2019</div>
+            </div>
+            <div class="entry-sub">Academia dos Saberes</div>
+            <ul>
+              <li>Diagnóstico simples de hardware e apoio técnico local.</li>
+              <li>Realização de tarefas administrativas com ferramentas Microsoft Office.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Educação e Formação</h2>
+        <div class="timeline">
+          <div class="entry">
+            <div class="entry-head">
+              <div class="entry-title">ISTEC — Licenciatura em Engenharia Multimédia</div>
+              <div class="entry-date">2025 – 2028</div>
+            </div>
+            <ul>
+              <li>Java, PHP, MySQL, HTML, CSS, JavaScript.</li>
+              <li>Blender, Unity, After Effects, Premiere Pro.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head">
+              <div class="entry-title">ISTEC — CTeSP em Desenvolvimento de Produtos Multimédia</div>
+              <div class="entry-date">2020 – 2023</div>
+            </div>
+            <ul>
+              <li>Adobe Photoshop, Illustrator, Premiere Pro, After Effects, Media Encoder, Audition, InDesign, XD.</li>
+              <li>3ds Max, Cisco Packet Tracer.</li>
+            </ul>
+          </div>
+
+          <div class="entry">
+            <div class="entry-head">
+              <div class="entry-title">Esc. Secundária ACF — Informática de Gestão</div>
+              <div class="entry-date">2017 – 2020</div>
+            </div>
+            <ul>
+              <li>C#, PHP, XAMPP, HTML5, CSS.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Competências Técnicas</h2>
+        <div class="tech-grid">
+          <div class="tech-group">
+            <strong>Desenvolvimento Web &amp; Software</strong>
+            HTML5, CSS3, JavaScript, TypeScript, React, Angular, Node.js, Java, PHP, SQL, Git.
+          </div>
+          <div class="tech-group">
+            <strong>UI/UX, Design &amp; Multimédia</strong>
+            Figma, Photoshop, Illustrator, InDesign, Premiere Pro, After Effects, Blender, Unity.
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 class="section-title">Competências Linguísticas</h2>
+        <div class="lang-grid">
+          <div>
+            <strong>Inglês</strong>
+            <ul>
+              <li>Leitura — C2 · Compreensão Oral — C1 · Escrita — C1</li>
+              <li>Produção Oral — B2 · Interação Oral — B1</li>
+            </ul>
+          </div>
+          <div>
+            <strong>Português</strong>
+            <ul>
+              <li>Nativo / Fluente</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

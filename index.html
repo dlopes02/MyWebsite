@@ -4,11 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="Portefólio de David Lopes, front-end developer, UI designer e engenheiro multimédia." data-i18n-attr="content:meta.description" />
+  <meta property="og:title" content="Portefólio | David Lopes" />
+  <meta property="og:description" content="Front-end developer, UI designer e engenheiro multimédia. Projetos de web, UI/UX, motion graphics e 3D." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://dlopes02.github.io/MyWebsite/" />
+  <meta property="og:image" content="https://dlopes02.github.io/MyWebsite/files/me.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
   <title data-i18n="meta.title">Portefólio | David Lopes</title>
   <link rel="icon" href="files/logo.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main-content" data-i18n="skip.content">Saltar para o conteúdo principal</a>
+
   <header class="site-header">
     <nav class="navbar" aria-label="Navegação principal" data-i18n-attr="aria-label:nav.aria">
       <a href="#home" class="logo">David Lopes</a>
@@ -32,13 +43,13 @@
     </nav>
   </header>
 
-  <main>
+  <main id="main-content">
     <section id="home" class="hero section reveal">
       <div class="hero-content">
         <p class="eyebrow" data-i18n="hero.eyebrow">Front-End Development / UI Design / Multimédia</p>
         <h1 data-i18n="hero.title">Olá, sou o David.</h1>
         <p class="hero-kicker" data-i18n="hero.kicker">Front-end developer e UI designer com background em Engenharia de Multimédia.</p>
-        <p class="hero-text" data-i18n="hero.text">Gosto de transformar ideias em interfaces claras, modernas e fáceis de usar, com atenção al detalhe visual e à experiência do utilizador.</p>
+        <p class="hero-text" data-i18n="hero.text">Gosto de transformar ideias em interfaces claras, modernas e fáceis de usar, com atenção ao detalhe visual e à experiência do utilizador.</p>
         <div class="hero-actions">
           <a class="button primary" href="#projetos" data-i18n="hero.projectsCta">Ver projetos</a>
           <a class="button secondary" href="#contacto" data-i18n="hero.contactCta">Contacta-me</a>
@@ -49,7 +60,7 @@
 
       <div class="hero-visual">
         <div class="portrait-card">
-          <img src="files/me.png" alt="David Lopes" />
+          <img src="files/me.jpg" alt="David Lopes" fetchpriority="high" />
           <div class="portrait-caption">
             <span data-i18n="hero.portraitLabel">Disponível para projetos criativos</span>
             <strong>Web / UI / Multimedia</strong>
@@ -66,6 +77,47 @@
       <div class="about-content">
         <p data-i18n="about.text">Sou o David Lopes, front-end developer e UI designer com formação em Engenharia de Multimédia. Gosto de criar experiências digitais claras, modernas e funcionais, juntando design visual, interação, desenvolvimento web e multimédia. Procuro projetos onde possa transformar ideias em interfaces bem estruturadas, acessíveis e fáceis de usar.</p>
       </div>
+      <div class="about-highlights">
+        <article class="highlight-card">
+          <p class="highlight-label" data-i18n="about.education.label">Formação</p>
+          <ul class="highlight-list">
+            <li>
+              <strong data-i18n="about.education.degree">Licenciatura em Engenharia Multimédia</strong>
+              <span>ISTEC · 2025 – 2028</span>
+            </li>
+            <li>
+              <strong data-i18n="about.education.ctesp">CTeSP em Desenvolvimento de Produtos Multimédia</strong>
+              <span>ISTEC · 2020 – 2023</span>
+            </li>
+          </ul>
+        </article>
+        <article class="highlight-card">
+          <p class="highlight-label" data-i18n="about.experience.label">Experiência técnica</p>
+          <ul class="highlight-list">
+            <li>
+              <strong data-i18n="about.experience.lnec">Estágio em Modelação 3D (Blender)</strong>
+              <span>LNEC · 2022</span>
+            </li>
+            <li>
+              <strong data-i18n="about.experience.it">Estágio em Informática</strong>
+              <span>Academia dos Saberes · 2019</span>
+            </li>
+          </ul>
+        </article>
+        <article class="highlight-card">
+          <p class="highlight-label" data-i18n="about.info.label">Localização &amp; Idiomas</p>
+          <ul class="highlight-list">
+            <li>
+              <strong data-i18n="about.info.location">Lisboa, Portugal</strong>
+              <span data-i18n="about.info.availability">Presencial, híbrido ou remoto</span>
+            </li>
+            <li>
+              <strong data-i18n="about.info.languages">Português &amp; Inglês</strong>
+              <span data-i18n="about.info.levels">Português (Nativo) · Inglês (C1)</span>
+            </li>
+          </ul>
+        </article>
+      </div>
     </section>
 
     <section id="skills" class="skills-section section reveal">
@@ -74,100 +126,94 @@
         <h2 data-i18n="skills.title">Skill Set</h2>
         <p class="section-intro" data-i18n="skills.intro">Ferramentas e áreas que uso para desenhar interfaces, desenvolver experiências web e criar conteúdos multimédia.</p>
       </div>
-      <div class="skill-categories" aria-label="Categorias de competências" data-i18n-attr="aria-label:skills.categoriesAria">
-        <button class="category-btn active" data-filter="all" data-i18n="skills.filter.all">Todas</button>
-        <button class="category-btn" data-filter="design" data-i18n="skills.design">Design</button>
-        <button class="category-btn" data-filter="development" data-i18n="skills.development">Development</button>
-        <button class="category-btn" data-filter="multimedia" data-i18n="skills.multimedia">Multimedia</button>
-      </div>
       <div class="skills-grid">
-        <article class="skill-card" tabindex="0" data-category="development">
-          <img src="https://skillicons.dev/icons?i=html" alt="HTML" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=html" alt="HTML" loading="lazy" />
           <span>HTML</span>
           <p class="skill-summary" data-i18n="skills.summary.html">Estrutura o conteúdo e a base semântica das páginas web.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="development">
-          <img src="https://skillicons.dev/icons?i=css" alt="CSS" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=css" alt="CSS" loading="lazy" />
           <span>CSS</span>
           <p class="skill-summary" data-i18n="skills.summary.css">Define estilos, layouts responsivos, animações e identidade visual.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="development">
-          <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" loading="lazy" />
           <span>JavaScript</span>
           <p class="skill-summary" data-i18n="skills.summary.javascript">Adiciona interação, lógica e comportamento dinâmico às interfaces.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="development">
-          <img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" loading="lazy" />
           <span>TypeScript</span>
           <p class="skill-summary" data-i18n="skills.summary.typescript">Superset de JavaScript que adiciona tipagem estática e segurança ao código.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="development">
-          <img src="https://skillicons.dev/icons?i=angular" alt="Angular" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=angular" alt="Angular" loading="lazy" />
           <span>Angular</span>
           <p class="skill-summary" data-i18n="skills.summary.angular">Framework para aplicações web estruturadas, escaláveis e reativas.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="development">
-          <img src="https://skillicons.dev/icons?i=react" alt="React" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=react" alt="React" loading="lazy" />
           <span>React</span>
           <p class="skill-summary" data-i18n="skills.summary.react">Biblioteca para construir interfaces por componentes reutilizáveis.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="development">
-          <img src="https://skillicons.dev/icons?i=nodejs" alt="Node.js" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=nodejs" alt="Node.js" loading="lazy" />
           <span>Node.js</span>
           <p class="skill-summary" data-i18n="skills.summary.nodejs">Ambiente JavaScript para criar servidores, APIs e ferramentas web.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="development">
-          <img src="https://skillicons.dev/icons?i=java" alt="Java" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=java" alt="Java" loading="lazy" />
           <span>Java</span>
           <p class="skill-summary" data-i18n="skills.summary.java">Linguagem orientada a objetos para lógica, apps e bases sólidas de programação.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="development">
-          <img src="https://skillicons.dev/icons?i=php" alt="PHP" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=php" alt="PHP" loading="lazy" />
           <span>PHP</span>
           <p class="skill-summary" data-i18n="skills.summary.php">Linguagem server-side usada para sites dinâmicos e integração com bases de dados.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="development">
-          <img class="framed-skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="SQL" />
+        <article class="skill-card" tabindex="0">
+          <img class="framed-skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="SQL" loading="lazy" />
           <span>SQL</span>
           <p class="skill-summary" data-i18n="skills.summary.sql">Consulta, organiza e relaciona dados em bases de dados relacionais.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="development">
-          <img src="https://skillicons.dev/icons?i=git" alt="Git" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=git" alt="Git" loading="lazy" />
           <span>Git</span>
           <p class="skill-summary" data-i18n="skills.summary.git">Sistema de controlo de versões para gerir e rastrear o histórico do código.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="design">
-          <img src="https://skillicons.dev/icons?i=figma" alt="Figma" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=figma" alt="Figma" loading="lazy" />
           <span>Figma</span>
           <p class="skill-summary" data-i18n="skills.summary.figma">Ferramenta de design e prototipagem colaborativa para interfaces digitais.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="design">
-          <img src="https://skillicons.dev/icons?i=ai" alt="Adobe Illustrator" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=ai" alt="Adobe Illustrator" loading="lazy" />
           <span>Adobe Illustrator</span>
           <p class="skill-summary" data-i18n="skills.summary.illustrator">Cria ilustrações vetoriais, logótipos, ícones e peças gráficas escaláveis.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="design multimedia">
-          <img src="https://skillicons.dev/icons?i=ps" alt="Adobe Photoshop" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=ps" alt="Adobe Photoshop" loading="lazy" />
           <span>Adobe Photoshop</span>
           <p class="skill-summary" data-i18n="skills.summary.photoshop">Edita imagens, composições visuais, mockups e tratamento gráfico.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="multimedia">
-          <img src="https://skillicons.dev/icons?i=pr" alt="Premiere Pro" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=pr" alt="Premiere Pro" loading="lazy" />
           <span>Premiere Pro</span>
           <p class="skill-summary" data-i18n="skills.summary.premiere">Edita vídeo, ritmo, cortes, áudio e conteúdos para formatos digitais.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="multimedia">
-          <img src="https://skillicons.dev/icons?i=ae" alt="After Effects" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=ae" alt="After Effects" loading="lazy" />
           <span>After Effects</span>
           <p class="skill-summary" data-i18n="skills.summary.afterEffects">Produz motion graphics, animações, títulos e efeitos visuais.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="multimedia design">
-          <img src="https://skillicons.dev/icons?i=blender" alt="Blender" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=blender" alt="Blender" loading="lazy" />
           <span>Blender</span>
           <p class="skill-summary" data-i18n="skills.summary.blender">Modela, ilumina, anima e renderiza projetos 3D.</p>
         </article>
-        <article class="skill-card" tabindex="0" data-category="multimedia">
-          <img src="https://skillicons.dev/icons?i=unity" alt="Unity" />
+        <article class="skill-card" tabindex="0">
+          <img src="https://skillicons.dev/icons?i=unity" alt="Unity" loading="lazy" />
           <span>Unity</span>
           <p class="skill-summary" data-i18n="skills.summary.unity">Cria experiências interativas, jogos e protótipos em tempo real.</p>
         </article>
@@ -180,59 +226,93 @@
         <h2 data-i18n="projects.title">Projetos selecionados</h2>
       </div>
 
+      <div class="project-filters" role="group" aria-label="Categorias de projetos" data-i18n-attr="aria-label:projects.categoriesAria">
+        <button class="category-btn active" type="button" data-project-filter="all" aria-pressed="true" data-i18n="projects.filter.all">Todos</button>
+        <button class="category-btn" type="button" data-project-filter="web" aria-pressed="false" data-i18n="projects.filter.web">Web</button>
+        <button class="category-btn" type="button" data-project-filter="multimedia" aria-pressed="false" data-i18n="projects.filter.multimedia">Multimédia</button>
+        <button class="category-btn" type="button" data-project-filter="design" aria-pressed="false" data-i18n="projects.filter.design">Design &amp; 3D</button>
+      </div>
+
       <div class="projects-grid">
-        <article class="project-card">
-          <div class="project-media video-container">
-            <video class="gallery-video" muted playsinline controls preload="metadata">
-              <source src="files/Final_Render_1.mp4" type="video/mp4" />
-            </video>
-            <button class="video-play" type="button" aria-label="Reproduzir vídeo" data-i18n-attr="aria-label:projects.playVideoAria"></button>
-          </div>
+        <!-- WEBSITES -->
+        <article class="project-card" data-category="web design">
+          <a class="image-button" href="https://dlopes02.github.io/NoirDetail/" target="_blank" rel="noreferrer" aria-label="Abrir noir detail" data-i18n-attr="aria-label:projects.noirDetailAria">
+            <img src="files/noir_detail.svg" alt="noir detail" loading="lazy" />
+          </a>
           <div class="project-info">
-            <h3 data-i18n="projects.final.title">Onboarding do Projeto Final</h3>
-            <p data-i18n="projects.final.text">Vídeo demonstrativo para apresentar o fluxo e a experiência do projeto final.</p>
+            <h3 data-i18n="projects.noirDetail.title">noir detail</h3>
+            <p data-i18n="projects.noirDetail.text">Website institucional para serviços de detailing premium ao domicílio. Design responsivo com foco em user experience e conversão.</p>
             <div class="tags">
-              <span data-i18n="tags.multimedia">Multimédia</span>
+              <span>Web</span>
               <span>UI/UX</span>
-              <span data-i18n="tags.video">Vídeo</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <button class="image-button" type="button" aria-label="Abrir Banner Promocional TW" data-i18n-attr="aria-label:projects.bannerAria">
-            <img src="files/ad_logo.png" alt="Banner Promocional TW" />
-          </button>
-          <div class="project-info">
-            <h3 data-i18n="projects.banner.title">Banner Promocional TW</h3>
-            <p data-i18n="projects.banner.text">Design gráfico com foco em composição, tipografia e identidade visual.</p>
-            <div class="tags">
-              <span>Photoshop</span>
-              <span>Design</span>
               <span>Branding</span>
             </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-media video-container">
-            <video class="gallery-video" muted playsinline controls preload="metadata" poster="files/logo_animado_thumb.jpg">
-              <source src="files/logo_com_som_final.mp4" type="video/mp4" />
-            </video>
-            <button class="video-play" type="button" aria-label="Reproduzir vídeo" data-i18n-attr="aria-label:projects.playVideoAria"></button>
-          </div>
-          <div class="project-info">
-            <h3 data-i18n="projects.logo.title">Logo Animado TW</h3>
-            <p data-i18n="projects.logo.text">Animação de marca para reforçar movimento e personalidade visual.</p>
-            <div class="tags">
-              <span>After Effects</span>
-              <span data-i18n="tags.animation">Animação</span>
-              <span>Branding</span>
+            <div class="project-links">
+              <a class="project-link primary" href="https://dlopes02.github.io/NoirDetail/" target="_blank" rel="noreferrer" data-i18n="projects.actions.live">Ver site ↗</a>
+              <a class="project-link" href="https://github.com/dlopes02/NoirDetail" target="_blank" rel="noreferrer" data-i18n="projects.actions.code">GitHub ↗</a>
             </div>
           </div>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="web design">
+          <a class="image-button" href="https://dlopes02.github.io/V.GRAPHIKS/" target="_blank" rel="noreferrer" aria-label="Abrir v.graphiks" data-i18n-attr="aria-label:projects.vgraphiksAria">
+            <img src="files/vgraphiks.jpg" alt="v.graphiks" loading="lazy" />
+          </a>
+          <div class="project-info">
+            <h3 data-i18n="projects.vgraphiks.title">v.graphiks</h3>
+            <p data-i18n="projects.vgraphiks.text">Website de identidade visual com foco em composição, portefólio e presença digital.</p>
+            <div class="tags">
+              <span>Web Design</span>
+              <span>Branding</span>
+              <span>UI/UX</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link primary" href="https://dlopes02.github.io/V.GRAPHIKS/" target="_blank" rel="noreferrer" data-i18n="projects.actions.live">Ver site ↗</a>
+              <a class="project-link" href="https://github.com/dlopes02/V.GRAPHIKS" target="_blank" rel="noreferrer" data-i18n="projects.actions.code">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <a class="image-button" href="https://dlopes02.github.io/Vaultex/" target="_blank" rel="noreferrer" aria-label="Abrir Vaultex" data-i18n-attr="aria-label:projects.vaultexAria">
+            <img src="files/vaultex.png" alt="Vaultex" loading="lazy" />
+          </a>
+          <div class="project-info">
+            <h3 data-i18n="projects.vaultex.title">Vaultex</h3>
+            <p data-i18n="projects.vaultex.text">Aplicação web de controlo financeiro pessoal e partilhado, com gestão de despesas, orçamentos, gráficos analíticos e modo escuro.</p>
+            <div class="tags">
+              <span>Web App</span>
+              <span>JavaScript</span>
+              <span>UI/UX</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link primary" href="https://dlopes02.github.io/Vaultex/" target="_blank" rel="noreferrer" data-i18n="projects.actions.live">Ver site ↗</a>
+              <a class="project-link" href="https://github.com/dlopes02/Vaultex" target="_blank" rel="noreferrer" data-i18n="projects.actions.code">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+          <a class="image-button" href="https://dlopes02.github.io/javadex/" target="_blank" rel="noreferrer" aria-label="Abrir Javadex" data-i18n-attr="aria-label:projects.javadexAria">
+            <img src="files/javadex.png" alt="Javadex" loading="lazy" />
+          </a>
+          <div class="project-info">
+            <h3 data-i18n="projects.javadex.title">Javadex</h3>
+            <p data-i18n="projects.javadex.text">Website temático desenvolvido para explorar interface, navegação e apresentação visual.</p>
+            <div class="tags">
+              <span>Web</span>
+              <span>UI Design</span>
+              <span>JavaScript</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link primary" href="https://dlopes02.github.io/javadex/" target="_blank" rel="noreferrer" data-i18n="projects.actions.live">Ver site ↗</a>
+              <a class="project-link" href="https://github.com/dlopes02/javadex" target="_blank" rel="noreferrer" data-i18n="projects.actions.code">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- MULTIMEDIA -->
+        <article class="project-card" data-category="multimedia">
           <div class="project-media video-container">
             <video class="gallery-video" muted playsinline controls preload="metadata" poster="files/kinetic_typo.png">
               <source src="files/Tipografia_Cinetica.mp4" type="video/mp4" />
@@ -245,12 +325,12 @@
             <div class="tags">
               <span>After Effects</span>
               <span data-i18n="tags.animation">Animação</span>
-              <span>Typography</span>
+              <span data-i18n="tags.typography">Tipografia</span>
             </div>
           </div>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="multimedia">
           <div class="project-media video-container">
             <video class="gallery-video" muted playsinline controls preload="metadata" poster="files/lower_third.png">
               <source src="files/Lower_third.mp4" type="video/mp4" />
@@ -268,52 +348,7 @@
           </div>
         </article>
 
-        <article class="project-card">
-          <a class="image-button" href="https://nashi34.github.io/javadex/" target="_blank" rel="noreferrer" aria-label="Abrir Javadex" data-i18n-attr="aria-label:projects.javadexAria">
-            <img src="files/javadex.png" alt="Javadex" />
-          </a>
-          <div class="project-info">
-            <h3 data-i18n="projects.javadex.title">Javadex</h3>
-            <p data-i18n="projects.javadex.text">Website temático desenvolvido para explorar interface, navegação e apresentação visual.</p>
-            <div class="tags">
-              <span>Web</span>
-              <span>UI Design</span>
-              <span>JavaScript</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <a class="image-button" href="https://nashi34.github.io/V.GRAPHIKS/" target="_blank" rel="noreferrer" aria-label="Abrir Vgraphiks" data-i18n-attr="aria-label:projects.vgraphiksAria">
-            <img src="files/vgraphiks.png" alt="Vgraphiks" />
-          </a>
-          <div class="project-info">
-            <h3 data-i18n="projects.vgraphiks.title">Vgraphiks</h3>
-            <p data-i18n="projects.vgraphiks.text">Website de identidade visual com foco em composição, portefólio e presença digital.</p>
-            <div class="tags">
-              <span>Web Design</span>
-              <span>Branding</span>
-              <span>UI/UX</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <button class="image-button" type="button" aria-label="Abrir Cubo Rubik 3D" data-i18n-attr="aria-label:projects.cubeAria">
-            <img src="files/cubo_rubik.jpg" alt="Cubo Rubik 3D" />
-          </button>
-          <div class="project-info">
-            <h3>Cubo Rubik 3D</h3>
-            <p data-i18n="projects.cube.text">Render 3D com materiais, luz e composição visual para apresentação.</p>
-            <div class="tags">
-              <span>3D</span>
-              <span>Render</span>
-              <span>Blender</span>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card">
+        <article class="project-card" data-category="multimedia">
           <div class="project-media video-container">
             <video class="gallery-video" muted playsinline controls preload="metadata" poster="files/mobile_ad_thumb.jpg">
               <source src="files/ad_mobile_projeto.mp4" type="video/mp4" />
@@ -331,17 +366,94 @@
           </div>
         </article>
 
-        <article class="project-card">
+        <article class="project-card" data-category="multimedia">
+          <div class="project-media video-container video-portrait">
+            <video class="gallery-video" muted playsinline controls preload="metadata" poster="files/onboarding.png">
+              <source src="files/Final_Render_1.mp4" type="video/mp4" />
+            </video>
+            <button class="video-play" type="button" aria-label="Reproduzir vídeo" data-i18n-attr="aria-label:projects.playVideoAria"></button>
+          </div>
+          <div class="project-info">
+            <h3 data-i18n="projects.final.title">Onboarding do Projeto Final</h3>
+            <p data-i18n="projects.final.text">Vídeo demonstrativo para apresentar o fluxo e a experiência do projeto final.</p>
+            <div class="tags">
+              <span data-i18n="tags.multimedia">Multimédia</span>
+              <span>UI/UX</span>
+              <span data-i18n="tags.video">Vídeo</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="multimedia">
+          <div class="project-media video-container">
+            <video class="gallery-video" muted playsinline controls preload="metadata" poster="files/logo_animado_thumb.jpg">
+              <source src="files/logo_com_som_final.mp4" type="video/mp4" />
+            </video>
+            <button class="video-play" type="button" aria-label="Reproduzir vídeo" data-i18n-attr="aria-label:projects.playVideoAria"></button>
+          </div>
+          <div class="project-info">
+            <h3 data-i18n="projects.logo.title">Logo Animado TW</h3>
+            <p data-i18n="projects.logo.text">Animação de marca para reforçar movimento e personalidade visual.</p>
+            <div class="tags">
+              <span>After Effects</span>
+              <span data-i18n="tags.animation">Animação</span>
+              <span>Branding</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- DESIGN & 3D -->
+        <article class="project-card" data-category="design">
+          <button class="image-button" type="button" aria-label="Abrir Banner Promocional TW" data-i18n-attr="aria-label:projects.bannerAria">
+            <img src="files/ad_logo.png" alt="Banner Promocional TW" loading="lazy" />
+          </button>
+          <div class="project-info">
+            <h3 data-i18n="projects.banner.title">Banner Promocional TW</h3>
+            <p data-i18n="projects.banner.text">Design gráfico com foco em composição, tipografia e identidade visual.</p>
+            <div class="tags">
+              <span>Photoshop</span>
+              <span>Design</span>
+              <span>Branding</span>
+            </div>
+            <div class="project-links">
+              <button class="project-link project-zoom-trigger" type="button" data-i18n="projects.actions.zoom">Ampliar imagem</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card" data-category="design multimedia">
+          <button class="image-button" type="button" aria-label="Abrir Cubo Rubik 3D" data-i18n-attr="aria-label:projects.cubeAria">
+            <img src="files/cubo_rubik.jpg" alt="Cubo Rubik 3D" loading="lazy" />
+          </button>
+          <div class="project-info">
+            <h3 data-i18n="projects.cube.title">Cubo Rubik 3D</h3>
+            <p data-i18n="projects.cube.text">Render 3D com materiais, luz e composição visual para apresentação.</p>
+            <div class="tags">
+              <span>3D</span>
+              <span>Render</span>
+              <span>Blender</span>
+            </div>
+            <div class="project-links">
+              <button class="project-link project-zoom-trigger" type="button" data-i18n="projects.actions.zoom">Ampliar imagem</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PDF -->
+        <article class="project-card" data-category="design">
           <a class="image-button" href="files/Brand_Book.pdf" target="_blank" rel="noreferrer" aria-label="Abrir Brand Book PDF" data-i18n-attr="aria-label:projects.brandBookAria">
-            <img src="files/brandbook.png" alt="Brand Book PDF" />
+            <img src="files/brandbook.png" alt="Brand Book PDF" loading="lazy" />
           </a>
           <div class="project-info">
-            <h3 data-i18n="projects.report.title">Relatório Técnico</h3>
-            <p data-i18n="projects.report.text">Documento completo com estrutura, identidade e decisão visual do projeto.</p>
+            <h3 data-i18n="projects.report.title">Brand Book TW</h3>
+            <p data-i18n="projects.report.text">Manual de identidade visual da marca TeamWork, incluindo variações de logótipo, espaçamento, tipografia e paleta de cores.</p>
             <div class="tags">
               <span>PDF</span>
-              <span data-i18n="tags.report">Relatório</span>
-              <span data-i18n="tags.documentation">Documentação</span>
+              <span>Branding</span>
+              <span data-i18n="tags.identity">Identidade Visual</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link primary" href="files/Brand_Book.pdf" target="_blank" rel="noreferrer" data-i18n="projects.actions.pdf">Abrir PDF ↗</a>
             </div>
           </div>
         </article>
@@ -354,14 +466,16 @@
         <h2 data-i18n="contact.title">Vamos falar?</h2>
       </div>
       <div class="contact-actions">
-        <a class="button primary" href="https://mail.google.com/mail/?view=cm&fs=1&to=davidjplopes@gmail.com" target="_blank" rel="noreferrer">davidjplopes@gmail.com</a>
+        <a class="button primary" href="mailto:davidjplopes@gmail.com">davidjplopes@gmail.com</a>
+        <button class="button secondary copy-email-btn" type="button" data-copy-email="davidjplopes@gmail.com" data-i18n="contact.copyEmail">Copiar email</button>
         <a class="button secondary" href="https://www.linkedin.com/in/david-lopes-774a16228/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="button secondary" href="https://github.com/dlopes02" target="_blank" rel="noreferrer">GitHub</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p data-i18n="footer.rights">&copy; 2025 David Lopes. Todos os direitos reservados.</p>
+    <p data-i18n="footer.rights">&copy; 2026 David Lopes. Todos os direitos reservados.</p>
   </footer>
 
   <script src="script.js"></script>

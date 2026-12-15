@@ -1,31 +1,38 @@
 # Portfolio | David Lopes
 
-O meu portfolio pessoal, criado para apresentar o meu perfil, competências e projetos na área de Front-End Development, UI Design e Multimédia.
+Portefólio pessoal criado para apresentar o meu trabalho como front-end developer, UI designer e engenheiro de multimédia.
+
+**Website online:** https://dlopes02.github.io/MyWebsite/
 
 ## Visão Geral
 
-Este portfolio é um site simples e responsivo que permite:
-- Apresentar uma breve introdução sobre mim
-- Mostrar as minhas principais skills
-- Apresentar projetos selecionados
-- Disponibilizar o meu CV para download
-- Facilitar o contacto por email e LinkedIn
-- Alternar entre português e inglês
+Este portefólio é um site estático e responsivo que inclui:
+- Introdução pessoal e acesso rápido ao CV e Portfólio em PDF
+- Secção *Sobre mim*
+- *Skill Set* interativo com descrições por tecnologia
+- Projetos selecionados com filtros por categoria (`Todos`, `Web`, `Multimédia`, `Design & 3D`)
+- Links diretos para demonstração online e código no GitHub nos projetos Web
+- Modo bilingue Português / Inglês (com preferência guardada em `localStorage`)
+- Contacto rápido por email (`mailto`), botão de copiar email, LinkedIn e GitHub
 
 ## Tecnologias
 
-- **HTML5**: estrutura do site
-- **CSS3**: estilos, layout responsivo e animações
-- **JavaScript**: interatividade, menu mobile, troca de idioma, modal de imagens e controlo de vídeos
+- **HTML5**: estrutura semântica, acessibilidade (*skip link*, `aria-pressed`, `role="dialog"`) e meta tags Open Graph
+- **CSS3**: layout responsivo, tema escuro, animações e respeito por `prefers-reduced-motion`
+- **JavaScript**: alternador de idioma PT/EN, menu mobile, navegação ativa por scroll, filtros de projetos, modal de imagem, controlo de vídeos, efeito tilt 3D e cópia rápida de email
 
 ## Estrutura do Projeto
 
 ```bash
-site/
+portfolio/
 ├── files/
-│   ├── imagens
-│   ├── videos
-│   └── documentos
+│   ├── imagens otimizadas, thumbnails e vídeos
+│   ├── Brand_Book.pdf
+│   ├── David_Lopes_CV.pdf
+│   └── David_Lopes_Portfolio.pdf
+├── portfolioPDF/
+│   ├── portfolio_pdf.html
+│   └── video.html
 ├── index.html
 ├── style.css
 ├── script.js
@@ -34,59 +41,34 @@ site/
 
 ## Como Abrir
 
-Como o projeto é um site estático, não é necessário instalar dependências.
+Não é preciso instalar dependências. O site funciona como uma página estática:
+1. Abrir `index.html` diretamente no navegador
+2. Ou servir a pasta com o Live Server do Visual Studio Code
 
-Para visualizar:
+## Projetos Destacados
 
-1. Abrir diretamente através do link `nashi34.github.io/portfolio/`
-2. Ou abrir a pasta do projeto
-3. Abrir o ficheiro `index.html` no navegador
+### Web
+- **noir detail**: website institucional para serviços de detailing premium ([Site](https://dlopes02.github.io/NoirDetail/) · [GitHub](https://github.com/dlopes02/NoirDetail))
+- **v.graphiks**: website de identidade visual e branding ([Site](https://dlopes02.github.io/V.GRAPHIKS/) · [GitHub](https://github.com/dlopes02/V.GRAPHIKS))
+- **Vaultex**: aplicação web de controlo financeiro pessoal e partilhado ([Site](https://dlopes02.github.io/Vaultex/) · [GitHub](https://github.com/dlopes02/Vaultex))
+- **Javadex**: website temático interativo em JavaScript ([Site](https://dlopes02.github.io/javadex/) · [GitHub](https://github.com/dlopes02/javadex))
 
-Também pode ser usado o Live Server do Visual Studio Code para uma experiência mais prática.
+### Multimédia, Design & 3D
+- **Tipografia Cinética**: motion graphic tipográfico em After Effects
+- **Lower Third**: grafismo animado para identificação em vídeo
+- **Projeto Mobile Ad**: vídeo promocional em formato vertical
+- **Onboarding do Projeto Final**: vídeo demonstrativo de fluxo UI/UX
+- **Logo Animado TW**: animação de marca em After Effects
+- **Banner Promocional TW**: design gráfico e composição em Photoshop
+- **Cubo Rubik 3D**: modelação, materiais e iluminação em Blender
+- **Brand Book TW**: manual de identidade visual completo em PDF
 
-## Funcionalidades
+## Contactos
 
-### Página Inicial
-- Apresentação pessoal
-- Botões para ver projetos, contactar e transferir CV
-- Imagem de perfil e resumo profissional
-
-### Sobre Mim
-- Pequena descrição do meu perfil criativo e técnico
-- Foco em desenvolvimento web, design de interfaces e multimédia
-
-### Skills
-- Creative Cloud
-- UI/UX
-- Web Design
-- Blender
-- Unity
-- Java
-- PHP
-- SQL
-- Swift
-- Office
-
-### Projetos
-- Vídeo de onboarding do projeto final
-- Banner promocional TW
-- Logo animado TW
-- Cubo Rubik 3D
-- Projeto mobile ad
-- Brand Book / relatório técnico
-
-### Contactos
-- Email
-- LinkedIn
-
-## Estado do Projeto
-
-Este projeto foi desenvolvido como portfolio pessoal e pode continuar a ser atualizado com novos projetos, melhorias visuais e novas funcionalidades.
-
-## Links
-
-- [LinkedIn](https://www.linkedin.com/in/david-lopes-774a16228/)
-- Email: `davidjplopes@gmail.com`
+- **Website:** https://dlopes02.github.io/MyWebsite/
+- **LinkedIn:** https://www.linkedin.com/in/david-lopes-774a16228/
+- **GitHub:** https://github.com/dlopes02
+- **Email:** `davidjplopes@gmail.com`
 
 ---
 

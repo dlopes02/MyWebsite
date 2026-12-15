@@ -1,5 +1,6 @@
 const translations = {
   'pt-PT': {
+    'skip.content': 'Saltar para o conteúdo principal',
     'meta.title': 'Portefólio | David Lopes',
     'meta.description': 'Portefólio de David Lopes, front-end developer, UI designer e engenheiro multimédia.',
     'nav.aria': 'Navegação principal',
@@ -24,13 +25,20 @@ const translations = {
     'about.eyebrow': 'Sobre mim',
     'about.title': 'Perfil criativo e técnico',
     'about.text': 'Sou o David Lopes, front-end developer e UI designer com formação em Engenharia de Multimédia. Gosto de criar experiências digitais claras, modernas e funcionais, juntando design visual, interação, desenvolvimento web e multimédia. Procuro projetos onde possa transformar ideias em interfaces bem estruturadas, acessíveis e fáceis de usar.',
+    'about.education.label': 'Formação',
+    'about.education.degree': 'Licenciatura em Engenharia Multimédia',
+    'about.education.ctesp': 'CTeSP em Desenvolvimento de Produtos Multimédia',
+    'about.experience.label': 'Experiência técnica',
+    'about.experience.lnec': 'Estágio em Modelação 3D (Blender)',
+    'about.experience.it': 'Estágio em Informática',
+    'about.info.label': 'Localização & Idiomas',
+    'about.info.location': 'Lisboa, Portugal',
+    'about.info.availability': 'Presencial, híbrido ou remoto',
+    'about.info.languages': 'Português & Inglês',
+    'about.info.levels': 'Português (Nativo) · Inglês (C1)',
     'skills.eyebrow': 'Stack',
     'skills.title': 'Skill Set',
     'skills.intro': 'Ferramentas e áreas que uso para desenhar interfaces, desenvolver experiências web e criar conteúdos multimédia.',
-    'skills.filter.all': 'Todas',
-    'skills.categoriesAria': 'Categorias de competências',
-    'skills.design': 'Design',
-    'skills.development': 'Desenvolvimento',
     'skills.summary.html': 'Estrutura o conteúdo e a base semântica das páginas web.',
     'skills.summary.css': 'Define estilos, layouts responsivos, animações e identidade visual.',
     'skills.summary.javascript': 'Adiciona interação, lógica e comportamento dinâmico às interfaces.',
@@ -49,15 +57,24 @@ const translations = {
     'skills.summary.afterEffects': 'Produz motion graphics, animações, títulos e efeitos visuais.',
     'skills.summary.blender': 'Modela, ilumina, anima e renderiza projetos 3D.',
     'skills.summary.unity': 'Cria experiências interativas, jogos e protótipos em tempo real.',
-    'skills.multimedia': 'Multimédia',
     'projects.eyebrow': 'Portefólio',
     'projects.title': 'Projetos selecionados',
+    'projects.categoriesAria': 'Categorias de projetos',
+    'projects.filter.all': 'Todos',
+    'projects.filter.web': 'Web',
+    'projects.filter.multimedia': 'Multimédia',
+    'projects.filter.design': 'Design & 3D',
+    'projects.actions.live': 'Ver site ↗',
+    'projects.actions.code': 'GitHub ↗',
+    'projects.actions.pdf': 'Abrir PDF ↗',
+    'projects.actions.zoom': 'Ampliar imagem',
     'projects.playVideoAria': 'Reproduzir vídeo',
     'projects.bannerAria': 'Abrir Banner Promocional TW',
     'projects.cubeAria': 'Abrir Cubo Rubik 3D',
     'projects.brandBookAria': 'Abrir Brand Book PDF',
     'projects.javadexAria': 'Abrir Javadex',
-    'projects.vgraphiksAria': 'Abrir Vgraphiks',
+    'projects.vgraphiksAria': 'Abrir v.graphiks',
+    'projects.vaultexAria': 'Abrir Vaultex',
     'projects.final.title': 'Onboarding do Projeto Final',
     'projects.final.text': 'Vídeo demonstrativo para apresentar o fluxo e a experiência do projeto final.',
     'projects.banner.title': 'Banner Promocional TW',
@@ -69,24 +86,34 @@ const translations = {
     'projects.lowerThird.text': 'Grafismo animado para identificação em vídeo, com entrada limpa e leitura rápida.',
     'projects.javadex.title': 'Javadex',
     'projects.javadex.text': 'Website temático desenvolvido para explorar interface, navegação e apresentação visual.',
-    'projects.vgraphiks.title': 'Vgraphiks',
+    'projects.vgraphiks.title': 'v.graphiks',
     'projects.vgraphiks.text': 'Website de identidade visual com foco em composição, portefólio e presença digital.',
+    'projects.vaultex.title': 'Vaultex',
+    'projects.vaultex.text': 'Aplicação web de controlo financeiro pessoal e partilhado, com gestão de despesas, orçamentos, gráficos analíticos e modo escuro.',
+    'projects.noirDetailAria': 'Abrir noir detail',
+    'projects.noirDetail.title': 'noir detail',
+    'projects.noirDetail.text': 'Website institucional para serviços de detailing premium ao domicílio. Design responsivo com foco em user experience e conversão.',
     'projects.logo.text': 'Animação de marca para reforçar movimento e personalidade visual.',
+    'projects.cube.title': 'Cubo Rubik 3D',
     'projects.cube.text': 'Render 3D com materiais, luz e composição visual para apresentação.',
     'projects.mobile.title': 'Projeto Mobile Ad',
     'projects.mobile.text': 'Formato vertical pensado para ritmo, leitura rápida e redes sociais.',
-    'projects.report.title': 'Relatório Técnico',
-    'projects.report.text': 'Documento completo com estrutura, identidade e decisão visual do projeto.',
+    'projects.report.title': 'Brand Book TW',
+    'projects.report.text': 'Manual de identidade visual da marca TeamWork, incluindo variações de logótipo, espaçamento, tipografia e paleta de cores.',
     'tags.multimedia': 'Multimédia',
     'tags.video': 'Vídeo',
     'tags.animation': 'Animação',
-    'tags.report': 'Relatório',
-    'tags.documentation': 'Documentação',
+    'tags.typography': 'Tipografia',
+    'tags.identity': 'Identidade Visual',
+    'modal.close': 'Fechar',
     'contact.eyebrow': 'Pronto a criar',
     'contact.title': 'Vamos falar?',
-    'footer.rights': '© 2025 David Lopes. Todos os direitos reservados.'
+    'contact.copyEmail': 'Copiar email',
+    'contact.copied': 'Email copiado!',
+    'footer.rights': '© 2026 David Lopes. Todos os direitos reservados.'
   },
   en: {
+    'skip.content': 'Skip to main content',
     'meta.title': 'Portfolio | David Lopes',
     'meta.description': 'Portfolio of David Lopes, front-end developer, UI designer and multimedia engineer.',
     'nav.aria': 'Main navigation',
@@ -111,14 +138,20 @@ const translations = {
     'about.eyebrow': 'About me',
     'about.title': 'Creative and technical profile',
     'about.text': 'I am David Lopes, a front-end developer and UI designer with a Multimedia Engineering background. I enjoy creating clear, modern and functional digital experiences, combining visual design, interaction, web development and multimedia. I am looking for projects where I can turn ideas into well-structured, accessible and easy-to-use interfaces.',
+    'about.education.label': 'Education',
+    'about.education.degree': 'BSc in Multimedia Engineering',
+    'about.education.ctesp': 'Higher Technical Course in Multimedia Product Development',
+    'about.experience.label': 'Technical experience',
+    'about.experience.lnec': '3D Modeling Internship (Blender)',
+    'about.experience.it': 'IT Support Internship',
+    'about.info.label': 'Location & Languages',
+    'about.info.location': 'Lisbon, Portugal',
+    'about.info.availability': 'On-site, hybrid or remote',
+    'about.info.languages': 'Portuguese & English',
+    'about.info.levels': 'Portuguese (Native) · English (C1)',
     'skills.eyebrow': 'Stack',
     'skills.title': 'Skill Set',
     'skills.intro': 'Tools and areas I use to design interfaces, develop web experiences and create multimedia content.',
-    'skills.filter.all': 'All',
-    'skills.categoriesAria': 'Skill categories',
-    'skills.design': 'Design',
-    'skills.development': 'Development',
-    'skills.multimedia': 'Multimedia',
     'skills.summary.html': 'Structures page content and semantic foundations for the web.',
     'skills.summary.css': 'Defines visual style, responsive layouts, animation and brand identity.',
     'skills.summary.javascript': 'Adds interaction, logic and dynamic behavior to interfaces.',
@@ -139,12 +172,22 @@ const translations = {
     'skills.summary.unity': 'Creates interactive experiences, games and real-time prototypes.',
     'projects.eyebrow': 'Portfolio',
     'projects.title': 'Selected projects',
+    'projects.categoriesAria': 'Project categories',
+    'projects.filter.all': 'All',
+    'projects.filter.web': 'Web',
+    'projects.filter.multimedia': 'Multimedia',
+    'projects.filter.design': 'Design & 3D',
+    'projects.actions.live': 'Live site ↗',
+    'projects.actions.code': 'GitHub ↗',
+    'projects.actions.pdf': 'Open PDF ↗',
+    'projects.actions.zoom': 'View image',
     'projects.playVideoAria': 'Play video',
     'projects.bannerAria': 'Open TW Promotional Banner',
     'projects.cubeAria': 'Open 3D Rubik Cube',
     'projects.brandBookAria': 'Open Brand Book PDF',
     'projects.javadexAria': 'Open Javadex',
-    'projects.vgraphiksAria': 'Open Vgraphiks',
+    'projects.vgraphiksAria': 'Open v.graphiks',
+    'projects.vaultexAria': 'Open Vaultex',
     'projects.final.title': 'Final Project Onboarding',
     'projects.final.text': 'Demo video presenting the flow and experience of the final project.',
     'projects.banner.title': 'TW Promotional Banner',
@@ -157,21 +200,30 @@ const translations = {
     'projects.lowerThird.text': 'Animated video graphic for identification, with a clean entrance and quick readability.',
     'projects.javadex.title': 'Javadex',
     'projects.javadex.text': 'Themed website developed to explore interface, navigation and visual presentation.',
-    'projects.vgraphiks.title': 'Vgraphiks',
+    'projects.vgraphiks.title': 'v.graphiks',
     'projects.vgraphiks.text': 'Visual identity website focused on composition, portfolio and digital presence.',
+    'projects.vaultex.title': 'Vaultex',
+    'projects.vaultex.text': 'Personal and shared financial management web app, featuring expense tracking, budgets, analytical charts and dark mode.',
+    'projects.noirDetailAria': 'Open noir detail',
+    'projects.noirDetail.title': 'noir detail',
+    'projects.noirDetail.text': 'Institutional website for premium mobile detailing services. Responsive design with a focus on user experience and conversion.',
+    'projects.cube.title': '3D Rubik’s Cube',
     'projects.cube.text': '3D render with materials, lighting and visual composition for presentation.',
     'projects.mobile.title': 'Mobile Ad Project',
     'projects.mobile.text': 'Vertical format designed for rhythm, quick reading and social media.',
-    'projects.report.title': 'Technical Report',
-    'projects.report.text': 'Complete document covering structure, identity and visual decisions for the project.',
+    'projects.report.title': 'TW Brand Book',
+    'projects.report.text': 'Visual identity manual for the TeamWork brand, covering logo variations, spacing, typography and color palette.',
     'tags.multimedia': 'Multimedia',
     'tags.video': 'Video',
     'tags.animation': 'Animation',
-    'tags.report': 'Report',
-    'tags.documentation': 'Documentation',
+    'tags.typography': 'Typography',
+    'tags.identity': 'Visual Identity',
+    'modal.close': 'Close',
     'contact.eyebrow': 'Ready to create',
     'contact.title': 'Let’s talk?',
-    'footer.rights': '© 2025 David Lopes. All rights reserved.'
+    'contact.copyEmail': 'Copy email',
+    'contact.copied': 'Email copied!',
+    'footer.rights': '© 2026 David Lopes. All rights reserved.'
   }
 };
 
@@ -221,16 +273,31 @@ function setupMenu() {
   const navLinks = document.querySelector('.nav-links');
   if (!menuToggle || !navLinks) return;
 
+  const closeMenu = () => {
+    navLinks.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+  };
+
   menuToggle.addEventListener('click', () => {
     const isOpen = navLinks.classList.toggle('active');
     menuToggle.setAttribute('aria-expanded', String(isOpen));
   });
 
   navLinks.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('active');
-      menuToggle.setAttribute('aria-expanded', 'false');
-    });
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('click', (event) => {
+    if (navLinks.classList.contains('active') && !event.target.closest('.navbar')) {
+      closeMenu();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+      closeMenu();
+      menuToggle.focus();
+    }
   });
 }
 
@@ -303,7 +370,7 @@ function setupActiveNav() {
 }
 
 function setupRevealAnimations() {
-  const items = document.querySelectorAll('.reveal, .project-card, .skill-card');
+  const items = document.querySelectorAll('.reveal, .highlight-card, .project-card, .skill-card');
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -320,30 +387,63 @@ function setupRevealAnimations() {
   });
 }
 
+function getCurrentDictionary() {
+  const lang = document.documentElement.lang;
+  return translations[lang] || translations['pt-PT'];
+}
+
 function setupImageModal() {
-  document.querySelectorAll('button.image-button img').forEach((img) => {
-    img.closest('button').addEventListener('click', () => {
-      const modal = document.createElement('div');
-      modal.className = 'modal';
-      modal.innerHTML = `
-        <button class="close" type="button" aria-label="Fechar">&times;</button>
-        <img class="modal-content" src="${img.src}" alt="${img.alt}">
-      `;
+  const openModal = (img, trigger) => {
+    if (!img) return;
+    const dictionary = getCurrentDictionary();
 
-      document.body.appendChild(modal);
+    const modal = document.createElement('div');
+    modal.className = 'modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
 
-      const closeModal = () => modal.remove();
-      modal.querySelector('.close').addEventListener('click', closeModal);
-      modal.addEventListener('click', (event) => {
-        if (event.target === modal) closeModal();
-      });
-      document.addEventListener('keydown', function closeOnEscape(event) {
-        if (event.key === 'Escape') {
-          closeModal();
-          document.removeEventListener('keydown', closeOnEscape);
-        }
-      });
+    const closeBtn = document.createElement('button');
+    closeBtn.className = 'close';
+    closeBtn.type = 'button';
+    closeBtn.setAttribute('aria-label', dictionary['modal.close']);
+    closeBtn.innerHTML = '&times;';
+
+    const modalImg = document.createElement('img');
+    modalImg.className = 'modal-content';
+    modalImg.src = img.src;
+    modalImg.alt = img.alt;
+
+    modal.append(closeBtn, modalImg);
+    document.body.appendChild(modal);
+    closeBtn.focus();
+
+    const closeOnEscape = (event) => {
+      if (event.key === 'Escape') {
+        closeModal();
+      }
+    };
+
+    const closeModal = () => {
+      document.removeEventListener('keydown', closeOnEscape);
+      modal.remove();
+      trigger?.focus();
+    };
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) closeModal();
     });
+    document.addEventListener('keydown', closeOnEscape);
+  };
+
+  document.querySelectorAll('button.image-button').forEach((button) => {
+    const img = button.querySelector('img');
+    button.addEventListener('click', () => openModal(img, button));
+  });
+
+  document.querySelectorAll('.project-zoom-trigger').forEach((button) => {
+    const img = button.closest('.project-card')?.querySelector('button.image-button img');
+    button.addEventListener('click', () => openModal(img, button));
   });
 }
 
@@ -353,6 +453,12 @@ function setupVideos() {
   videos.forEach((video) => {
     const container = video.closest('.video-container');
     const playButton = container?.querySelector('.video-play');
+
+    video.addEventListener('loadedmetadata', () => {
+      if (video.videoHeight > video.videoWidth) {
+        container?.classList.add('video-portrait');
+      }
+    });
 
     video.volume = 0.1;
 
@@ -393,27 +499,70 @@ function setupVideos() {
   });
 }
 
-function setupSkillFilters() {
-  const buttons = document.querySelectorAll('.category-btn');
-  const cards = document.querySelectorAll('.skill-card');
+function setupProjectFilters() {
+  const buttons = document.querySelectorAll('.project-filters .category-btn');
+  const cards = document.querySelectorAll('.project-card');
   if (!buttons.length || !cards.length) return;
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
-      buttons.forEach((b) => b.classList.remove('active'));
+      buttons.forEach((b) => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      btn.setAttribute('aria-pressed', 'true');
 
-      const filter = btn.dataset.filter;
+      const filter = btn.dataset.projectFilter;
 
       cards.forEach((card) => {
         const categories = card.dataset.category ? card.dataset.category.split(' ') : [];
         if (filter === 'all' || categories.includes(filter)) {
           card.classList.remove('hidden');
+          card.classList.add('is-visible');
         } else {
+          const video = card.querySelector('video');
+          if (video && !video.paused) video.pause();
           card.classList.add('hidden');
         }
       });
     });
+  });
+}
+
+function setupCopyEmail() {
+  const button = document.querySelector('[data-copy-email]');
+  if (!button) return;
+
+  let resetTimer;
+
+  const showCopiedState = () => {
+    const dictionary = getCurrentDictionary();
+    button.textContent = dictionary['contact.copied'];
+    button.classList.add('is-copied');
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => {
+      button.textContent = getCurrentDictionary()['contact.copyEmail'];
+      button.classList.remove('is-copied');
+    }, 2200);
+  };
+
+  button.addEventListener('click', async () => {
+    const email = button.dataset.copyEmail;
+    try {
+      await navigator.clipboard.writeText(email);
+      showCopiedState();
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = email;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      textarea.remove();
+      showCopiedState();
+    }
   });
 }
 
@@ -458,6 +607,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupRevealAnimations();
   setupImageModal();
   setupVideos();
-  setupSkillFilters();
+  setupProjectFilters();
+  setupCopyEmail();
   setupProjectTilt();
 });
