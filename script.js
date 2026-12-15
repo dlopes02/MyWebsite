@@ -904,6 +904,22 @@ function setupProjectTilt() {
         card.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(1)}px`);
       });
     });
+
+    const portraitCard = document.querySelector('.portrait-card');
+    if (portraitCard) {
+      portraitCard.addEventListener('mousemove', (e) => {
+        const rect = portraitCard.getBoundingClientRect();
+        const percentX = (e.clientX - rect.left) / rect.width - 0.5;
+        const percentY = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotateX = -(percentY * 10).toFixed(2);
+        const rotateY = (percentX * 10).toFixed(2);
+        portraitCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+      });
+
+      portraitCard.addEventListener('mouseleave', () => {
+        portraitCard.style.transform = '';
+      });
+    }
   }
 }
 
