@@ -265,6 +265,113 @@ function setupLanguageToggle() {
   toggle.addEventListener('click', () => {
     const nextLanguage = document.documentElement.lang === 'en' ? 'pt-PT' : 'en';
     setLanguage(nextLanguage);
+    scrambleHeroEyebrow();
+  });
+}
+
+let scrambleFrameId = null;
+
+function scrambleHeroEyebrow() {
+  const el = document.querySelector('.hero .eyebrow');
+  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const finalText = el.textContent;
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·';
+  const duration = 560;
+  const start = performance.now();
+
+  if (scrambleFrameId) window.cancelAnimationFrame(scrambleFrameId);
+
+  const step = (now) => {
+    const progress = Math.min(1, (now - start) / duration);
+    const revealedCount = Math.floor(progress * finalText.length);
+
+    let output = '';
+    for (let i = 0; i < finalText.length; i += 1) {
+      const char = finalText[i];
+      if (char === ' ' || char === '/' || i < revealedCount) {
+        output += char;
+      } else {
+        output += chars[Math.floor(Math.random() * chars.length)];
+      }
+    }
+
+    el.textContent = output;
+
+    if (progress < 1) {
+      scrambleFrameId = window.requestAnimationFrame(step);
+    } else {
+      el.textContent = finalText;
+      scrambleFrameId = null;
+    }
+  };
+
+  scrambleFrameId = window.requestAnimationFrame(step);
+}
+
+function setupCursorGlow() {
+  const glow = document.querySelector('.cursor-glow');
+  if (
+    !glow ||
+    !window.matchMedia('(hover: hover)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return;
+  }
+
+  let targetX = window.innerWidth / 2;
+  let targetY = window.innerHeight / 2;
+  let currentX = targetX;
+  let currentY = targetY;
+  let rafId = null;
+
+  const animate = () => {
+    currentX += (targetX - currentX) * 0.1;
+    currentY += (targetY - currentY) * 0.1;
+    glow.style.transform = `translate3d(${(currentX - 140).toFixed(1)}px, ${(currentY - 140).toFixed(1)}px, 0)`;
+
+    if (Math.abs(targetX - currentX) > 0.4 || Math.abs(targetY - currentY) > 0.4) {
+      rafId = window.requestAnimationFrame(animate);
+    } else {
+      rafId = null;
+    }
+  };
+
+  document.addEventListener('pointermove', (event) => {
+    targetX = event.clientX;
+    targetY = event.clientY;
+    glow.classList.add('is-active');
+    if (!rafId) {
+      rafId = window.requestAnimationFrame(animate);
+    }
+  }, { passive: true });
+
+  document.addEventListener('pointerleave', () => {
+    glow.classList.remove('is-active');
+  });
+}
+
+function setupMagneticButtons() {
+  if (
+    !window.matchMedia('(hover: hover)').matches ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    return;
+  }
+
+  document.querySelectorAll('.hero-actions .button, .contact-actions .button').forEach((button) => {
+    button.addEventListener('mousemove', (event) => {
+      const rect = button.getBoundingClientRect();
+      const offsetX = ((event.clientX - rect.left) / rect.width - 0.5) * 10;
+      const offsetY = ((event.clientY - rect.top) / rect.height - 0.5) * 8;
+      button.style.transform = `translate3d(${offsetX.toFixed(1)}px, ${(offsetY - 2).toFixed(1)}px, 0)`;
+      button.style.transition = 'transform 110ms ease-out';
+    });
+
+    button.addEventListener('mouseleave', () => {
+      button.style.transform = '';
+      button.style.transition = 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)';
+    });
   });
 }
 
@@ -319,6 +426,10 @@ function setupActiveNav() {
         link.removeAttribute('aria-current');
       }
     });
+
+    document.querySelectorAll('.scroll-rail-dot').forEach((dot) => {
+      dot.classList.toggle('is-active', dot.dataset.section === id);
+    });
   };
 
   let isNavClickScrolling = false;
@@ -369,17 +480,109 @@ function setupActiveNav() {
   window.addEventListener('resize', updateActiveLink);
 }
 
+function setupScrollEffects() {
+  const progressBar = document.querySelector('.scroll-progress');
+  const railFill = document.querySelector('.scroll-rail-fill');
+  const hero = document.querySelector('.hero');
+  const headings = document.querySelectorAll('.section-heading h2, .contact h2');
+  const projectCards = document.querySelectorAll('.project-card');
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let ticking = false;
+
+  const updateScrollState = () => {
+    ticking = false;
+    const scrollTop = window.scrollY;
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+
+    if (progressBar) {
+      progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
+    }
+
+    if (railFill) {
+      railFill.style.transform = `scaleY(${progress.toFixed(4)})`;
+    }
+
+    if (reducedMotion) return;
+
+    // Continuous subtle parallax on the background engineering grid
+    const gridShift = -((scrollTop * 0.16) % 58);
+    root.style.setProperty('--grid-shift', `${gridShift.toFixed(2)}px`);
+
+    // Hero depth parallax
+    if (hero) {
+      const heroHeight = hero.offsetHeight || window.innerHeight;
+      const heroProgress = Math.min(1, Math.max(0, scrollTop / heroHeight));
+      hero.style.setProperty('--hero-scroll', heroProgress.toFixed(4));
+    }
+
+    // Subtle horizontal drift on section titles as they cross the viewport
+    const viewportHeight = window.innerHeight || 1;
+    headings.forEach((heading) => {
+      const rect = heading.getBoundingClientRect();
+      if (rect.bottom > -80 && rect.top < viewportHeight + 80) {
+        const centerProgress = ((rect.top + rect.height / 2) / viewportHeight) - 0.5;
+        heading.style.setProperty('--heading-shift', Math.max(-1, Math.min(1, centerProgress * 2)).toFixed(3));
+      }
+    });
+
+    // Scroll-linked focus depth & luminous top rim on project cards
+    projectCards.forEach((card) => {
+      if (card.classList.contains('hidden')) return;
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.top + rect.height / 2;
+      const distanceFromCenter = Math.abs(cardCenter - viewportHeight / 2);
+      const maxDistance = viewportHeight * 0.72;
+      const focus = Math.max(0, Math.min(1, 1 - (distanceFromCenter / maxDistance)));
+      // Smooth ease curve so center rows feel crisp and edges recede cleanly
+      const easedFocus = focus * focus * (3 - 2 * focus);
+      card.style.setProperty('--card-focus', easedFocus.toFixed(3));
+    });
+  };
+
+  const onScroll = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateScrollState);
+    }
+  };
+
+  updateScrollState();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+}
+
 function setupRevealAnimations() {
+  const staggerGroups = [
+    { selector: '.about-highlights .highlight-card', step: 80, cols: 3 },
+    { selector: '.skills-grid .skill-card', step: 45, cols: 4 },
+    { selector: '.projects-grid .project-card', step: 70, cols: 3 }
+  ];
+
+  staggerGroups.forEach(({ selector, step, cols }) => {
+    document.querySelectorAll(selector).forEach((el, index) => {
+      el.style.setProperty('--reveal-delay', `${(index % cols) * step}ms`);
+    });
+  });
+
   const items = document.querySelectorAll('.reveal, .highlight-card, .project-card, .skill-card');
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        observer.unobserve(entry.target);
+        const el = entry.target;
+        el.classList.add('is-visible');
+        observer.unobserve(el);
+
+        // Clear reveal stagger delay after entrance so hover/tilt stays instant
+        window.setTimeout(() => {
+          el.style.removeProperty('--reveal-delay');
+        }, 900);
       }
     });
-  }, { threshold: 0.14 });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
 
   items.forEach((item) => {
     item.classList.add('reveal');
@@ -514,12 +717,21 @@ function setupProjectFilters() {
       btn.setAttribute('aria-pressed', 'true');
 
       const filter = btn.dataset.projectFilter;
+      let visibleIndex = 0;
 
       cards.forEach((card) => {
         const categories = card.dataset.category ? card.dataset.category.split(' ') : [];
+        card.classList.remove('filter-enter');
+        card.style.removeProperty('animation-delay');
+
         if (filter === 'all' || categories.includes(filter)) {
           card.classList.remove('hidden');
           card.classList.add('is-visible');
+          // Trigger reflow so filter-enter replays smoothly
+          void card.offsetWidth;
+          card.style.animationDelay = `${Math.min(visibleIndex, 6) * 45}ms`;
+          card.classList.add('filter-enter');
+          visibleIndex += 1;
         } else {
           const video = card.querySelector('video');
           if (video && !video.paused) video.pause();
@@ -567,26 +779,23 @@ function setupCopyEmail() {
 }
 
 function setupProjectTilt() {
-  if (window.matchMedia('(hover: hover)').matches) {
-    const cards = document.querySelectorAll('.project-card');
+  if (window.matchMedia('(hover: hover)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const projectCards = document.querySelectorAll('.project-card');
 
-    cards.forEach((card) => {
+    projectCards.forEach((card) => {
       card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
         const x = e.clientX - rect.left;
         const y = e.clientY - rect.top;
 
-        const width = rect.width;
-        const height = rect.height;
+        card.style.setProperty('--spot-x', `${x.toFixed(1)}px`);
+        card.style.setProperty('--spot-y', `${y.toFixed(1)}px`);
 
-        const percentX = (x / width) - 0.5;
-        const percentY = (y / height) - 0.5;
+        const percentX = (x / rect.width) - 0.5;
+        const percentY = (y / rect.height) - 0.5;
 
-        const maxTiltX = 8;
-        const maxTiltY = 8;
-
-        const rotateX = -(percentY * maxTiltX).toFixed(2);
-        const rotateY = (percentX * maxTiltY).toFixed(2);
+        const rotateX = -(percentY * 8).toFixed(2);
+        const rotateY = (percentX * 8).toFixed(2);
 
         card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
         card.style.transition = 'transform 80ms ease';
@@ -597,13 +806,25 @@ function setupProjectTilt() {
         card.style.transition = 'transform 450ms cubic-bezier(0.16, 1, 0.3, 1)';
       });
     });
+
+    document.querySelectorAll('.highlight-card').forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--spot-x', `${(e.clientX - rect.left).toFixed(1)}px`);
+        card.style.setProperty('--spot-y', `${(e.clientY - rect.top).toFixed(1)}px`);
+      });
+    });
   }
 }
 
 document.addEventListener('DOMContentLoaded', () => {
   setupLanguageToggle();
+  scrambleHeroEyebrow();
   setupMenu();
   setupActiveNav();
+  setupScrollEffects();
+  setupCursorGlow();
+  setupMagneticButtons();
   setupRevealAnimations();
   setupImageModal();
   setupVideos();

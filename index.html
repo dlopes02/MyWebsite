@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="cursor-glow" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content" data-i18n="skip.content">Saltar para o conteúdo principal</a>
 
   <header class="site-header">
@@ -41,6 +42,7 @@
         <span data-i18n="language.next">EN</span>
       </button>
     </nav>
+    <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content">
@@ -478,6 +480,17 @@
   <footer class="site-footer">
     <p data-i18n="footer.rights">&copy; 2026 David Lopes. Todos os direitos reservados.</p>
   </footer>
+
+  <aside class="scroll-rail" aria-label="Progresso das secções">
+    <div class="scroll-rail-track" aria-hidden="true">
+      <span class="scroll-rail-fill"></span>
+    </div>
+    <a class="scroll-rail-dot is-active" href="#home" data-section="home"><span>01</span></a>
+    <a class="scroll-rail-dot" href="#about" data-section="about"><span>02</span></a>
+    <a class="scroll-rail-dot" href="#skills" data-section="skills"><span>03</span></a>
+    <a class="scroll-rail-dot" href="#projetos" data-section="projetos"><span>04</span></a>
+    <a class="scroll-rail-dot" href="#contacto" data-section="contacto"><span>05</span></a>
+  </aside>
 
   <script src="script.js"></script>
 </body>
