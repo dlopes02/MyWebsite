@@ -14,7 +14,7 @@
   <link rel="icon" href="files/logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -38,6 +38,12 @@
         <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
         <li><a href="#contacto" data-i18n="nav.contacts">Contactos</a></li>
       </ul>
+      <button class="cmd-trigger" type="button" aria-label="Abrir pesquisa rápida (Ctrl+K)" title="Ctrl+K" data-i18n-attr="aria-label:cmd.triggerAria" data-cmd-open>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="m20 20-3.5-3.5"></path>
+        </svg>
+      </button>
       <button class="language-toggle" type="button" aria-label="Switch to English" data-lang-toggle>
         <span data-i18n="language.current">PT</span>
         <span aria-hidden="true">/</span>
@@ -257,6 +263,47 @@
       </div>
 
       <div class="projects-grid">
+        <!-- FEATURED PROJECTS -->
+        <article class="project-card project-featured" data-category="web">
+          <a class="image-button" href="https://dlopes02.github.io/Vaultex/" target="_blank" rel="noreferrer" aria-label="Abrir Vaultex" data-i18n-attr="aria-label:projects.vaultexAria">
+            <img src="files/vaultex.png" alt="Vaultex" loading="lazy" />
+          </a>
+          <div class="project-info">
+            <span class="featured-badge" data-i18n="projects.featuredBadge">★ Projeto em destaque</span>
+            <h3 data-i18n="projects.vaultex.title">Vaultex</h3>
+            <p data-i18n="projects.vaultex.text">Aplicação web de controlo financeiro pessoal e partilhado, com gestão de despesas, orçamentos, gráficos analíticos e modo escuro.</p>
+            <div class="tags">
+              <span>Web App</span>
+              <span>JavaScript</span>
+              <span>UI/UX</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link primary" href="https://dlopes02.github.io/Vaultex/" target="_blank" rel="noreferrer" data-i18n="projects.actions.live">Ver site ↗</a>
+              <a class="project-link" href="https://github.com/dlopes02/Vaultex" target="_blank" rel="noreferrer" data-i18n="projects.actions.code">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project-card project-featured" data-category="web design">
+          <a class="image-button" href="https://dlopes02.github.io/V.GRAPHIKS/" target="_blank" rel="noreferrer" aria-label="Abrir v.graphiks" data-i18n-attr="aria-label:projects.vgraphiksAria">
+            <img src="files/vgraphiks.jpg" alt="v.graphiks" loading="lazy" />
+          </a>
+          <div class="project-info">
+            <span class="featured-badge" data-i18n="projects.featuredBadge">★ Projeto em destaque</span>
+            <h3 data-i18n="projects.vgraphiks.title">v.graphiks</h3>
+            <p data-i18n="projects.vgraphiks.text">Website de identidade visual com foco em composição, portefólio e presença digital.</p>
+            <div class="tags">
+              <span>Web Design</span>
+              <span>Branding</span>
+              <span>UI/UX</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link primary" href="https://dlopes02.github.io/V.GRAPHIKS/" target="_blank" rel="noreferrer" data-i18n="projects.actions.live">Ver site ↗</a>
+              <a class="project-link" href="https://github.com/dlopes02/V.GRAPHIKS" target="_blank" rel="noreferrer" data-i18n="projects.actions.code">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
         <!-- WEBSITES -->
         <article class="project-card" data-category="web design">
           <a class="image-button" href="https://dlopes02.github.io/NoirDetail/" target="_blank" rel="noreferrer" aria-label="Abrir noir detail" data-i18n-attr="aria-label:projects.noirDetailAria">
@@ -273,44 +320,6 @@
             <div class="project-links">
               <a class="project-link primary" href="https://dlopes02.github.io/NoirDetail/" target="_blank" rel="noreferrer" data-i18n="projects.actions.live">Ver site ↗</a>
               <a class="project-link" href="https://github.com/dlopes02/NoirDetail" target="_blank" rel="noreferrer" data-i18n="projects.actions.code">GitHub ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="web design">
-          <a class="image-button" href="https://dlopes02.github.io/V.GRAPHIKS/" target="_blank" rel="noreferrer" aria-label="Abrir v.graphiks" data-i18n-attr="aria-label:projects.vgraphiksAria">
-            <img src="files/vgraphiks.jpg" alt="v.graphiks" loading="lazy" />
-          </a>
-          <div class="project-info">
-            <h3 data-i18n="projects.vgraphiks.title">v.graphiks</h3>
-            <p data-i18n="projects.vgraphiks.text">Website de identidade visual com foco em composição, portefólio e presença digital.</p>
-            <div class="tags">
-              <span>Web Design</span>
-              <span>Branding</span>
-              <span>UI/UX</span>
-            </div>
-            <div class="project-links">
-              <a class="project-link primary" href="https://dlopes02.github.io/V.GRAPHIKS/" target="_blank" rel="noreferrer" data-i18n="projects.actions.live">Ver site ↗</a>
-              <a class="project-link" href="https://github.com/dlopes02/V.GRAPHIKS" target="_blank" rel="noreferrer" data-i18n="projects.actions.code">GitHub ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card" data-category="web">
-          <a class="image-button" href="https://dlopes02.github.io/Vaultex/" target="_blank" rel="noreferrer" aria-label="Abrir Vaultex" data-i18n-attr="aria-label:projects.vaultexAria">
-            <img src="files/vaultex.png" alt="Vaultex" loading="lazy" />
-          </a>
-          <div class="project-info">
-            <h3 data-i18n="projects.vaultex.title">Vaultex</h3>
-            <p data-i18n="projects.vaultex.text">Aplicação web de controlo financeiro pessoal e partilhado, com gestão de despesas, orçamentos, gráficos analíticos e modo escuro.</p>
-            <div class="tags">
-              <span>Web App</span>
-              <span>JavaScript</span>
-              <span>UI/UX</span>
-            </div>
-            <div class="project-links">
-              <a class="project-link primary" href="https://dlopes02.github.io/Vaultex/" target="_blank" rel="noreferrer" data-i18n="projects.actions.live">Ver site ↗</a>
-              <a class="project-link" href="https://github.com/dlopes02/Vaultex" target="_blank" rel="noreferrer" data-i18n="projects.actions.code">GitHub ↗</a>
             </div>
           </div>
         </article>
@@ -512,6 +521,22 @@
     <a class="scroll-rail-dot" href="#projetos" data-section="projetos"><span>04</span></a>
     <a class="scroll-rail-dot" href="#contacto" data-section="contacto"><span>05</span></a>
   </aside>
+
+  <div class="cmd-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Pesquisa rápida" data-i18n-attr="aria-label:cmd.dialogAria" hidden>
+    <div class="cmd-dialog">
+      <div class="cmd-input-row">
+        <span class="cmd-icon" aria-hidden="true">⌕</span>
+        <input class="cmd-input" type="text" autocomplete="off" spellcheck="false" placeholder="Pesquisar projetos, secções ou ações..." data-i18n-attr="placeholder:cmd.placeholder" />
+        <button class="cmd-esc" type="button" data-cmd-close>ESC</button>
+      </div>
+      <div class="cmd-list" role="listbox"></div>
+      <div class="cmd-footer">
+        <span class="cmd-hint"><kbd>↑↓</kbd> <span data-i18n="cmd.hintNav">Navegar</span></span>
+        <span class="cmd-hint"><kbd>↵</kbd> <span data-i18n="cmd.hintRun">Selecionar</span></span>
+        <span class="cmd-hint"><kbd>Esc</kbd> <span data-i18n="cmd.hintClose">Fechar</span></span>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>

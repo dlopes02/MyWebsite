@@ -62,6 +62,7 @@ const translations = {
     'skills.summary.unity': 'Cria experiências interativas, jogos e protótipos em tempo real.',
     'projects.eyebrow': 'Portefólio',
     'projects.title': 'Projetos selecionados',
+    'projects.featuredBadge': '★ Projeto em destaque',
     'projects.categoriesAria': 'Categorias de projetos',
     'projects.filter.all': 'Todos',
     'projects.filter.web': 'Web',
@@ -113,6 +114,22 @@ const translations = {
     'contact.title': 'Vamos falar?',
     'contact.copyEmail': 'Copiar email',
     'contact.copied': 'Email copiado!',
+    'cmd.triggerAria': 'Abrir pesquisa rápida (Ctrl+K)',
+    'cmd.dialogAria': 'Pesquisa rápida',
+    'cmd.placeholder': 'Pesquisar projetos, secções ou ações...',
+    'cmd.hintNav': 'Navegar',
+    'cmd.hintRun': 'Selecionar',
+    'cmd.hintClose': 'Fechar',
+    'cmd.empty': 'Nenhum resultado encontrado.',
+    'cmd.group.nav': 'Navegação',
+    'cmd.group.projects': 'Projetos',
+    'cmd.group.actions': 'Ações rápidas',
+    'cmd.action.cv': 'Transferir CV (PDF)',
+    'cmd.action.portfolio': 'Transferir Portfólio (PDF)',
+    'cmd.action.copyEmail': 'Copiar email (davidjplopes@gmail.com)',
+    'cmd.action.lang': 'Mudar idioma para Inglês',
+    'cmd.action.github': 'Abrir perfil GitHub',
+    'cmd.action.linkedin': 'Abrir perfil LinkedIn',
     'footer.rights': '© 2026 David Lopes. Todos os direitos reservados.'
   },
   en: {
@@ -178,6 +195,7 @@ const translations = {
     'skills.summary.unity': 'Creates interactive experiences, games and real-time prototypes.',
     'projects.eyebrow': 'Portfolio',
     'projects.title': 'Selected projects',
+    'projects.featuredBadge': '★ Featured project',
     'projects.categoriesAria': 'Project categories',
     'projects.filter.all': 'All',
     'projects.filter.web': 'Web',
@@ -229,6 +247,22 @@ const translations = {
     'contact.title': 'Let’s talk?',
     'contact.copyEmail': 'Copy email',
     'contact.copied': 'Email copied!',
+    'cmd.triggerAria': 'Open quick search (Ctrl+K)',
+    'cmd.dialogAria': 'Quick search',
+    'cmd.placeholder': 'Search projects, sections or actions...',
+    'cmd.hintNav': 'Navigate',
+    'cmd.hintRun': 'Select',
+    'cmd.hintClose': 'Close',
+    'cmd.empty': 'No results found.',
+    'cmd.group.nav': 'Navigation',
+    'cmd.group.projects': 'Projects',
+    'cmd.group.actions': 'Quick actions',
+    'cmd.action.cv': 'Download CV (PDF)',
+    'cmd.action.portfolio': 'Download Portfolio (PDF)',
+    'cmd.action.copyEmail': 'Copy email (davidjplopes@gmail.com)',
+    'cmd.action.lang': 'Switch language to Portuguese',
+    'cmd.action.github': 'Open GitHub profile',
+    'cmd.action.linkedin': 'Open LinkedIn profile',
     'footer.rights': '© 2026 David Lopes. All rights reserved.'
   }
 };
@@ -370,7 +404,7 @@ function setupCustomCursor() {
   }
 
   let initialized = false;
-  const interactiveSelector = 'a, button, .skill-card, .project-card, [role="button"]';
+  const interactiveSelector = 'a, button, .skill-card, .project-card, .cmd-item, [role="button"]';
 
   document.addEventListener('pointermove', (event) => {
     if (event.pointerType === 'touch') return;
@@ -873,6 +907,175 @@ function setupProjectTilt() {
   }
 }
 
+function setupCommandPalette() {
+  const backdrop = document.getElementById('cmd-palette');
+  const input = backdrop?.querySelector('.cmd-input');
+  const list = backdrop?.querySelector('.cmd-list');
+  const openTriggers = document.querySelectorAll('[data-cmd-open]');
+  const closeTrigger = backdrop?.querySelector('[data-cmd-close]');
+  if (!backdrop || !input || !list) return;
+
+  let activeIndex = 0;
+  let visibleCommands = [];
+  let previousFocus = null;
+
+  const normalize = (str) =>
+    str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+  const scrollToProject = (i18nTitleKey) => {
+    const allFilterBtn = document.querySelector('.project-filters [data-project-filter="all"]');
+    if (allFilterBtn && !allFilterBtn.classList.contains('active')) {
+      allFilterBtn.click();
+    }
+    const heading = document.querySelector(`.project-card [data-i18n="${i18nTitleKey}"]`);
+    heading?.closest('.project-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  };
+
+  const buildCommands = () => {
+    const d = getCurrentDictionary();
+    return [
+      { group: d['cmd.group.nav'], label: d['nav.home'], meta: '#home', keywords: 'inicio home topo top', run: () => document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' }) },
+      { group: d['cmd.group.nav'], label: d['nav.about'], meta: '#about', keywords: 'sobre about formacao istec lnec', run: () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) },
+      { group: d['cmd.group.nav'], label: d['nav.skills'], meta: '#skills', keywords: 'skills stack react angular js html css blender', run: () => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }) },
+      { group: d['cmd.group.nav'], label: d['nav.projects'], meta: '#projetos', keywords: 'projetos projects portfolio', run: () => document.getElementById('projetos')?.scrollIntoView({ behavior: 'smooth' }) },
+      { group: d['cmd.group.nav'], label: d['nav.contacts'], meta: '#contacto', keywords: 'contactos contact email', run: () => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' }) },
+
+      { group: d['cmd.group.projects'], label: 'Vaultex', meta: 'Web App ↗', keywords: 'financas finance app javascript destaque featured', run: () => window.open('https://dlopes02.github.io/Vaultex/', '_blank', 'noreferrer') },
+      { group: d['cmd.group.projects'], label: 'v.graphiks', meta: 'Web Design ↗', keywords: 'branding identidade visual destaque featured', run: () => window.open('https://dlopes02.github.io/V.GRAPHIKS/', '_blank', 'noreferrer') },
+      { group: d['cmd.group.projects'], label: 'noir detail', meta: 'Web ↗', keywords: 'detailing branding ui ux', run: () => window.open('https://dlopes02.github.io/NoirDetail/', '_blank', 'noreferrer') },
+      { group: d['cmd.group.projects'], label: 'Javadex', meta: 'Web ↗', keywords: 'java javascript estudo', run: () => window.open('https://dlopes02.github.io/javadex/', '_blank', 'noreferrer') },
+      { group: d['cmd.group.projects'], label: d['projects.kinetic.title'], meta: 'Motion', keywords: 'after effects animacao tipografia video', run: () => scrollToProject('projects.kinetic.title') },
+      { group: d['cmd.group.projects'], label: d['projects.lowerThird.title'], meta: 'Motion', keywords: 'after effects video grafismo', run: () => scrollToProject('projects.lowerThird.title') },
+      { group: d['cmd.group.projects'], label: d['projects.mobile.title'], meta: 'Video', keywords: 'mobile ad promo vertical redes sociais', run: () => scrollToProject('projects.mobile.title') },
+      { group: d['cmd.group.projects'], label: d['projects.final.title'], meta: 'UI/UX', keywords: 'onboarding projeto final video multimedia', run: () => scrollToProject('projects.final.title') },
+      { group: d['cmd.group.projects'], label: d['projects.logo.title'], meta: 'Motion', keywords: 'logo animado tw teamwork after effects branding', run: () => scrollToProject('projects.logo.title') },
+      { group: d['cmd.group.projects'], label: d['projects.banner.title'], meta: 'Design', keywords: 'banner promocional tw photoshop branding', run: () => scrollToProject('projects.banner.title') },
+      { group: d['cmd.group.projects'], label: d['projects.cube.title'], meta: '3D', keywords: 'cubo rubik 3d blender render', run: () => scrollToProject('projects.cube.title') },
+      { group: d['cmd.group.projects'], label: d['projects.report.title'], meta: 'PDF ↗', keywords: 'brand book tw teamwork identidade', run: () => window.open('files/Brand_Book.pdf', '_blank', 'noreferrer') },
+
+      { group: d['cmd.group.actions'], label: d['cmd.action.cv'], meta: 'PDF', keywords: 'cv curriculo resume download', run: () => { const a = document.createElement('a'); a.href = 'files/David_Lopes_CV.pdf'; a.download = ''; a.click(); } },
+      { group: d['cmd.group.actions'], label: d['cmd.action.portfolio'], meta: 'PDF', keywords: 'portfolio pdf download', run: () => { const a = document.createElement('a'); a.href = 'files/David_Lopes_Portfolio.pdf'; a.download = ''; a.click(); } },
+      { group: d['cmd.group.actions'], label: d['cmd.action.copyEmail'], meta: 'Email', keywords: 'copiar copy email gmail', run: () => document.querySelector('[data-copy-email]')?.click() },
+      { group: d['cmd.group.actions'], label: d['cmd.action.lang'], meta: 'PT / EN', keywords: 'idioma language portugues english', run: () => document.querySelector('[data-lang-toggle]')?.click() },
+      { group: d['cmd.group.actions'], label: d['cmd.action.github'], meta: 'GitHub ↗', keywords: 'github codigo code repo', run: () => window.open('https://github.com/dlopes02', '_blank', 'noreferrer') },
+      { group: d['cmd.group.actions'], label: d['cmd.action.linkedin'], meta: 'LinkedIn ↗', keywords: 'linkedin perfil profile', run: () => window.open('https://www.linkedin.com/in/david-lopes-774a16228/', '_blank', 'noreferrer') }
+    ];
+  };
+
+  const renderList = (query = '') => {
+    const q = normalize(query.trim());
+    const allCommands = buildCommands();
+    visibleCommands = q
+      ? allCommands.filter((cmd) => normalize(`${cmd.label} ${cmd.group} ${cmd.meta} ${cmd.keywords}`).includes(q))
+      : allCommands;
+
+    activeIndex = 0;
+    list.innerHTML = '';
+
+    if (!visibleCommands.length) {
+      const empty = document.createElement('div');
+      empty.className = 'cmd-empty';
+      empty.textContent = getCurrentDictionary()['cmd.empty'];
+      list.appendChild(empty);
+      return;
+    }
+
+    let lastGroup = null;
+    visibleCommands.forEach((cmd, idx) => {
+      if (cmd.group !== lastGroup) {
+        lastGroup = cmd.group;
+        const groupEl = document.createElement('div');
+        groupEl.className = 'cmd-group-label';
+        groupEl.textContent = cmd.group;
+        list.appendChild(groupEl);
+      }
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = idx === activeIndex ? 'cmd-item is-selected' : 'cmd-item';
+      btn.setAttribute('role', 'option');
+      btn.dataset.cmdIndex = String(idx);
+
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = cmd.label;
+      const metaSpan = document.createElement('span');
+      metaSpan.className = 'cmd-item-meta';
+      metaSpan.textContent = cmd.meta;
+
+      btn.append(labelSpan, metaSpan);
+      btn.addEventListener('mouseenter', () => updateSelection(idx));
+      btn.addEventListener('click', () => executeCommand(idx));
+      list.appendChild(btn);
+    });
+  };
+
+  const updateSelection = (nextIndex) => {
+    if (!visibleCommands.length) return;
+    activeIndex = (nextIndex + visibleCommands.length) % visibleCommands.length;
+    const buttons = list.querySelectorAll('.cmd-item');
+    buttons.forEach((btn, idx) => {
+      btn.classList.toggle('is-selected', idx === activeIndex);
+    });
+    buttons[activeIndex]?.scrollIntoView({ block: 'nearest' });
+  };
+
+  const closePalette = () => {
+    backdrop.hidden = true;
+    input.value = '';
+    previousFocus?.focus();
+  };
+
+  const openPalette = () => {
+    previousFocus = document.activeElement;
+    backdrop.hidden = false;
+    renderList('');
+    input.focus();
+  };
+
+  const executeCommand = (index) => {
+    const cmd = visibleCommands[index];
+    if (!cmd) return;
+    closePalette();
+    cmd.run();
+  };
+
+  openTriggers.forEach((trigger) => trigger.addEventListener('click', openPalette));
+  closeTrigger?.addEventListener('click', closePalette);
+  backdrop.addEventListener('click', (event) => {
+    if (event.target === backdrop) closePalette();
+  });
+
+  input.addEventListener('input', () => renderList(input.value));
+
+  document.addEventListener('keydown', (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      if (backdrop.hidden) {
+        openPalette();
+      } else {
+        closePalette();
+      }
+      return;
+    }
+
+    if (backdrop.hidden) return;
+
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      closePalette();
+    } else if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      updateSelection(activeIndex + 1);
+    } else if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      updateSelection(activeIndex - 1);
+    } else if (event.key === 'Enter') {
+      event.preventDefault();
+      executeCommand(activeIndex);
+    }
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   setupLanguageToggle();
   scrambleHeroEyebrow();
@@ -888,4 +1091,5 @@ document.addEventListener('DOMContentLoaded', () => {
   setupProjectFilters();
   setupCopyEmail();
   setupProjectTilt();
+  setupCommandPalette();
 });
