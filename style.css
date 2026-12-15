@@ -429,7 +429,7 @@ button {
   position: relative;
   display: grid;
   gap: 14px;
-  width: min(100%, 420px);
+  width: min(100%, 370px);
   justify-self: end;
   translate: 0 calc(var(--hero-scroll, 0) * 34px);
   animation: portrait-flow-in 900ms 180ms cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -473,30 +473,78 @@ button {
   width: 100%;
   aspect-ratio: 4 / 5;
   object-fit: cover;
+  object-position: center 15%;
 }
 
 .portrait-caption {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
+  position: relative;
   display: grid;
-  gap: 3px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: var(--radius);
-  padding: 16px;
-  background: rgba(7, 10, 14, 0.72);
+  gap: 11px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 15px 16px;
+  background: rgba(9, 13, 19, 0.88);
   backdrop-filter: blur(18px);
 }
 
-.portrait-caption span {
-  color: var(--muted);
-  font-size: 0.95rem;
-  font-weight: 700;
+.portrait-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
 }
 
-.portrait-caption strong {
-  font-size: 1.05rem;
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--accent-2);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 0 0 rgba(142, 246, 208, 0.7);
+  animation: status-pulse 2.2s ease-out infinite;
+}
+
+.portrait-location {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.portrait-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 10px;
+}
+
+.portrait-stat {
+  display: grid;
+  gap: 2px;
+}
+
+.portrait-stat strong {
+  color: var(--text);
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.portrait-stat span {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 .section-heading {
@@ -1219,6 +1267,20 @@ a.image-button {
   }
 }
 
+@keyframes status-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(142, 246, 208, 0.65);
+  }
+
+  70% {
+    box-shadow: 0 0 0 8px rgba(142, 246, 208, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(142, 246, 208, 0);
+  }
+}
+
 @keyframes portrait-flow-in {
   from {
     opacity: 0;
@@ -1434,7 +1496,7 @@ a.image-button {
   }
 
   .portrait-card img {
-    aspect-ratio: 1 / 1.12;
+    aspect-ratio: 4 / 5;
   }
 
   .hero-actions,
