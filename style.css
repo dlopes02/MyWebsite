@@ -1134,9 +1134,7 @@ button {
   border-radius: var(--radius);
   background: var(--surface);
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.2);
-  scale: calc(0.94 + var(--card-focus, 1) * 0.06);
-  opacity: calc(0.58 + var(--card-focus, 1) * 0.42);
-  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 350ms ease, border-color 350ms ease, scale 220ms ease-out, opacity 220ms ease-out;
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 350ms ease, border-color 350ms ease;
 }
 
 .project-card::after {
@@ -1722,22 +1720,20 @@ a.image-button {
 
 .reveal {
   opacity: 0;
-  transform: translate3d(0, 28px, 0) scale(0.985);
-  filter: blur(4px);
+  transform: translate3d(0, 24px, 0);
   transition:
-    opacity 680ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    transform 720ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
-    filter 620ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  filter: blur(0);
+  transform: translate3d(0, 0, 0);
 }
 
 .project-card.reveal.is-visible {
-  opacity: calc(0.55 + var(--card-focus, 1) * 0.45);
+  opacity: calc(0.6 + var(--card-focus, 1) * 0.4);
+  transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 350ms ease, border-color 350ms ease, opacity 220ms ease-out;
 }
 
 .section-heading .eyebrow,
