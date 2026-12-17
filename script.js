@@ -975,7 +975,7 @@ function setupCommandPalette() {
       { group: d['cmd.group.nav'], label: d['nav.projects'], meta: '#projetos', keywords: 'projetos projects portfolio', run: () => document.getElementById('projetos')?.scrollIntoView({ behavior: 'smooth' }) },
       { group: d['cmd.group.nav'], label: d['nav.contacts'], meta: '#contacto', keywords: 'contactos contact email', run: () => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' }) },
 
-      { group: d['cmd.group.projects'], label: 'v.graphiks', meta: 'Web Design ↗', keywords: 'branding identidade visual destaque featured', run: () => window.open('https://dlopes02.github.io/V.GRAPHIKS/', '_blank', 'noreferrer') },
+      { group: d['cmd.group.projects'], label: 'v.graphiks', meta: 'Web Design ↗', keywords: 'branding identidade visual destaque featured', run: () => window.open('https://v-graphiks2.vercel.app/', '_blank', 'noreferrer') },
       { group: d['cmd.group.projects'], label: 'Vaultex', meta: 'Web App ↗', keywords: 'financas finance app javascript destaque featured', run: () => window.open('https://dlopes02.github.io/Vaultex/', '_blank', 'noreferrer') },
       { group: d['cmd.group.projects'], label: 'noir detail', meta: 'Web ↗', keywords: 'detailing branding ui ux', run: () => window.open('https://dlopes02.github.io/NoirDetail/', '_blank', 'noreferrer') },
       { group: d['cmd.group.projects'], label: 'ArcSight', meta: 'React · 3D ↗', keywords: 'fps sensitivity aim arena threejs typescript webgl react valorant cs2', run: () => window.open('https://dlopes02.github.io/arcsight/', '_blank', 'noreferrer') },
