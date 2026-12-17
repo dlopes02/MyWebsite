@@ -1,6 +1,6 @@
 # Portfolio | David Lopes
 
-Portefólio pessoal criado para apresentar o meu trabalho como front-end developer, UI designer e engenheiro de multimédia.
+Portefólio pessoal criado para apresentar o meu trabalho como Web & Software Developer, UI designer e engenheiro de multimédia.
 
 **Website online:** https://dlopes02.github.io/MyWebsite/
 
