@@ -1240,9 +1240,70 @@ function setupCommandPalette() {
   });
 }
 
+function setupPageLoader(onComplete) {
+  const loader = document.getElementById('site-loader');
+  if (!loader) {
+    onComplete?.();
+    return;
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    loader.remove();
+    onComplete?.();
+    return;
+  }
+
+  const barFill = loader.querySelector('.loader-bar-fill');
+  const percentEl = document.getElementById('loader-percent');
+  document.documentElement.style.overflow = 'hidden';
+
+  const minDuration = 1280;
+  const maxDuration = 1900;
+  const start = performance.now();
+  let pageLoaded = document.readyState === 'complete';
+  let finished = false;
+
+  if (!pageLoaded) {
+    window.addEventListener('load', () => {
+      pageLoaded = true;
+    }, { once: true });
+  }
+
+  const finishLoader = () => {
+    if (finished) return;
+    finished = true;
+    if (barFill) barFill.style.transform = 'scaleX(1)';
+    if (percentEl) percentEl.textContent = '100%';
+    loader.classList.add('is-leaving');
+    document.documentElement.style.overflow = '';
+    onComplete?.();
+    window.setTimeout(() => loader.remove(), 700);
+  };
+
+  const tick = (now) => {
+    if (finished) return;
+    const elapsed = now - start;
+    const raw = Math.min(1, elapsed / minDuration);
+    const eased = 1 - Math.pow(1 - raw, 3);
+    const progress = pageLoaded ? eased : Math.min(0.92, eased * 0.92);
+
+    if (barFill) barFill.style.transform = `scaleX(${progress.toFixed(4)})`;
+    if (percentEl) percentEl.textContent = `${String(Math.round(progress * 100)).padStart(2, '0')}%`;
+
+    if ((elapsed >= minDuration && pageLoaded) || elapsed >= maxDuration) {
+      finishLoader();
+      return;
+    }
+
+    window.requestAnimationFrame(tick);
+  };
+
+  window.requestAnimationFrame(tick);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   setupLanguageToggle();
-  scrambleHeroEyebrow();
+  setupPageLoader(scrambleHeroEyebrow);
   setupMenu();
   setupActiveNav();
   setupScrollEffects();

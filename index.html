@@ -16,8 +16,44 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
+  <noscript><style>.site-loader{display:none!important;}</style></noscript>
 </head>
 <body>
+  <div class="site-loader" id="site-loader" aria-hidden="true">
+    <div class="loader-curtain top"></div>
+    <div class="loader-curtain bottom"></div>
+    <div class="loader-seam"></div>
+    <div class="loader-core">
+      <div class="loader-emblem">
+        <span class="loader-corner tl"></span>
+        <span class="loader-corner tr"></span>
+        <span class="loader-corner bl"></span>
+        <span class="loader-corner br"></span>
+        <span class="loader-diamond"></span>
+        <svg class="loader-svg" viewBox="0 0 32 32" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="loaderBladeGrad" x1="5" y1="4" x2="10" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#94d8f8" />
+            </linearGradient>
+            <linearGradient id="loaderPrismGrad" x1="12" y1="4" x2="27" y2="28" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#4cc9f0" />
+              <stop offset="100%" stop-color="#8ef6d0" />
+            </linearGradient>
+          </defs>
+          <path d="M5 7.5L9.5 4V28L5 24.5V7.5Z" fill="url(#loaderBladeGrad)" />
+          <path d="M12.5 4L27 16L12.5 28V22.4L20.3 16L12.5 9.6V4Z" fill="url(#loaderPrismGrad)" />
+          <path d="M13.5 13.4L16.1 16L13.5 18.6L10.9 16L13.5 13.4Z" fill="#8ef6d0" />
+        </svg>
+      </div>
+      <div class="loader-brand">DAVID LOPES</div>
+      <div class="loader-bar"><span class="loader-bar-fill"></span></div>
+      <div class="loader-meta">
+        <span class="loader-percent" id="loader-percent">00%</span>
+      </div>
+    </div>
+  </div>
+
   <div class="cursor-glow" aria-hidden="true"></div>
   <div class="custom-cursor-ring" aria-hidden="true"></div>
   <div class="custom-cursor-dot" aria-hidden="true"></div>
