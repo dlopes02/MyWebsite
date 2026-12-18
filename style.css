@@ -1,9 +1,3 @@
-@property --border-angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-
 :root {
   --bg: #0e1116;
   --surface: rgba(20, 24, 32, 0.78);
@@ -59,8 +53,6 @@ body::before {
     linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
   background-size: 58px 58px;
   mask-image: linear-gradient(to bottom, black, transparent 88%);
-  transform: translate3d(0, var(--grid-shift, 0px), 0);
-  will-change: transform;
 }
 
 .cursor-glow {
@@ -75,11 +67,10 @@ body::before {
   opacity: 0;
   background: radial-gradient(
     circle,
-    rgba(76, 201, 240, 0.14) 0%,
-    rgba(142, 246, 208, 0.05) 38%,
-    transparent 68%
+    rgba(76, 201, 240, 0.12) 0%,
+    rgba(142, 246, 208, 0.04) 42%,
+    transparent 72%
   );
-  filter: blur(16px);
   transform: translate3d(-50%, -50%, 0);
   transition: opacity 420ms ease;
   will-change: transform, opacity;
@@ -97,7 +88,7 @@ body::before {
   z-index: 9999;
   pointer-events: none;
   opacity: 0;
-  will-change: translate, rotate, scale, width, height, opacity;
+  will-change: translate, transform, opacity;
 }
 
 .custom-cursor-dot {
@@ -117,19 +108,15 @@ body::before {
   margin: -12px 0 0 -12px;
   border: 1.5px solid rgba(76, 201, 240, 0.8);
   border-radius: 5px;
-  rotate: 45deg;
+  transform: rotate(45deg);
   background: rgba(76, 201, 240, 0.05);
   box-shadow: 0 0 16px rgba(76, 201, 240, 0.24);
   transition:
     opacity 220ms ease,
-    width 240ms cubic-bezier(0.16, 1, 0.3, 1),
-    height 240ms cubic-bezier(0.16, 1, 0.3, 1),
-    margin 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 240ms cubic-bezier(0.16, 1, 0.3, 1),
     border-radius 240ms ease,
-    rotate 320ms cubic-bezier(0.16, 1, 0.3, 1),
     border-color 200ms ease,
-    background 200ms ease,
-    scale 160ms ease;
+    background 200ms ease;
 }
 
 .custom-cursor-dot.is-visible,
@@ -138,11 +125,8 @@ body::before {
 }
 
 .custom-cursor-ring.is-hover {
-  width: 38px;
-  height: 38px;
-  margin: -19px 0 0 -19px;
-  border-radius: 8px;
-  rotate: 0deg;
+  transform: rotate(0deg) scale(1.58);
+  border-radius: 6px;
   border-color: rgba(142, 246, 208, 0.92);
   background: rgba(142, 246, 208, 0.1);
   box-shadow: 0 0 24px rgba(142, 246, 208, 0.3);
@@ -155,8 +139,12 @@ body::before {
 }
 
 .custom-cursor-ring.is-pressed {
-  scale: 0.78;
+  transform: rotate(45deg) scale(0.78);
   border-color: var(--accent-2);
+}
+
+.custom-cursor-ring.is-hover.is-pressed {
+  transform: rotate(0deg) scale(1.25);
 }
 
 .custom-cursor-dot.is-pressed {
@@ -217,8 +205,8 @@ button {
   top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--line);
-  background: rgba(14, 17, 22, 0.78);
-  backdrop-filter: blur(18px);
+  background: rgba(14, 17, 22, 0.88);
+  backdrop-filter: blur(10px);
 }
 
 .scroll-progress {
@@ -457,10 +445,9 @@ button {
   z-index: -1;
   pointer-events: none;
   background:
-    linear-gradient(115deg, transparent 18%, rgba(76, 201, 240, 0.18) 34%, transparent 52%),
-    linear-gradient(245deg, transparent 28%, rgba(142, 246, 208, 0.14) 44%, transparent 66%),
-    radial-gradient(circle at 68% 62%, rgba(255, 184, 107, 0.1), transparent 22rem);
-  filter: blur(28px);
+    radial-gradient(ellipse 55% 45% at 32% 40%, rgba(76, 201, 240, 0.14), transparent 72%),
+    radial-gradient(ellipse 55% 45% at 62% 55%, rgba(142, 246, 208, 0.11), transparent 72%),
+    radial-gradient(circle at 68% 62%, rgba(255, 184, 107, 0.08), transparent 24rem);
   opacity: 0.85;
   transform: translate3d(-5%, 0, 0) rotate(-4deg) scale(1.08);
   animation: home-aurora-flow 28s ease-in-out infinite;
@@ -476,16 +463,19 @@ button {
   margin-left: -50vw;
   z-index: -1;
   pointer-events: none;
-  opacity: 0.32;
+  opacity: 0.28;
   background:
-    linear-gradient(100deg, transparent 18%, rgba(255, 255, 255, 0.1) 22%, transparent 30%),
-    linear-gradient(130deg, transparent 42%, rgba(76, 201, 240, 0.16) 48%, transparent 58%),
-    linear-gradient(72deg, transparent 56%, rgba(142, 246, 208, 0.12) 62%, transparent 72%);
-  background-size: 220% 100%, 180% 100%, 240% 100%;
-  background-position: 130% 0, -80% 0, 120% 0;
-  filter: blur(10px);
+    linear-gradient(100deg, transparent 14%, rgba(255, 255, 255, 0.07) 22%, transparent 32%),
+    linear-gradient(130deg, transparent 38%, rgba(76, 201, 240, 0.12) 48%, transparent 60%),
+    linear-gradient(72deg, transparent 52%, rgba(142, 246, 208, 0.09) 62%, transparent 74%);
   mask-image: linear-gradient(to bottom, transparent, black 16%, black 78%, transparent);
   animation: home-light-drift 26s ease-in-out infinite;
+}
+
+.hero.is-offscreen::before,
+.hero.is-offscreen::after,
+.hero.is-offscreen * {
+  animation-play-state: paused !important;
 }
 
 .hero-content {
@@ -529,11 +519,10 @@ button {
   font-weight: 700;
   overflow-wrap: anywhere;
   background: linear-gradient(105deg, #ffffff 18%, #baf5ff 48%, var(--accent-2) 68%, #ffffff 92%);
-  background-size: 220% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: hero-stagger-in 760ms 120ms cubic-bezier(0.16, 1, 0.3, 1) both, title-shimmer 9s ease-in-out infinite;
+  animation: hero-stagger-in 760ms 120ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 .hero-kicker {
@@ -621,12 +610,11 @@ button {
 .hero-visual::before {
   content: "";
   position: absolute;
-  inset: 36px -12px auto auto;
-  width: 38%;
+  inset: 20px -28px auto auto;
+  width: 52%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: rgba(76, 201, 240, 0.16);
-  filter: blur(26px);
+  background: radial-gradient(circle, rgba(76, 201, 240, 0.18) 0%, rgba(76, 201, 240, 0.05) 48%, transparent 72%);
   z-index: -1;
   animation: portrait-glow-flow 8s ease-in-out infinite;
 }
@@ -644,7 +632,6 @@ button {
   translate: var(--ghost-x, 0px) var(--ghost-y, 0px);
   animation: ghost-frame-orbit 7s ease-in-out infinite;
   transition: translate 220ms cubic-bezier(0.16, 1, 0.3, 1), border-color 280ms ease, box-shadow 280ms ease;
-  will-change: transform, translate;
 }
 
 .hero-visual:hover::after {
@@ -657,19 +644,14 @@ button {
   overflow: hidden;
   border-radius: 20px;
   padding: 2px;
-  background:
-    conic-gradient(
-      from var(--border-angle),
-      rgba(255, 255, 255, 0.08) 0deg,
-      rgba(76, 201, 240, 0.9) 55deg,
-      rgba(142, 246, 208, 0.95) 95deg,
-      rgba(255, 255, 255, 0.08) 150deg,
-      rgba(255, 255, 255, 0.06) 240deg,
-      rgba(76, 201, 240, 0.55) 300deg,
-      rgba(255, 255, 255, 0.08) 360deg
-    );
+  background: linear-gradient(
+    135deg,
+    rgba(76, 201, 240, 0.85) 0%,
+    rgba(142, 246, 208, 0.9) 35%,
+    rgba(255, 255, 255, 0.12) 65%,
+    rgba(76, 201, 240, 0.65) 100%
+  );
   box-shadow: 0 26px 70px rgba(0, 0, 0, 0.5), 0 0 32px rgba(76, 201, 240, 0.14);
-  animation: border-orbit 5.5s linear infinite;
   transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 280ms ease;
   will-change: transform;
 }
@@ -771,7 +753,7 @@ button {
   position: absolute;
   left: 0;
   right: 0;
-  top: -22%;
+  top: 0;
   height: 22%;
   z-index: 2;
   pointer-events: none;
@@ -782,6 +764,7 @@ button {
     rgba(142, 246, 208, 0.55) 96%,
     transparent 100%
   );
+  transform: translate3d(0, -110%, 0);
   animation: portrait-scan-sweep 4.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
@@ -813,11 +796,19 @@ button {
 }
 
 .status-dot {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 50%;
   background: var(--accent-2);
-  box-shadow: 0 0 0 0 rgba(142, 246, 208, 0.7);
+}
+
+.status-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent-2);
   animation: status-pulse 2.2s ease-out infinite;
 }
 
@@ -875,8 +866,6 @@ button {
   font-size: clamp(2.2rem, 5vw, 4.6rem);
   font-weight: 700;
   overflow-wrap: anywhere;
-  transform: translate3d(calc(var(--heading-shift, 0) * 18px), 0, 0);
-  will-change: transform;
 }
 
 .projects .section-heading h2 {
@@ -1130,6 +1119,7 @@ button {
   flex-direction: column;
   min-width: 0;
   overflow: hidden;
+  contain: layout style paint;
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -1146,10 +1136,16 @@ button {
   background:
     linear-gradient(90deg, transparent, var(--accent), var(--accent-2), transparent) top center / 100% 2px no-repeat,
     linear-gradient(90deg, transparent, rgba(142, 246, 208, 0.72), rgba(76, 201, 240, 0.72), transparent) bottom center / 100% 2px no-repeat;
-  transform: scaleX(var(--card-focus, 0));
+  transform: scaleX(0);
   transform-origin: center;
-  opacity: var(--card-focus, 0);
-  will-change: transform, opacity;
+  opacity: 0;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1), opacity 240ms ease;
+}
+
+.project-card:hover::after,
+.project-card:focus-within::after {
+  transform: scaleX(1);
+  opacity: 1;
 }
 
 .project-card::before,
@@ -1261,8 +1257,7 @@ button {
   height: 60px;
   border: 1px solid rgba(142, 246, 208, 0.45);
   border-radius: 50%;
-  background: rgba(7, 10, 14, 0.62);
-  backdrop-filter: blur(8px);
+  background: rgba(7, 10, 14, 0.78);
   cursor: pointer;
   opacity: 0.92;
   transform: translate(-50%, -50%) scale(0.94);
@@ -1732,7 +1727,7 @@ a.image-button {
 }
 
 .project-card.reveal.is-visible {
-  opacity: calc(0.6 + var(--card-focus, 1) * 0.4);
+  opacity: 1;
   transition: transform 450ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 350ms ease, border-color 350ms ease, opacity 220ms ease-out;
 }
 
@@ -1765,13 +1760,11 @@ a.image-button {
   from {
     opacity: 0;
     transform: translate3d(0, 24px, 0);
-    filter: blur(6px);
   }
 
   to {
     opacity: 1;
     transform: translate3d(0, 0, 0);
-    filter: blur(0);
   }
 }
 
@@ -1787,40 +1780,26 @@ a.image-button {
   }
 }
 
-@keyframes title-shimmer {
-  0%,
-  100% {
-    background-position: 0% center;
-  }
-
-  50% {
-    background-position: 100% center;
-  }
-}
-
 @keyframes status-pulse {
   0% {
-    box-shadow: 0 0 0 0 rgba(142, 246, 208, 0.65);
+    transform: scale(1);
+    opacity: 0.75;
   }
 
   70% {
-    box-shadow: 0 0 0 8px rgba(142, 246, 208, 0);
+    transform: scale(2.4);
+    opacity: 0;
   }
 
   100% {
-    box-shadow: 0 0 0 0 rgba(142, 246, 208, 0);
-  }
-}
-
-@keyframes border-orbit {
-  to {
-    --border-angle: 360deg;
+    transform: scale(2.4);
+    opacity: 0;
   }
 }
 
 @keyframes portrait-scan-sweep {
   0% {
-    top: -24%;
+    transform: translate3d(0, -110%, 0);
     opacity: 0;
   }
 
@@ -1829,13 +1808,13 @@ a.image-button {
   }
 
   52% {
-    top: 108%;
+    transform: translate3d(0, 490%, 0);
     opacity: 0.9;
   }
 
   58%,
   100% {
-    top: 108%;
+    transform: translate3d(0, 490%, 0);
     opacity: 0;
   }
 }
@@ -1843,14 +1822,12 @@ a.image-button {
 @keyframes portrait-flow-in {
   from {
     opacity: 0;
-    transform: translateY(22px);
-    filter: blur(10px);
+    transform: translate3d(0, 22px, 0);
   }
 
   to {
     opacity: 1;
-    transform: translateY(0);
-    filter: blur(0);
+    transform: translate3d(0, 0, 0);
   }
 }
 
@@ -1858,22 +1835,18 @@ a.image-button {
   0%,
   100% {
     transform: translate3d(14px, 14px, 0) rotate(2.4deg);
-    border-color: rgba(76, 201, 240, 0.58);
   }
 
   25% {
     transform: translate3d(-12px, 12px, 0) rotate(-2deg);
-    border-color: rgba(142, 246, 208, 0.65);
   }
 
   50% {
     transform: translate3d(-14px, -12px, 0) rotate(-2.4deg);
-    border-color: rgba(76, 201, 240, 0.58);
   }
 
   75% {
     transform: translate3d(12px, -12px, 0) rotate(2deg);
-    border-color: rgba(142, 246, 208, 0.65);
   }
 }
 
@@ -1927,13 +1900,11 @@ a.image-button {
   0%,
   100% {
     opacity: 0.18;
-    background-position: 130% 0, -80% 0, 120% 0;
     transform: translate3d(-8%, 0, 0);
   }
 
   50% {
-    opacity: 0.42;
-    background-position: -90% 0, 130% 0, -110% 0;
+    opacity: 0.36;
     transform: translate3d(8%, -1%, 0);
   }
 }
@@ -1986,6 +1957,18 @@ a.image-button {
 }
 
 @media (max-width: 720px) {
+  .site-header {
+    background: rgba(14, 17, 22, 0.96);
+    backdrop-filter: none;
+  }
+
+  .hero::before,
+  .hero::after,
+  .hero-visual::before,
+  .hero-visual::after {
+    animation: none;
+  }
+
   .navbar {
     padding: 0 16px;
     gap: 12px;
