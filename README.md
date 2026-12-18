@@ -51,7 +51,7 @@ Não é preciso instalar dependências. O site funciona como uma página estáti
 - **v.graphiks**: website de identidade visual e branding ([Site](https://v-graphiks2.vercel.app/) · [GitHub](https://github.com/dlopes02/V.GRAPHIKS))
 - **Vaultex**: aplicação web de controlo financeiro pessoal e partilhado ([Site](https://dlopes02.github.io/Vaultex/) · [GitHub](https://github.com/dlopes02/Vaultex))
 - **noir detail**: website institucional para serviços de detailing premium ([Site](https://dlopes02.github.io/NoirDetail/) · [GitHub](https://github.com/dlopes02/NoirDetail))
-- **ArcSight**: conversor de sensibilidade FPS multi-jogos com Arena 3D em tempo real no browser em React, TypeScript e Three.js ([Site](https://dlopes02.github.io/arcsight/) · [GitHub](https://github.com/dlopes02/arcsight))
+- **ArcSight**: conversor de sensibilidade FPS multi-jogos com Arena 3D em tempo real no browser em React, TypeScript e Three.js ([Site](https://dlopes02.github.io/ArcSight/) · [GitHub](https://github.com/dlopes02/ArcSight))
 - **FutureFrame**: aplicação Windows de upscaling em GPU (AMD FSR 1.0, NVIDIA NIS, Bicubic, Integer) e geração de frames 2×–5× (Optical Flow) em Direct3D 11 e HLSL ([Releases](https://github.com/dlopes02/FutureFrame/releases) · [GitHub](https://github.com/dlopes02/FutureFrame))
 - **Javadex**: website temático interativo em JavaScript ([Site](https://dlopes02.github.io/javadex/) · [GitHub](https://github.com/dlopes02/javadex))
 
