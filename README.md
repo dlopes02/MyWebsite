@@ -1,25 +1,27 @@
 # Portfolio | David Lopes
 
-Portefólio pessoal criado para apresentar o meu trabalho como Web & Software Developer, UI designer e engenheiro de multimédia.
+Portefólio pessoal criado para apresentar o meu trabalho como Full-Stack Developer, UI designer e engenheiro de multimédia.
 
 **Website online:** https://dlopes02.github.io/MyWebsite/
 
 ## Visão Geral
 
-Este portefólio é um site estático e responsivo que inclui:
-- Introdução pessoal e acesso rápido ao CV e Portfólio em PDF
-- Secção *Sobre mim*
-- *Skill Set* interativo com descrições por tecnologia
-- Projetos selecionados com filtros por categoria (`Todos`, `Web`, `Multimédia`, `Design & 3D`)
-- Links diretos para demonstração online e código no GitHub nos projetos Web
+Este portefólio é um site estático e responsivo com estética editorial (*color blocking*), que inclui:
+- Hero editorial com retrato, métricas animadas, faixa de especialidades e acesso rápido ao CV e Portfólio em PDF
+- Secção *Sobre mim* com formação, experiência técnica expansível e disponibilidade
+- *Skill Set* interativo em bloco escuro de alto contraste, organizado em 3 categorias (`Frontend & UI`, `Backend, Dados & Core`, `Design, Motion & 3D`) com descrições por tecnologia
+- Projetos selecionados (14) sobre superfície de estúdio com cartões em relevo, projetos em destaque e filtros animados (`Todos`, `Web`, `Multimédia`, `Design & 3D`)
+- Links diretos para demonstração online e código no GitHub nos projetos Web e Software
+- Modo Claro (padrão) e Modo Escuro com transição circular (View Transitions API) e proteção anti-FOUC
 - Modo bilingue Português / Inglês (com preferência guardada em `localStorage`)
+- Pesquisa rápida (*Command Palette* via `Ctrl+K`) para navegar por secções, projetos e ações
 - Contacto rápido por email (`mailto`), botão de copiar email, LinkedIn e GitHub
 
 ## Tecnologias
 
 - **HTML5**: estrutura semântica, acessibilidade (*skip link*, `aria-pressed`, `role="dialog"`) e meta tags Open Graph
-- **CSS3**: layout responsivo, tema escuro, animações e respeito por `prefers-reduced-motion`
-- **JavaScript**: alternador de idioma PT/EN, menu mobile, navegação ativa por scroll, filtros de projetos, modal de imagem, controlo de vídeos, efeito tilt 3D e cópia rápida de email
+- **CSS3**: contentor editorial centrado (`1280px`) com fundos *full-bleed*, *color blocking* em tema claro/escuro, animações de entrada, parallax fluido e suporte a `prefers-reduced-motion`
+- **JavaScript (Vanilla)**: alternador de idioma PT/EN, alternador de tema claro/escuro, *Command Palette* (`Ctrl+K`), *sliding pills* na navegação e filtros, filtros FLIP de projetos, modal de imagem, controlo de vídeos e cópia rápida de email
 
 ## Estrutura do Projeto
 
@@ -31,8 +33,8 @@ portfolio/
 │   ├── David_Lopes_CV.pdf
 │   └── David_Lopes_Portfolio.pdf
 ├── portfolioPDF/
-│   ├── portfolio_pdf.html
-│   └── video.html
+│   ├── cv_pdf.html
+│   └── portfolio_pdf.html
 ├── index.html
 ├── style.css
 ├── script.js
