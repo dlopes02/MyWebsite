@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Visualizador de Vídeo | David Lopes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     * {
       box-sizing: border-box;
@@ -11,12 +14,16 @@
       padding: 0;
     }
     body {
-      background-color: #0f172a;
+      background-color: #160318;
+      background-image:
+        radial-gradient(circle at 22% 18%, rgba(117, 13, 55, 0.28), transparent 46%),
+        radial-gradient(circle at 80% 82%, rgba(117, 13, 55, 0.2), transparent 44%);
+      color: #FEFFFE;
       display: flex;
       justify-content: center;
       align-items: center;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, sans-serif;
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
       overflow: hidden;
     }
     .player-container {
@@ -31,8 +38,9 @@
       width: 100%;
       max-height: 90vh;
       border-radius: 12px;
-      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
-      background-color: #000;
+      border: 1px solid rgba(179, 222, 193, 0.22);
+      box-shadow: 0 28px 64px rgba(0, 0, 0, 0.6);
+      background-color: #120114;
       outline: none;
     }
   </style>
@@ -59,7 +67,7 @@
       const fileName = videoSrc.split('/').pop().replace(/_/g, ' ');
       document.title = `${fileName} | David Lopes`;
     } else {
-      document.body.innerHTML = '<p style="color: #94a3b8; font-size: 1.2rem;">Vídeo não encontrado.</p>';
+      document.body.innerHTML = '<p style="color: #C9BACB; font-family: \'DM Sans\', system-ui, -apple-system, sans-serif; font-size: 1.15rem;">Vídeo não encontrado.</p>';
     }
   </script>
 </body>

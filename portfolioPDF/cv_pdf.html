@@ -6,8 +6,23 @@
   <title>CV | David Lopes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #FEFFFE;
+      --surface: #F6FAF8;
+      --surface-tinted: #EFF6F3;
+      --surface-mint: #E5FCF5;
+      --accent-mint: #B3DEC1;
+      --ink: #210124;
+      --ink-muted: #59465B;
+      --accent: #750D37;
+      --accent-dark: #540827;
+      --font-display: "Bricolage Grotesque", "DM Sans", -apple-system, sans-serif;
+      --font-sans: "DM Sans", -apple-system, "Segoe UI", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -20,9 +35,9 @@
     }
 
     body {
-      font-family: "Inter", Arial, sans-serif;
-      color: #1e293b;
-      background: #ffffff;
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--bg);
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -33,16 +48,21 @@
       display: grid;
       grid-template-columns: 71mm 1fr;
       overflow: hidden;
+      background: var(--bg);
     }
 
     /* Left Sidebar */
     .sidebar {
-      background: #133955;
-      color: #f1f5f9;
+      background-color: var(--ink);
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(117, 13, 55, 0.34), transparent 56%),
+        radial-gradient(circle at 86% 94%, rgba(117, 13, 55, 0.28), transparent 52%);
+      color: #FEFFFE;
       padding: 13mm 7.5mm 12mm;
       display: flex;
       flex-direction: column;
-      gap: 7mm;
+      gap: 6.8mm;
+      border-right: 1px solid rgba(179, 222, 193, 0.16);
     }
 
     .photo-wrap {
@@ -51,9 +71,9 @@
       margin: 0 auto 1mm;
       border-radius: 50%;
       overflow: hidden;
-      border: 3px solid #ffffff;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28);
-      background: #ffffff;
+      border: 2.5px solid var(--surface-mint);
+      box-shadow: 0 0 0 3px rgba(179, 222, 193, 0.35), 0 8px 20px rgba(0, 0, 0, 0.32);
+      background: var(--ink);
     }
 
     .photo-wrap img {
@@ -64,25 +84,28 @@
     }
 
     .side-pill {
-      border: 1.5px solid #38bdf8;
+      font-family: var(--font-mono);
+      border: 1px solid rgba(179, 222, 193, 0.55);
+      background: rgba(229, 252, 245, 0.08);
       border-radius: 999px;
-      padding: 2mm 4mm;
+      padding: 1.8mm 4mm;
       text-align: center;
-      font-size: 9pt;
-      font-weight: 800;
-      letter-spacing: 0.08em;
+      font-size: 8pt;
+      font-weight: 600;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: #ffffff;
-      margin-bottom: 3.5mm;
+      color: var(--surface-mint);
+      margin-bottom: 3.4mm;
     }
 
     .contact-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 3mm;
-      font-size: 8.4pt;
+      gap: 2.9mm;
+      font-size: 8.3pt;
       line-height: 1.35;
+      color: var(--surface-mint);
     }
 
     .contact-list li {
@@ -93,22 +116,25 @@
     }
 
     .contact-badge {
-      flex: 0 0 6mm;
-      height: 6mm;
+      flex: 0 0 6.2mm;
+      height: 6.2mm;
       border-radius: 50%;
-      background: #0284c7;
-      color: #ffffff;
+      background: var(--accent);
+      border: 1px solid rgba(179, 222, 193, 0.3);
+      color: #FEFFFE;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 7pt;
-      font-weight: 800;
+      font-family: var(--font-mono);
+      font-size: 6.3pt;
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
 
     .contact-list a {
-      color: #e2e8f0;
+      color: var(--surface-mint);
       text-decoration: underline;
-      text-decoration-color: rgba(125, 211, 252, 0.55);
+      text-decoration-color: rgba(179, 222, 193, 0.55);
       text-underline-offset: 2px;
     }
 
@@ -117,65 +143,80 @@
       display: flex;
       flex-direction: column;
       gap: 2.4mm;
-      font-size: 8.6pt;
+      font-size: 8.5pt;
       line-height: 1.4;
-      color: #e2e8f0;
+      color: rgba(254, 255, 254, 0.88);
       padding-left: 1mm;
     }
 
     .side-bullets li::before {
       content: "•";
-      color: #38bdf8;
-      font-weight: 800;
+      color: var(--accent-mint);
+      font-weight: 700;
       margin-right: 2.2mm;
     }
 
     /* Main Content */
     .main {
-      padding: 13mm 11mm 11mm 10mm;
+      background: var(--bg);
+      padding: 12.5mm 11mm 10.5mm 10mm;
       display: flex;
       flex-direction: column;
-      gap: 6.2mm;
+      gap: 5.8mm;
     }
 
     .header {
+      position: relative;
       padding-bottom: 4.5mm;
-      border-bottom: 2px solid #0f172a;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .header::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 46%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-mint) 100%);
     }
 
     .header h1 {
+      font-family: var(--font-display);
       font-size: 27pt;
       font-weight: 800;
-      color: #1e293b;
-      letter-spacing: -0.02em;
-      line-height: 1.05;
+      color: var(--ink);
+      letter-spacing: -0.025em;
+      line-height: 1.04;
     }
 
     .header .role {
       margin-top: 2mm;
-      font-size: 10.5pt;
+      font-family: var(--font-sans);
+      font-size: 10pt;
       font-weight: 600;
-      color: #475569;
-      letter-spacing: 0.04em;
+      color: var(--accent);
+      letter-spacing: 0.02em;
     }
 
     .section-title {
-      font-size: 10.5pt;
-      font-weight: 800;
-      color: #0f172a;
-      letter-spacing: 0.09em;
+      font-family: var(--font-display);
+      font-size: 10pt;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      padding-bottom: 1.8mm;
-      border-bottom: 1.4px solid #133955;
-      margin-bottom: 3.5mm;
+      padding-bottom: 1.6mm;
+      border-bottom: 1.5px solid var(--accent);
+      margin-bottom: 3.3mm;
     }
 
     .timeline {
-      border-left: 1.6px solid #133955;
+      border-left: 1.5px solid rgba(33, 1, 36, 0.22);
       padding-left: 4.5mm;
       display: flex;
       flex-direction: column;
-      gap: 3.6mm;
+      gap: 3.4mm;
     }
 
     .entry {
@@ -185,12 +226,14 @@
     .entry::before {
       content: "";
       position: absolute;
-      left: -5.9mm;
-      top: 1.4mm;
-      width: 2.4mm;
-      height: 2.4mm;
+      left: -6.15mm;
+      top: 1.1mm;
+      width: 2.3mm;
+      height: 2.3mm;
       border-radius: 50%;
-      background: #133955;
+      background: var(--accent);
+      border: 1.5px solid var(--bg);
+      box-sizing: content-box;
     }
 
     .entry-head {
@@ -203,48 +246,51 @@
     .entry-title {
       font-size: 9.2pt;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--ink);
       line-height: 1.3;
     }
 
     .entry-date {
       flex-shrink: 0;
-      font-size: 8pt;
-      font-weight: 600;
-      color: #64748b;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 7.4pt;
+      font-weight: 500;
+      color: var(--ink-muted);
     }
 
     .entry-sub {
-      font-size: 8.5pt;
-      color: #475569;
-      margin-top: 0.5mm;
+      font-size: 8.4pt;
+      color: var(--ink-muted);
+      margin-top: 0.4mm;
     }
 
     .entry ul {
-      margin-top: 1.2mm;
+      margin-top: 1.1mm;
       padding-left: 4mm;
-      font-size: 8.5pt;
+      font-size: 8.4pt;
       line-height: 1.42;
-      color: #334155;
+      color: var(--ink-muted);
     }
 
     .entry ul li + li {
-      margin-top: 0.7mm;
+      margin-top: 0.65mm;
     }
 
     .tech-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 2.8mm 5mm;
-      font-size: 8.4pt;
+      font-size: 8.35pt;
       line-height: 1.42;
-      color: #334155;
+      color: var(--ink-muted);
     }
 
     .tech-group strong {
       display: block;
       font-size: 8.6pt;
-      color: #0f172a;
+      font-weight: 700;
+      color: var(--ink);
       margin-bottom: 0.6mm;
     }
 
@@ -252,20 +298,21 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6mm;
-      font-size: 8.5pt;
-      color: #334155;
+      font-size: 8.4pt;
+      color: var(--ink-muted);
     }
 
     .lang-grid strong {
       display: block;
-      font-size: 9pt;
-      color: #0f172a;
-      margin-bottom: 1.2mm;
+      font-size: 8.9pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 1.1mm;
     }
 
     .lang-grid ul {
       padding-left: 4mm;
-      line-height: 1.45;
+      line-height: 1.44;
     }
   </style>
 </head>
@@ -408,7 +455,7 @@
         <div class="tech-grid">
           <div class="tech-group">
             <strong>Desenvolvimento Full-Stack</strong>
-            HTML5, CSS3, JavaScript, TypeScript, React, Angular, Node.js, C# / .NET, Java, PHP, SQL, Git.
+            HTML5, CSS3, JavaScript, TypeScript, React, Angular, Node.js, C# / .NET, Java, PHP, Python, SQL, Git.
           </div>
           <div class="tech-group">
             <strong>UI/UX, Design &amp; Multimédia</strong>

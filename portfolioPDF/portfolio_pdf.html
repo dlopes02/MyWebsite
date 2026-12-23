@@ -6,24 +6,42 @@
   <title>Portefólio | David Lopes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #FEFFFE;
+      --surface: #F6FAF8;
+      --surface-tinted: #EFF6F3;
+      --surface-mint: #E5FCF5;
+      --accent-mint: #B3DEC1;
+      --ink: #210124;
+      --ink-muted: #59465B;
+      --accent: #750D37;
+      --accent-dark: #540827;
+      --font-display: "Bricolage Grotesque", "DM Sans", -apple-system, sans-serif;
+      --font-sans: "DM Sans", -apple-system, "Segoe UI", Arial, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
     }
+
     @page {
       size: A4 landscape;
       margin: 0;
     }
+
     body {
-      font-family: 'Outfit', sans-serif;
-      background: #f1f3f6;
-      color: #1e293b;
+      font-family: var(--font-sans);
+      background: var(--surface-tinted);
+      color: var(--ink);
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
+
     .page {
       width: 297mm;
       height: 210mm;
@@ -34,40 +52,96 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: 
-        radial-gradient(circle at 10% 15%, rgba(76, 201, 240, 0.09), transparent 350px),
-        radial-gradient(circle at 90% 85%, rgba(255, 184, 107, 0.08), transparent 350px),
-        #f8fafc;
-      background-image: 
-        radial-gradient(circle at 10% 15%, rgba(76, 201, 240, 0.09), transparent 350px),
-        radial-gradient(circle at 90% 85%, rgba(255, 184, 107, 0.08), transparent 350px),
-        radial-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 0), 
-        radial-gradient(rgba(0, 0, 0, 0.025) 1px, transparent 0),
-        #f8fafc;
-      background-size: 100% 100%, 100% 100%, 12px 12px, 12px 12px;
-      background-position: 0 0, 0 0, 0 0, 6px 6px;
+      background-color: var(--surface-tinted);
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(179, 222, 193, 0.28), transparent 360px),
+        radial-gradient(circle at 92% 88%, rgba(117, 13, 55, 0.07), transparent 340px),
+        radial-gradient(circle, rgba(33, 1, 36, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 16px 16px;
     }
 
-    /* Cover Page (Page 1) */
+    .page:last-child {
+      page-break-after: auto;
+    }
+
+    /* Dark Architectural Block Slides (Cover, Skills, Thank You) */
+    .page--dark {
+      background-color: var(--ink);
+      background-image:
+        radial-gradient(circle at 16% 10%, rgba(117, 13, 55, 0.36), transparent 440px),
+        radial-gradient(circle at 88% 90%, rgba(117, 13, 55, 0.22), transparent 420px),
+        radial-gradient(circle, rgba(229, 252, 245, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 18px 18px;
+      color: #FEFFFE;
+    }
+
+    .page--dark::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-mint) 55%, var(--accent) 100%);
+    }
+
+    /* Cover & Thank You Pages */
     .cover-header {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       width: 100%;
     }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 4mm;
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 11mm;
+      height: 11mm;
+      border-radius: 3mm;
+      border: 1px solid rgba(179, 222, 193, 0.32);
+      background: rgba(254, 255, 254, 0.06);
+      flex-shrink: 0;
+    }
+
     .cover-name {
-      font-size: 2.2rem;
+      font-family: var(--font-display);
+      font-size: 2.15rem;
       font-weight: 800;
-      color: #0f172a;
-      line-height: 1.1;
+      color: #FEFFFE;
+      letter-spacing: -0.025em;
+      line-height: 1.08;
     }
+
     .cover-title {
-      font-size: 1.1rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
       font-weight: 600;
-      color: #64748b;
+      color: var(--accent-mint);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.08em;
+      margin-top: 1.2mm;
     }
+
+    .cover-tag {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--surface-mint);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 1.8mm 4mm;
+      border-radius: 999px;
+      border: 1px solid rgba(179, 222, 193, 0.38);
+      background: rgba(229, 252, 245, 0.08);
+    }
+
     .cover-center {
       display: flex;
       justify-content: center;
@@ -75,64 +149,135 @@
       flex-grow: 1;
       width: 100%;
     }
+
+    .cover-center--stack {
+      flex-direction: column;
+      gap: 4.5mm;
+    }
+
     .portfolio-title {
-      font-size: 5.5rem;
+      font-family: var(--font-display);
+      font-size: 5.6rem;
       font-weight: 800;
-      letter-spacing: 0.16em;
-      color: #0f172a;
+      letter-spacing: 0.14em;
+      color: #FEFFFE;
       text-transform: uppercase;
       text-align: center;
-      margin-left: 0.16em;
+      margin-left: 0.14em;
     }
+
+    .thankyou-title {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: #FEFFFE;
+    }
+
+    .thankyou-subtitle {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      color: var(--accent-mint);
+    }
+
     .cover-footer {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       width: 100%;
     }
+
     .dots-container {
       display: flex;
+      align-items: center;
       gap: 8px;
     }
+
     .dot {
       width: 12px;
       height: 12px;
       border-radius: 50%;
     }
-    .dot.red { background: #ef4444; }
-    .dot.yellow { background: #eab308; }
-    .dot.blue { background: #3b82f6; }
-    
+
+    .dot.burgundy {
+      background: var(--accent);
+      border: 1px solid rgba(179, 222, 193, 0.45);
+    }
+
+    .dot.mint {
+      background: var(--accent-mint);
+    }
+
+    .dot.ice {
+      background: var(--surface-mint);
+    }
+
     .cover-contacts {
       text-align: right;
-      font-size: 0.95rem;
-      color: #475569;
-      line-height: 1.5;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      color: var(--surface-mint);
+      line-height: 1.6;
     }
+
     .cover-contacts strong {
-      color: #0f172a;
+      color: #FEFFFE;
+      font-weight: 600;
+    }
+
+    .cover-contacts a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .cover-contacts a:hover {
+      text-decoration: underline;
     }
 
     /* Inner Page Layouts */
     .page-title {
+      position: relative;
+      font-family: var(--font-display);
       font-size: 2rem;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--ink);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      border-bottom: 2px solid rgba(76, 201, 240, 0.4);
-      padding-bottom: 3mm;
+      letter-spacing: -0.02em;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 2.8mm;
       margin-bottom: 8mm;
       width: fit-content;
     }
-    
+
+    .page-title::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -2px;
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-mint) 100%);
+    }
+
+    .page--dark .page-title {
+      color: #FEFFFE;
+      border-bottom-color: var(--accent-mint);
+    }
+
     .page-number {
       position: absolute;
       top: 20mm;
       right: 20mm;
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #94a3b8;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .page--dark .page-number {
+      color: var(--accent-mint);
     }
 
     .content-split {
@@ -158,9 +303,9 @@
     }
 
     .text-block p {
-      font-size: 1.15rem;
-      line-height: 1.6;
-      color: #475569;
+      font-size: 1.12rem;
+      line-height: 1.65;
+      color: var(--ink-muted);
       margin-bottom: 6mm;
     }
 
@@ -170,10 +315,11 @@
       height: 80mm;
       border-radius: 50%;
       overflow: hidden;
-      border: 4px solid #fff;
-      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
-      background: #ffffff;
+      border: 4px solid var(--surface-mint);
+      box-shadow: 0 0 0 3px var(--accent), 0 18px 40px rgba(33, 1, 36, 0.18);
+      background: var(--ink);
     }
+
     .portrait-frame img {
       display: block;
       width: 92%;
@@ -181,32 +327,35 @@
       margin: -13% auto 0;
     }
 
-    /* Skills Grid page */
+    /* Skills Grid page (Dark Architectural Block) */
     .skills-block {
       display: flex;
       flex-direction: column;
-      gap: 6mm;
+      gap: 5.5mm;
       width: 100%;
     }
+
     .skill-group {
-      background: rgba(255, 255, 255, 0.65);
-      border: 1px solid rgba(226, 232, 240, 0.8);
-      border-radius: 8px;
-      padding: 5mm;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+      background: rgba(254, 255, 254, 0.05);
+      border: 1px solid rgba(179, 222, 193, 0.2);
+      border-radius: 10px;
+      padding: 5mm 5.5mm;
     }
+
     .skill-group h3 {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #0f172a;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--surface-mint);
       margin-bottom: 2mm;
       text-transform: uppercase;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.08em;
     }
+
     .skill-group p {
-      font-size: 1rem;
-      color: #475569;
-      line-height: 1.4;
+      font-size: 0.98rem;
+      color: rgba(254, 255, 254, 0.82);
+      line-height: 1.48;
     }
 
     .skills-visual-grid {
@@ -216,48 +365,60 @@
       width: 100%;
       max-width: 90mm;
     }
+
     .skills-visual-grid img {
       width: 16mm;
       height: 16mm;
       object-fit: contain;
       border-radius: 10px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
     }
 
     /* Project Cards */
     .project-desc h3 {
-      font-size: 1.8rem;
+      font-family: var(--font-display);
+      font-size: 1.85rem;
       font-weight: 700;
-      color: #0f172a;
+      letter-spacing: -0.025em;
+      color: var(--ink);
       margin-bottom: 4mm;
     }
+
     .project-desc p {
-      font-size: 1.1rem;
-      line-height: 1.6;
-      color: #475569;
+      font-size: 1.06rem;
+      line-height: 1.62;
+      color: var(--ink-muted);
       margin-bottom: 6mm;
     }
+
     .project-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 7px;
       margin-bottom: 6mm;
     }
+
     .project-tag {
-      background: rgba(142, 246, 208, 0.15);
-      color: #0d9488;
-      border: 1px solid rgba(142, 246, 208, 0.3);
-      padding: 1.5mm 3.5mm;
+      font-family: var(--font-mono);
+      background: var(--surface-mint);
+      color: var(--accent);
+      border: 1px solid var(--accent-mint);
+      padding: 1.4mm 3.4mm;
       border-radius: 99px;
-      font-size: 0.85rem;
-      font-weight: 700;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
     }
+
     .project-link {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: #0284c7;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--accent);
       text-decoration: underline;
+      text-decoration-color: rgba(117, 13, 55, 0.45);
+      text-underline-offset: 3px;
       display: inline-flex;
       align-items: center;
       gap: 1.5mm;
@@ -269,12 +430,13 @@
       width: 100%;
       max-width: 120mm;
       height: 75mm;
-      border-radius: 8px;
+      border-radius: 10px;
       overflow: hidden;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
-      border: 1px solid rgba(226, 232, 240, 0.8);
-      background: #0f172a;
+      box-shadow: 0 18px 42px rgba(33, 1, 36, 0.16);
+      border: 1px solid rgba(33, 1, 36, 0.16);
+      background: var(--ink);
     }
+
     .project-mockup img {
       width: 100%;
       height: 100%;
@@ -286,44 +448,45 @@
     }
 
     .project-mockup.contain-mockup.light-bg {
-      background: #ffffff;
+      background: #FEFFFE;
     }
-    
+
     .project-mockup.portrait-mockup {
       max-width: 110mm;
       height: 85mm;
-    }
-
-    .cover-contacts a {
-      color: inherit;
-      text-decoration: none;
-    }
-    .cover-contacts a:hover {
-      text-decoration: underline;
     }
   </style>
 </head>
 <body>
 
   <!-- Cover Slide (Page 1) -->
-  <section class="page">
+  <section class="page page--dark">
     <div class="cover-header">
-      <div>
-        <h1 class="cover-name">David Lopes</h1>
-        <p class="cover-title">Full-Stack Developer e Engenheiro de Multimédia</p>
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 7.5L9.5 4V28L5 24.5V7.5Z" fill="#FEFFFE" />
+            <path d="M12.5 4L27 16L12.5 28V22.4L20.3 16L12.5 9.6V4Z" fill="#B3DEC1" />
+            <path d="M13.5 13.4L16.1 16L13.5 18.6L10.9 16L13.5 13.4Z" fill="#E5FCF5" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="cover-name">David Lopes</h1>
+          <p class="cover-title">Full-Stack Developer e Engenheiro de Multimédia</p>
+        </div>
       </div>
-      <div class="cover-title">Multimédia</div>
+      <div class="cover-tag">Multimédia</div>
     </div>
-    
+
     <div class="cover-center">
       <div class="portfolio-title">PORTFOLIO</div>
     </div>
-    
+
     <div class="cover-footer">
       <div class="dots-container">
-        <span class="dot red"></span>
-        <span class="dot yellow"></span>
-        <span class="dot blue"></span>
+        <span class="dot burgundy"></span>
+        <span class="dot mint"></span>
+        <span class="dot ice"></span>
       </div>
       <div class="cover-contacts">
         <p><a href="https://dlopes02.github.io/MyWebsite/" target="_blank" rel="noreferrer"><strong>dlopes02.github.io/MyWebsite</strong></a></p>
@@ -354,7 +517,7 @@
   </section>
 
   <!-- Skills Slide (Page 3) -->
-  <section class="page">
+  <section class="page page--dark">
     <span class="page-number">03</span>
     <h2 class="page-title">Skill Set</h2>
     <div class="content-split">
@@ -362,7 +525,7 @@
         <div class="skills-block">
           <div class="skill-group">
             <h3>Full-Stack Development</h3>
-            <p>HTML, CSS, JavaScript, TypeScript, React, Angular, Node.js, C# / .NET, Java, PHP, SQL, Git.</p>
+            <p>HTML, CSS, JavaScript, TypeScript, React, Angular, Node.js, C# / .NET, Java, PHP, Python, SQL, Git.</p>
           </div>
           <div class="skill-group">
             <h3>UI/UX & Web Design</h3>
@@ -442,9 +605,61 @@
     </div>
   </section>
 
-  <!-- Project 3 (Page 6) - Noir Detail -->
+  <!-- Project 3 (Page 6) - ArcSight -->
   <section class="page">
     <span class="page-number">06</span>
+    <h2 class="page-title">Projetos</h2>
+    <div class="content-split">
+      <div class="content-right">
+        <a class="project-mockup" href="https://dlopes02.github.io/ArcSight/" target="_blank" rel="noreferrer">
+          <img src="../files/arcsight.jpg" alt="ArcSight" />
+        </a>
+      </div>
+      <div class="content-left" style="padding-left: 10mm;">
+        <div class="project-desc">
+          <h3>ArcSight</h3>
+          <p>Aplicação web full-stack para jogadores de FPS (VIP Pro Edition). Converte sensibilidades entre jogos (cm/360°) e integra Arena 3D em Three.js, presets de Pro Players, PSA Finder, Hardware Lab, ranking e suporte PT/EN.</p>
+          <div class="project-tags">
+            <span class="project-tag">React</span>
+            <span class="project-tag">TypeScript</span>
+            <span class="project-tag">Three.js</span>
+            <span class="project-tag">Web App</span>
+          </div>
+          <a class="project-link" href="https://dlopes02.github.io/ArcSight/" target="_blank" rel="noreferrer">dlopes02.github.io/ArcSight/</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project 4 (Page 7) - FutureFrame -->
+  <section class="page">
+    <span class="page-number">07</span>
+    <h2 class="page-title">Projetos</h2>
+    <div class="content-split">
+      <div class="content-left">
+        <div class="project-desc">
+          <h3>FutureFrame</h3>
+          <p>Aplicação Windows (v1.5.8) de upscaling espacial em GPU (AMD FSR 1.0, NVIDIA NIS, Bicubic, Integer) e geração de frames em tempo real (2×–5× Optical Flow) em Direct3D 11 e HLSL, com perfis por jogo, Auto-Scale, HUD personalizável e interface PT/EN.</p>
+          <div class="project-tags">
+            <span class="project-tag">C# / .NET</span>
+            <span class="project-tag">Direct3D 11</span>
+            <span class="project-tag">HLSL</span>
+            <span class="project-tag">WPF</span>
+          </div>
+          <a class="project-link" href="https://github.com/dlopes02/FutureFrame" target="_blank" rel="noreferrer">github.com/dlopes02/FutureFrame</a>
+        </div>
+      </div>
+      <div class="content-right">
+        <a class="project-mockup" href="https://github.com/dlopes02/FutureFrame" target="_blank" rel="noreferrer">
+          <img src="../files/futureframe.jpg" alt="FutureFrame" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Project 5 (Page 8) - Noir Detail -->
+  <section class="page">
+    <span class="page-number">08</span>
     <h2 class="page-title">Projetos</h2>
     <div class="content-split">
       <div class="content-right">
@@ -462,58 +677,6 @@
             <span class="project-tag">Branding</span>
           </div>
           <a class="project-link" href="https://dlopes02.github.io/NoirDetail/" target="_blank" rel="noreferrer">dlopes02.github.io/NoirDetail/</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 4 (Page 7) - ArcSight -->
-  <section class="page">
-    <span class="page-number">07</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-left">
-        <div class="project-desc">
-          <h3>ArcSight</h3>
-          <p>Aplicação web full-stack para jogadores de FPS (VIP Pro Edition). Converte sensibilidades entre jogos (cm/360°) e integra Arena 3D em Three.js, presets de Pro Players, PSA Finder, Hardware Lab, ranking e suporte PT/EN.</p>
-          <div class="project-tags">
-            <span class="project-tag">React</span>
-            <span class="project-tag">TypeScript</span>
-            <span class="project-tag">Three.js</span>
-            <span class="project-tag">Web App</span>
-          </div>
-          <a class="project-link" href="https://dlopes02.github.io/ArcSight/" target="_blank" rel="noreferrer">dlopes02.github.io/ArcSight/</a>
-        </div>
-      </div>
-      <div class="content-right">
-        <a class="project-mockup" href="https://dlopes02.github.io/ArcSight/" target="_blank" rel="noreferrer">
-          <img src="../files/arcsight.jpg" alt="ArcSight" />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 5 (Page 8) - FutureFrame -->
-  <section class="page">
-    <span class="page-number">08</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-right">
-        <a class="project-mockup" href="https://github.com/dlopes02/FutureFrame" target="_blank" rel="noreferrer">
-          <img src="../files/futureframe.jpg" alt="FutureFrame" />
-        </a>
-      </div>
-      <div class="content-left" style="padding-left: 10mm;">
-        <div class="project-desc">
-          <h3>FutureFrame</h3>
-          <p>Aplicação Windows (v1.5.8) de upscaling espacial em GPU (AMD FSR 1.0, NVIDIA NIS, Bicubic, Integer) e geração de frames em tempo real (2×–5× Optical Flow) em Direct3D 11 e HLSL, com perfis por jogo, Auto-Scale, HUD personalizável e interface PT/EN.</p>
-          <div class="project-tags">
-            <span class="project-tag">C# / .NET</span>
-            <span class="project-tag">Direct3D 11</span>
-            <span class="project-tag">HLSL</span>
-            <span class="project-tag">WPF</span>
-          </div>
-          <a class="project-link" href="https://github.com/dlopes02/FutureFrame" target="_blank" rel="noreferrer">github.com/dlopes02/FutureFrame</a>
         </div>
       </div>
     </div>
@@ -750,25 +913,34 @@
     </div>
   </section>
 
-  <!-- Thank You Page (Page 16) -->
-  <section class="page">
+  <!-- Thank You Page (Page 18) -->
+  <section class="page page--dark">
     <div class="cover-header">
-      <div>
-        <h1 class="cover-name">David Lopes</h1>
-        <p class="cover-title">Full-Stack Developer e Engenheiro de Multimédia</p>
+      <div class="brand-lockup">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M5 7.5L9.5 4V28L5 24.5V7.5Z" fill="#FEFFFE" />
+            <path d="M12.5 4L27 16L12.5 28V22.4L20.3 16L12.5 9.6V4Z" fill="#B3DEC1" />
+            <path d="M13.5 13.4L16.1 16L13.5 18.6L10.9 16L13.5 13.4Z" fill="#E5FCF5" />
+          </svg>
+        </span>
+        <div>
+          <h1 class="cover-name">David Lopes</h1>
+          <p class="cover-title">Full-Stack Developer e Engenheiro de Multimédia</p>
+        </div>
       </div>
     </div>
-    
-    <div class="cover-center" style="flex-direction: column; gap: 4mm;">
-      <h2 style="font-size: 3.5rem; font-weight: 800; text-transform: uppercase; color: #0f172a;">Obrigado!</h2>
-      <p style="font-size: 1.2rem; color: #64748b;">Se gostou do meu trabalho, visite o meu website ou entre em contacto.</p>
+
+    <div class="cover-center cover-center--stack">
+      <h2 class="thankyou-title">Obrigado!</h2>
+      <p class="thankyou-subtitle">Se gostou do meu trabalho, visite o meu website ou entre em contacto.</p>
     </div>
-    
+
     <div class="cover-footer">
       <div class="dots-container">
-        <span class="dot red"></span>
-        <span class="dot yellow"></span>
-        <span class="dot blue"></span>
+        <span class="dot burgundy"></span>
+        <span class="dot mint"></span>
+        <span class="dot ice"></span>
       </div>
       <div class="cover-contacts">
         <p><a href="https://dlopes02.github.io/MyWebsite/" target="_blank" rel="noreferrer"><strong>dlopes02.github.io/MyWebsite</strong></a></p>

@@ -10,7 +10,7 @@ Este portefólio é um site estático e responsivo com estética editorial (*col
 - Hero editorial com retrato, métricas animadas, faixa de especialidades e acesso rápido ao CV e Portfólio em PDF
 - Secção *Sobre mim* com formação, experiência técnica expansível e disponibilidade
 - *Skill Set* interativo em bloco escuro de alto contraste, organizado em 3 categorias (`Frontend & UI`, `Backend, Dados & Core`, `Design, Motion & 3D`) com descrições por tecnologia
-- Projetos selecionados (14) sobre superfície de estúdio com cartões em relevo, projetos em destaque e filtros animados (`Todos`, `Web`, `Multimédia`, `Design & 3D`)
+- Projetos selecionados (14) sobre superfície de estúdio com cartões em relevo, projetos em destaque e filtros animados (`Todos`, `Web & Software`, `Multimédia`, `Design & 3D`)
 - Links diretos para demonstração online e código no GitHub nos projetos Web e Software
 - Modo Claro (padrão) e Modo Escuro com transição circular (View Transitions API) e proteção anti-FOUC
 - Modo bilingue Português / Inglês (com preferência guardada em `localStorage`)
@@ -34,7 +34,8 @@ portfolio/
 │   └── David_Lopes_Portfolio.pdf
 ├── portfolioPDF/
 │   ├── cv_pdf.html
-│   └── portfolio_pdf.html
+│   ├── portfolio_pdf.html
+│   └── video.html
 ├── index.html
 ├── style.css
 ├── script.js
@@ -52,9 +53,9 @@ Não é preciso instalar dependências. O site funciona como uma página estáti
 ### Web & Software
 - **v.graphiks**: website de identidade visual e branding ([Site](https://v-graphiks2.vercel.app/) · [GitHub](https://github.com/dlopes02/V.GRAPHIKS))
 - **Vaultex**: aplicação web de controlo financeiro pessoal e partilhado ([Site](https://dlopes02.github.io/Vaultex/) · [GitHub](https://github.com/dlopes02/Vaultex))
-- **noir detail**: website institucional para serviços de detailing premium ([Site](https://dlopes02.github.io/NoirDetail/) · [GitHub](https://github.com/dlopes02/NoirDetail))
 - **ArcSight**: conversor de sensibilidade FPS multi-jogos com Arena 3D em tempo real no browser em React, TypeScript e Three.js ([Site](https://dlopes02.github.io/ArcSight/) · [GitHub](https://github.com/dlopes02/ArcSight))
 - **FutureFrame**: aplicação Windows de upscaling em GPU (AMD FSR 1.0, NVIDIA NIS, Bicubic, Integer) e geração de frames 2×–5× (Optical Flow) em Direct3D 11 e HLSL ([Releases](https://github.com/dlopes02/FutureFrame/releases) · [GitHub](https://github.com/dlopes02/FutureFrame))
+- **noir detail**: website institucional para serviços de detailing premium ([Site](https://dlopes02.github.io/NoirDetail/) · [GitHub](https://github.com/dlopes02/NoirDetail))
 - **Javadex**: website temático interativo em JavaScript ([Site](https://dlopes02.github.io/javadex/) · [GitHub](https://github.com/dlopes02/javadex))
 
 ### Multimédia, Design & 3D

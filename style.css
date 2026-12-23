@@ -158,6 +158,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+body.is-scroll-locked {
+  overflow: hidden;
+}
+
 main {
   overflow-x: clip;
 }
@@ -1700,6 +1704,26 @@ button {
 
   .project-card.project-featured p {
     font-size: 0.98rem;
+  }
+
+  .projects-grid[data-active-filter="design"] .project-card.project-featured {
+    grid-column: span 2;
+  }
+
+  .projects-grid[data-active-filter="design"] .project-card.project-featured .image-button {
+    aspect-ratio: 16 / 11;
+  }
+
+  .projects-grid[data-active-filter="design"] .project-card.project-featured .project-info {
+    padding: 20px 20px 22px;
+  }
+
+  .projects-grid[data-active-filter="design"] .project-card.project-featured h3 {
+    font-size: 1.2rem;
+  }
+
+  .projects-grid[data-active-filter="design"] .project-card.project-featured p {
+    font-size: 0.92rem;
   }
 }
 

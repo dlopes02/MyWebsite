@@ -62,6 +62,7 @@ const translations = {
     'skills.summary.react': 'Biblioteca para construir interfaces por componentes reutilizáveis.',
     'skills.summary.nodejs': 'Ambiente JavaScript para criar servidores, APIs e ferramentas web.',
     'skills.summary.java': 'Linguagem orientada a objetos para lógica, apps e bases sólidas de programação.',
+    'skills.summary.csharp': 'Desenvolvimento de aplicações Windows, lógica orientada a objetos e integração gráfica com .NET.',
     'skills.summary.php': 'Linguagem server-side usada para sites dinâmicos e integração com bases de dados.',
     'skills.summary.python': 'Linguagem versátil usada para automação, scripts, backend e análise de dados.',
     'skills.summary.sql': 'Consulta, organiza e relaciona dados em bases de dados relacionais.',
@@ -78,7 +79,7 @@ const translations = {
     'projects.featuredBadge': '★ Projeto em destaque',
     'projects.categoriesAria': 'Categorias de projetos',
     'projects.filter.all': 'Todos',
-    'projects.filter.web': 'Web',
+    'projects.filter.web': 'Web & Software',
     'projects.filter.multimedia': 'Multimédia',
     'projects.filter.design': 'Design & 3D',
     'projects.actions.live': 'Ver site ↗',
@@ -105,7 +106,7 @@ const translations = {
     'projects.lowerThird.title': 'Lower Third',
     'projects.lowerThird.text': 'Grafismo animado para identificação em vídeo, com entrada limpa e leitura rápida.',
     'projects.javadex.title': 'Javadex',
-    'projects.javadex.text': 'Website temático desenvolvido para explorar interface, navegação e apresentação visual.',
+    'projects.javadex.text': 'Aplicação web interativa inspirada em coleções temáticas, com navegação dinâmica, manipulação de DOM em JavaScript e interface responsiva.',
     'projects.vgraphiks.title': 'v.graphiks',
     'projects.vgraphiks.text': 'Website de estúdio criativo e laboratório visual com estética Obsidian Kinetic, efeitos neon, portefólio interativo e suporte PT/EN.',
     'projects.vaultex.title': 'Vaultex',
@@ -217,6 +218,7 @@ const translations = {
     'skills.summary.react': 'Library for building interfaces with reusable components.',
     'skills.summary.nodejs': 'JavaScript runtime for creating servers, APIs and web tooling.',
     'skills.summary.java': 'Object-oriented language for logic, apps and solid programming foundations.',
+    'skills.summary.csharp': 'Windows application development, object-oriented logic and graphics integration with .NET.',
     'skills.summary.php': 'Server-side language for dynamic websites and database integration.',
     'skills.summary.python': 'Versatile language used for automation, scripting, backend and data analysis.',
     'skills.summary.sql': 'Queries, organizes and relates data in relational databases.',
@@ -233,7 +235,7 @@ const translations = {
     'projects.featuredBadge': '★ Featured project',
     'projects.categoriesAria': 'Project categories',
     'projects.filter.all': 'All',
-    'projects.filter.web': 'Web',
+    'projects.filter.web': 'Web & Software',
     'projects.filter.multimedia': 'Multimedia',
     'projects.filter.design': 'Design & 3D',
     'projects.actions.live': 'Live site ↗',
@@ -261,7 +263,7 @@ const translations = {
     'projects.lowerThird.title': 'Lower Third',
     'projects.lowerThird.text': 'Animated video graphic for identification, with a clean entrance and quick readability.',
     'projects.javadex.title': 'Javadex',
-    'projects.javadex.text': 'Themed website developed to explore interface, navigation and visual presentation.',
+    'projects.javadex.text': 'Interactive themed web app featuring dynamic navigation, JavaScript DOM manipulation and a responsive interface.',
     'projects.vgraphiks.title': 'v.graphiks',
     'projects.vgraphiks.text': 'Creative studio and visual lab website featuring an Obsidian Kinetic aesthetic, neon effects, interactive portfolio and PT/EN support.',
     'projects.vaultex.title': 'Vaultex',
@@ -376,6 +378,10 @@ function setTheme(theme) {
     document.documentElement.dataset.theme = 'dark';
   } else {
     delete document.documentElement.dataset.theme;
+  }
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (themeMeta) {
+    themeMeta.setAttribute('content', isDark ? '#160318' : '#FEFFFE');
   }
   try {
     localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
@@ -801,6 +807,13 @@ function setupRevealAnimations() {
   });
 }
 
+function updateBodyScrollLock() {
+  const modalOpen = Boolean(document.querySelector('.modal'));
+  const palette = document.getElementById('cmd-palette');
+  const paletteOpen = Boolean(palette && !palette.hidden);
+  document.body.classList.toggle('is-scroll-locked', modalOpen || paletteOpen);
+}
+
 function setupImageModal() {
   const openModal = (img, trigger) => {
     if (!img) return;
@@ -824,6 +837,7 @@ function setupImageModal() {
 
     modal.append(closeBtn, modalImg);
     document.body.appendChild(modal);
+    updateBodyScrollLock();
     closeBtn.focus();
 
     const closeOnEscape = (event) => {
@@ -835,6 +849,7 @@ function setupImageModal() {
     const closeModal = () => {
       document.removeEventListener('keydown', closeOnEscape);
       modal.remove();
+      updateBodyScrollLock();
       trigger?.focus();
     };
 
@@ -915,6 +930,8 @@ function setupProjectFilters() {
   const cards = Array.from(document.querySelectorAll('.project-card'));
   if (!filtersContainer || !buttons.length || !grid || !cards.length) return;
 
+  grid.dataset.activeFilter = 'all';
+
   const pill = document.createElement('span');
   pill.className = 'filter-pill';
   pill.setAttribute('aria-hidden', 'true');
@@ -994,6 +1011,7 @@ function setupProjectFilters() {
       updateFilterPill(false);
 
       const filter = btn.dataset.projectFilter;
+      grid.dataset.activeFilter = filter;
       const visibleCards = [];
 
       cards.forEach((card) => {
@@ -1193,15 +1211,15 @@ function setupCommandPalette() {
     return [
       { group: d['cmd.group.nav'], label: d['nav.home'], meta: '#home', keywords: 'inicio home topo top', run: () => document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' }) },
       { group: d['cmd.group.nav'], label: d['nav.about'], meta: '#about', keywords: 'sobre about formacao istec lnec', run: () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) },
-      { group: d['cmd.group.nav'], label: d['nav.skills'], meta: '#skills', keywords: 'skills stack react angular js html css python blender', run: () => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }) },
+      { group: d['cmd.group.nav'], label: d['nav.skills'], meta: '#skills', keywords: 'skills stack react angular js html css python blender c# csharp dotnet', run: () => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }) },
       { group: d['cmd.group.nav'], label: d['nav.projects'], meta: '#projetos', keywords: 'projetos projects portfolio', run: () => document.getElementById('projetos')?.scrollIntoView({ behavior: 'smooth' }) },
       { group: d['cmd.group.nav'], label: d['nav.contacts'], meta: '#contacto', keywords: 'contactos contact email', run: () => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' }) },
 
       { group: d['cmd.group.projects'], label: 'v.graphiks', meta: 'Web Design ↗', keywords: 'branding identidade visual destaque featured', run: () => window.open('https://v-graphiks2.vercel.app/', '_blank', 'noreferrer') },
       { group: d['cmd.group.projects'], label: 'Vaultex', meta: 'Web App ↗', keywords: 'financas finance app javascript destaque featured', run: () => window.open('https://dlopes02.github.io/Vaultex/', '_blank', 'noreferrer') },
-      { group: d['cmd.group.projects'], label: 'noir detail', meta: 'Web ↗', keywords: 'detailing branding ui ux', run: () => window.open('https://dlopes02.github.io/NoirDetail/', '_blank', 'noreferrer') },
       { group: d['cmd.group.projects'], label: 'ArcSight', meta: 'React · 3D ↗', keywords: 'fps sensitivity aim arena threejs typescript webgl react valorant cs2', run: () => window.open('https://dlopes02.github.io/ArcSight/', '_blank', 'noreferrer') },
       { group: d['cmd.group.projects'], label: 'FutureFrame', meta: 'C# · GPU ↗', keywords: 'upscaling fsr nis frame generation optical flow direct3d hlsl windows csharp dotnet', run: () => window.open('https://github.com/dlopes02/FutureFrame', '_blank', 'noreferrer') },
+      { group: d['cmd.group.projects'], label: 'noir detail', meta: 'Web ↗', keywords: 'detailing branding ui ux', run: () => window.open('https://dlopes02.github.io/NoirDetail/', '_blank', 'noreferrer') },
       { group: d['cmd.group.projects'], label: 'Javadex', meta: 'Web ↗', keywords: 'java javascript estudo', run: () => window.open('https://dlopes02.github.io/javadex/', '_blank', 'noreferrer') },
       { group: d['cmd.group.projects'], label: d['projects.kinetic.title'], meta: 'Motion', keywords: 'after effects animacao tipografia video', run: () => scrollToProject('projects.kinetic.title') },
       { group: d['cmd.group.projects'], label: d['projects.lowerThird.title'], meta: 'Motion', keywords: 'after effects video grafismo', run: () => scrollToProject('projects.lowerThird.title') },
@@ -1284,6 +1302,7 @@ function setupCommandPalette() {
 
   const closePalette = () => {
     backdrop.hidden = true;
+    updateBodyScrollLock();
     input.value = '';
     previousFocus?.focus();
   };
@@ -1291,6 +1310,7 @@ function setupCommandPalette() {
   const openPalette = () => {
     previousFocus = document.activeElement;
     backdrop.hidden = false;
+    updateBodyScrollLock();
     renderList('');
     input.focus();
   };

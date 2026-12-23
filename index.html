@@ -10,7 +10,9 @@
   <meta property="og:url" content="https://dlopes02.github.io/MyWebsite/" />
   <meta property="og:image" content="https://dlopes02.github.io/MyWebsite/files/me.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#FEFFFE" />
   <title data-i18n="meta.title">Portefólio | David Lopes</title>
+  <link rel="canonical" href="https://dlopes02.github.io/MyWebsite/" />
   <link rel="icon" href="files/logo.svg?v=2" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -20,6 +22,8 @@
       try {
         if (localStorage.getItem('portfolio-theme') === 'dark') {
           document.documentElement.dataset.theme = 'dark';
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) themeMeta.setAttribute('content', '#160318');
         }
       } catch (e) {}
     })();
@@ -121,7 +125,7 @@
                 <span data-i18n="hero.metaProjects">Projetos</span>
               </div>
               <div class="portrait-stat">
-                <strong data-count-to="18" data-count-suffix="+">18+</strong>
+                <strong data-count-to="20" data-count-suffix="+">20+</strong>
                 <span data-i18n="hero.metaTools">Ferramentas</span>
               </div>
               <div class="portrait-stat">
@@ -261,9 +265,9 @@
         <div class="skill-group">
           <div class="skill-group-header">
             <h3 class="skill-group-title" data-i18n="skills.group.backend">Backend, Dados &amp; Core</h3>
-            <span class="skill-group-count" aria-hidden="true">06</span>
+            <span class="skill-group-count" aria-hidden="true">07</span>
           </div>
-          <div class="skills-grid">
+          <div class="skills-grid skills-grid--seven">
             <article class="skill-card" tabindex="0">
               <img src="https://skillicons.dev/icons?i=nodejs" alt="Node.js" loading="lazy" decoding="async" />
               <span>Node.js</span>
@@ -273,6 +277,11 @@
               <img src="https://skillicons.dev/icons?i=java" alt="Java" loading="lazy" decoding="async" />
               <span>Java</span>
               <p class="skill-summary" data-i18n="skills.summary.java">Linguagem orientada a objetos para lógica, apps e bases sólidas de programação.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=cs" alt="C# / .NET" loading="lazy" decoding="async" />
+              <span>C# / .NET</span>
+              <p class="skill-summary" data-i18n="skills.summary.csharp">Desenvolvimento de aplicações Windows, lógica orientada a objetos e integração gráfica com .NET.</p>
             </article>
             <article class="skill-card" tabindex="0">
               <img src="https://skillicons.dev/icons?i=php" alt="PHP" loading="lazy" decoding="async" />
@@ -352,7 +361,7 @@
 
         <div class="project-filters" role="group" aria-label="Categorias de projetos" data-i18n-attr="aria-label:projects.categoriesAria">
           <button class="category-btn active" type="button" data-project-filter="all" aria-pressed="true" data-i18n="projects.filter.all">Todos</button>
-          <button class="category-btn" type="button" data-project-filter="web" aria-pressed="false" data-i18n="projects.filter.web">Web</button>
+          <button class="category-btn" type="button" data-project-filter="web" aria-pressed="false" data-i18n="projects.filter.web">Web &amp; Software</button>
           <button class="category-btn" type="button" data-project-filter="multimedia" aria-pressed="false" data-i18n="projects.filter.multimedia">Multimédia</button>
           <button class="category-btn" type="button" data-project-filter="design" aria-pressed="false" data-i18n="projects.filter.design">Design &amp; 3D</button>
         </div>
@@ -401,25 +410,6 @@
         </article>
 
         <!-- APPS & WEBSITES -->
-        <article class="project-card" data-category="web design">
-          <a class="image-button" href="https://dlopes02.github.io/NoirDetail/" target="_blank" rel="noreferrer" aria-label="Abrir noir detail" data-i18n-attr="aria-label:projects.noirDetailAria">
-            <img src="files/noir_detail.svg" alt="noir detail" loading="lazy" decoding="async" />
-          </a>
-          <div class="project-info">
-            <h3 data-i18n="projects.noirDetail.title">noir detail</h3>
-            <p data-i18n="projects.noirDetail.text">Website institucional para serviços de detailing premium ao domicílio. Design responsivo com foco em user experience e conversão.</p>
-            <div class="tags">
-              <span>Web</span>
-              <span>UI/UX</span>
-              <span>Branding</span>
-            </div>
-            <div class="project-links">
-              <a class="project-link primary" href="https://dlopes02.github.io/NoirDetail/" target="_blank" rel="noreferrer" data-i18n="projects.actions.live">Ver site ↗</a>
-              <a class="project-link" href="https://github.com/dlopes02/NoirDetail" target="_blank" rel="noreferrer" data-i18n="projects.actions.code">GitHub ↗</a>
-            </div>
-          </div>
-        </article>
-
         <article class="project-card" data-category="web multimedia">
           <a class="image-button" href="https://dlopes02.github.io/ArcSight/" target="_blank" rel="noreferrer" aria-label="Abrir ArcSight" data-i18n-attr="aria-label:projects.arcsightAria">
             <img src="files/arcsight.jpg" alt="ArcSight" loading="lazy" decoding="async" />
@@ -439,7 +429,7 @@
           </div>
         </article>
 
-        <article class="project-card" data-category="multimedia">
+        <article class="project-card" data-category="web multimedia">
           <a class="image-button" href="https://github.com/dlopes02/FutureFrame" target="_blank" rel="noreferrer" aria-label="Abrir FutureFrame" data-i18n-attr="aria-label:projects.futureframeAria">
             <img src="files/futureframe.jpg" alt="FutureFrame" loading="lazy" decoding="async" />
           </a>
@@ -458,13 +448,32 @@
           </div>
         </article>
 
+        <article class="project-card" data-category="web design">
+          <a class="image-button" href="https://dlopes02.github.io/NoirDetail/" target="_blank" rel="noreferrer" aria-label="Abrir noir detail" data-i18n-attr="aria-label:projects.noirDetailAria">
+            <img src="files/noir_detail.svg" alt="noir detail" loading="lazy" decoding="async" />
+          </a>
+          <div class="project-info">
+            <h3 data-i18n="projects.noirDetail.title">noir detail</h3>
+            <p data-i18n="projects.noirDetail.text">Website institucional para serviços de detailing premium ao domicílio. Design responsivo com foco em user experience e conversão.</p>
+            <div class="tags">
+              <span>Web</span>
+              <span>UI/UX</span>
+              <span>Branding</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link primary" href="https://dlopes02.github.io/NoirDetail/" target="_blank" rel="noreferrer" data-i18n="projects.actions.live">Ver site ↗</a>
+              <a class="project-link" href="https://github.com/dlopes02/NoirDetail" target="_blank" rel="noreferrer" data-i18n="projects.actions.code">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
         <article class="project-card" data-category="web">
           <a class="image-button" href="https://dlopes02.github.io/javadex/" target="_blank" rel="noreferrer" aria-label="Abrir Javadex" data-i18n-attr="aria-label:projects.javadexAria">
             <img src="files/javadex.png" alt="Javadex" loading="lazy" decoding="async" />
           </a>
           <div class="project-info">
             <h3 data-i18n="projects.javadex.title">Javadex</h3>
-            <p data-i18n="projects.javadex.text">Website temático desenvolvido para explorar interface, navegação e apresentação visual.</p>
+            <p data-i18n="projects.javadex.text">Aplicação web interativa inspirada em coleções temáticas, com navegação dinâmica, manipulação de DOM em JavaScript e interface responsiva.</p>
             <div class="tags">
               <span>Web</span>
               <span>UI Design</span>
