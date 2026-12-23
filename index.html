@@ -3,81 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Portefólio de David Lopes, Web & Software Developer, UI designer e engenheiro multimédia." data-i18n-attr="content:meta.description" />
+  <meta name="description" content="Portefólio de David Lopes, Full-Stack Developer, UI designer e engenheiro multimédia." data-i18n-attr="content:meta.description" />
   <meta property="og:title" content="Portefólio | David Lopes" />
-  <meta property="og:description" content="Web & Software Developer, UI designer e engenheiro multimédia. Projetos de web, software, UI/UX, motion graphics e 3D." />
+  <meta property="og:description" content="Full-Stack Developer, UI designer e engenheiro multimédia. Projetos de web, software, UI/UX, motion graphics e 3D." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://dlopes02.github.io/MyWebsite/" />
   <meta property="og:image" content="https://dlopes02.github.io/MyWebsite/files/me.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <title data-i18n="meta.title">Portefólio | David Lopes</title>
-  <link rel="icon" href="files/logo.svg" type="image/svg+xml" />
+  <link rel="icon" href="files/logo.svg?v=2" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="style.css" />
-  <noscript><style>.site-loader{display:none!important;}</style></noscript>
 </head>
 <body>
-  <div class="site-loader" id="site-loader" aria-hidden="true">
-    <div class="loader-curtain top"></div>
-    <div class="loader-curtain bottom"></div>
-    <div class="loader-seam"></div>
-    <div class="loader-core">
-      <div class="loader-emblem">
-        <span class="loader-corner tl"></span>
-        <span class="loader-corner tr"></span>
-        <span class="loader-corner bl"></span>
-        <span class="loader-corner br"></span>
-        <span class="loader-diamond"></span>
-        <svg class="loader-svg" viewBox="0 0 32 32" width="42" height="42" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="loaderBladeGrad" x1="5" y1="4" x2="10" y2="28" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#ffffff" />
-              <stop offset="100%" stop-color="#94d8f8" />
-            </linearGradient>
-            <linearGradient id="loaderPrismGrad" x1="12" y1="4" x2="27" y2="28" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#4cc9f0" />
-              <stop offset="100%" stop-color="#8ef6d0" />
-            </linearGradient>
-          </defs>
-          <path d="M5 7.5L9.5 4V28L5 24.5V7.5Z" fill="url(#loaderBladeGrad)" />
-          <path d="M12.5 4L27 16L12.5 28V22.4L20.3 16L12.5 9.6V4Z" fill="url(#loaderPrismGrad)" />
-          <path d="M13.5 13.4L16.1 16L13.5 18.6L10.9 16L13.5 13.4Z" fill="#8ef6d0" />
-        </svg>
-      </div>
-      <div class="loader-brand">DAVID LOPES</div>
-      <div class="loader-bar"><span class="loader-bar-fill"></span></div>
-      <div class="loader-meta">
-        <span class="loader-percent" id="loader-percent">00%</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="cursor-glow" aria-hidden="true"></div>
-  <div class="custom-cursor-ring" aria-hidden="true"></div>
-  <div class="custom-cursor-dot" aria-hidden="true"></div>
   <a class="skip-link" href="#main-content" data-i18n="skip.content">Saltar para o conteúdo principal</a>
 
   <header class="site-header">
     <nav class="navbar" aria-label="Navegação principal" data-i18n-attr="aria-label:nav.aria">
       <a href="#home" class="logo">
         <span class="logo-mark" aria-hidden="true">
-          <span class="logo-diamond"></span>
-          <svg class="logo-svg" viewBox="0 0 32 32" width="17" height="17" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="dlBladeGrad" x1="5" y1="4" x2="10" y2="28" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#ffffff" />
-                <stop offset="100%" stop-color="#94d8f8" />
-              </linearGradient>
-              <linearGradient id="dlPrismGrad" x1="12" y1="4" x2="27" y2="28" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#4cc9f0" />
-                <stop offset="100%" stop-color="#8ef6d0" />
-              </linearGradient>
-            </defs>
-            <path class="logo-blade" d="M5 7.5L9.5 4V28L5 24.5V7.5Z" fill="url(#dlBladeGrad)" />
-            <path class="logo-prism" d="M12.5 4L27 16L12.5 28V22.4L20.3 16L12.5 9.6V4Z" fill="url(#dlPrismGrad)" />
-            <path class="logo-spark" d="M13.5 13.4L16.1 16L13.5 18.6L10.9 16L13.5 13.4Z" fill="#8ef6d0" />
+          <svg class="logo-svg" viewBox="0 0 32 32" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path class="logo-blade" d="M5 7.5L9.5 4V28L5 24.5V7.5Z" fill="#210124" />
+            <path class="logo-prism" d="M12.5 4L27 16L12.5 28V22.4L20.3 16L12.5 9.6V4Z" fill="#750D37" />
+            <path class="logo-spark" d="M13.5 13.4L16.1 16L13.5 18.6L10.9 16L13.5 13.4Z" fill="#B3DEC1" />
           </svg>
         </span>
         <span>David Lopes</span>
@@ -94,33 +53,52 @@
         <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
         <li><a href="#contacto" data-i18n="nav.contacts">Contactos</a></li>
       </ul>
-      <button class="cmd-trigger" type="button" aria-label="Abrir pesquisa rápida (Ctrl+K)" title="Ctrl+K" data-i18n-attr="aria-label:cmd.triggerAria" data-cmd-open>
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="11" cy="11" r="7"></circle>
-          <path d="m20 20-3.5-3.5"></path>
-        </svg>
-      </button>
-      <button class="language-toggle" type="button" aria-label="Switch to English" data-lang-toggle>
-        <span data-i18n="language.current">PT</span>
-        <span aria-hidden="true">/</span>
-        <span data-i18n="language.next">EN</span>
-      </button>
+      <div class="nav-utils">
+        <button class="cmd-trigger" type="button" aria-label="Abrir pesquisa rápida (Ctrl+K)" title="Ctrl+K" data-i18n-attr="aria-label:cmd.triggerAria" data-cmd-open>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+          <kbd class="cmd-kbd" aria-hidden="true">Ctrl+K</kbd>
+        </button>
+        <button class="theme-toggle" type="button" aria-label="Ativar modo escuro" aria-pressed="false" data-theme-toggle>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg>
+        </button>
+        <button class="language-toggle" type="button" aria-label="Switch to English" data-lang-toggle>
+          <span data-i18n="language.current">PT</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span data-i18n="language.next">EN</span>
+        </button>
+      </div>
     </nav>
     <div class="scroll-progress" aria-hidden="true"></div>
   </header>
 
   <main id="main-content">
-    <section id="home" class="hero section reveal">
+    <section id="home" class="hero section">
       <div class="hero-content">
-        <p class="eyebrow" data-i18n="hero.eyebrow">Web &amp; Software Development / UI Design / Multimédia</p>
+        <p class="eyebrow" data-i18n="hero.eyebrow">Full-Stack Development / UI Design / Multimédia</p>
         <h1 data-i18n="hero.title">Olá, sou o David.</h1>
-        <p class="hero-kicker" data-i18n="hero.kicker">Web &amp; Software Developer e UI designer com background em Engenharia de Multimédia.</p>
+        <p class="hero-kicker" data-i18n="hero.kicker">Full-Stack Developer e UI designer com background em Engenharia de Multimédia.</p>
         <p class="hero-text" data-i18n="hero.text">Gosto de transformar ideias em interfaces claras, modernas e fáceis de usar, com atenção ao detalhe visual e à experiência do utilizador.</p>
         <div class="hero-actions">
           <a class="button primary" href="#projetos" data-i18n="hero.projectsCta">Ver projetos</a>
           <a class="button secondary" href="#contacto" data-i18n="hero.contactCta">Contacta-me</a>
-          <a class="button secondary" href="files/David_Lopes_CV.pdf" download data-i18n="hero.cvCta">Transferir CV</a>
-          <a class="button secondary" href="files/David_Lopes_Portfolio.pdf" download data-i18n="hero.portfolioCta">Transferir Portfólio (PDF)</a>
+          <a class="button ghost" href="files/David_Lopes_CV.pdf" download data-i18n="hero.cvCta">Transferir CV</a>
+          <a class="button ghost" href="files/David_Lopes_Portfolio.pdf" download data-i18n="hero.portfolioCta">Transferir Portfólio (PDF)</a>
         </div>
       </div>
 
@@ -128,11 +106,6 @@
         <div class="portrait-card">
           <div class="portrait-media">
             <img src="files/me.jpg" alt="David Lopes" fetchpriority="high" />
-            <span class="portrait-corner tl" aria-hidden="true"></span>
-            <span class="portrait-corner tr" aria-hidden="true"></span>
-            <span class="portrait-corner bl" aria-hidden="true"></span>
-            <span class="portrait-corner br" aria-hidden="true"></span>
-            <span class="portrait-scan" aria-hidden="true"></span>
           </div>
           <div class="portrait-caption">
             <div class="portrait-status-row">
@@ -144,11 +117,11 @@
             </div>
             <div class="portrait-meta">
               <div class="portrait-stat">
-                <strong>14+</strong>
+                <strong data-count-to="14" data-count-suffix="+">14+</strong>
                 <span data-i18n="hero.metaProjects">Projetos</span>
               </div>
               <div class="portrait-stat">
-                <strong>18+</strong>
+                <strong data-count-to="18" data-count-suffix="+">18+</strong>
                 <span data-i18n="hero.metaTools">Ferramentas</span>
               </div>
               <div class="portrait-stat">
@@ -161,13 +134,34 @@
       </div>
     </section>
 
+    <div class="hero-strip" role="region" aria-label="Principais áreas de especialidade" data-i18n-attr="aria-label:hero.stripAria">
+      <ul class="hero-strip-list">
+        <li class="hero-strip-item">
+          <span class="hero-strip-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.strip.fullstack">Full-Stack Web</span>
+        </li>
+        <li class="hero-strip-item">
+          <span class="hero-strip-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.strip.uiux">UI/UX &amp; Design Systems</span>
+        </li>
+        <li class="hero-strip-item">
+          <span class="hero-strip-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.strip.motion">Motion Graphics &amp; 3D</span>
+        </li>
+        <li class="hero-strip-item">
+          <span class="hero-strip-dot" aria-hidden="true"></span>
+          <span data-i18n="hero.strip.location">Lisboa · Remoto / Híbrido</span>
+        </li>
+      </ul>
+    </div>
+
     <section id="about" class="about section reveal">
       <div class="section-heading">
-        <p class="eyebrow" data-i18n="about.eyebrow">Sobre mim</p>
+        <p class="eyebrow" data-section-num="01" data-i18n="about.eyebrow">Sobre mim</p>
         <h2 data-i18n="about.title">Perfil criativo e técnico</h2>
       </div>
       <div class="about-content">
-        <p data-i18n="about.text">Sou o David Lopes, Web &amp; Software Developer e UI designer com formação em Engenharia de Multimédia. Gosto de criar experiências digitais claras, modernas e funcionais, juntando design visual, interação, desenvolvimento web, software e multimédia. Procuro projetos onde possa transformar ideias em produtos bem estruturados, acessíveis e fáceis de usar.</p>
+        <p data-i18n="about.text">Sou o David Lopes, Full-Stack Developer e UI designer com formação em Engenharia de Multimédia. Trabalho de ponta a ponta — do design de interfaces em Figma ao desenvolvimento de websites e aplicações com React, Angular, Node.js, PHP e SQL, complementado por 3D e motion. Procuro oportunidades e projetos na área de desenvolvimento web, software e web design onde possa criar produtos digitais bem estruturados, rápidos e acessíveis.</p>
       </div>
       <div class="about-highlights">
         <article class="highlight-card">
@@ -186,13 +180,19 @@
         <article class="highlight-card">
           <p class="highlight-label" data-i18n="about.experience.label">Experiência técnica</p>
           <ul class="highlight-list">
-            <li>
+            <li class="highlight-expandable" tabindex="0">
               <strong data-i18n="about.experience.lnec">Estágio em Modelação 3D (Blender)</strong>
               <span>LNEC · 2022</span>
+              <div class="highlight-detail-wrap">
+                <p class="highlight-detail" data-i18n="about.experience.lnecDetail">Modelação, texturização e visualização 3D de ativos técnicos em Blender.</p>
+              </div>
             </li>
-            <li>
+            <li class="highlight-expandable" tabindex="0">
               <strong data-i18n="about.experience.it">Estágio em Informática</strong>
               <span>Academia dos Saberes · 2019</span>
+              <div class="highlight-detail-wrap">
+                <p class="highlight-detail" data-i18n="about.experience.itDetail">Suporte técnico a utilizadores, manutenção de hardware/software e apoio a redes.</p>
+              </div>
             </li>
           </ul>
         </article>
@@ -214,115 +214,148 @@
 
     <section id="skills" class="skills-section section reveal">
       <div class="section-heading">
-        <p class="eyebrow" data-i18n="skills.eyebrow">Stack</p>
+        <p class="eyebrow" data-section-num="02" data-i18n="skills.eyebrow">Stack</p>
         <h2 data-i18n="skills.title">Skill Set</h2>
         <p class="section-intro" data-i18n="skills.intro">Ferramentas e áreas que uso para desenhar interfaces, desenvolver experiências web e criar conteúdos multimédia.</p>
       </div>
-      <div class="skills-grid">
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=html" alt="HTML" loading="lazy" decoding="async" />
-          <span>HTML</span>
-          <p class="skill-summary" data-i18n="skills.summary.html">Estrutura o conteúdo e a base semântica das páginas web.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=css" alt="CSS" loading="lazy" decoding="async" />
-          <span>CSS</span>
-          <p class="skill-summary" data-i18n="skills.summary.css">Define estilos, layouts responsivos, animações e identidade visual.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" loading="lazy" decoding="async" />
-          <span>JavaScript</span>
-          <p class="skill-summary" data-i18n="skills.summary.javascript">Adiciona interação, lógica e comportamento dinâmico às interfaces.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" loading="lazy" decoding="async" />
-          <span>TypeScript</span>
-          <p class="skill-summary" data-i18n="skills.summary.typescript">Superset de JavaScript que adiciona tipagem estática e segurança ao código.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=angular" alt="Angular" loading="lazy" decoding="async" />
-          <span>Angular</span>
-          <p class="skill-summary" data-i18n="skills.summary.angular">Framework para aplicações web estruturadas, escaláveis e reativas.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=react" alt="React" loading="lazy" decoding="async" />
-          <span>React</span>
-          <p class="skill-summary" data-i18n="skills.summary.react">Biblioteca para construir interfaces por componentes reutilizáveis.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=nodejs" alt="Node.js" loading="lazy" decoding="async" />
-          <span>Node.js</span>
-          <p class="skill-summary" data-i18n="skills.summary.nodejs">Ambiente JavaScript para criar servidores, APIs e ferramentas web.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=java" alt="Java" loading="lazy" decoding="async" />
-          <span>Java</span>
-          <p class="skill-summary" data-i18n="skills.summary.java">Linguagem orientada a objetos para lógica, apps e bases sólidas de programação.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=php" alt="PHP" loading="lazy" decoding="async" />
-          <span>PHP</span>
-          <p class="skill-summary" data-i18n="skills.summary.php">Linguagem server-side usada para sites dinâmicos e integração com bases de dados.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img class="framed-skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="SQL" loading="lazy" decoding="async" />
-          <span>SQL</span>
-          <p class="skill-summary" data-i18n="skills.summary.sql">Consulta, organiza e relaciona dados em bases de dados relacionais.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=git" alt="Git" loading="lazy" decoding="async" />
-          <span>Git</span>
-          <p class="skill-summary" data-i18n="skills.summary.git">Sistema de controlo de versões para gerir e rastrear o histórico do código.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=figma" alt="Figma" loading="lazy" decoding="async" />
-          <span>Figma</span>
-          <p class="skill-summary" data-i18n="skills.summary.figma">Ferramenta de design e prototipagem colaborativa para interfaces digitais.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=ai" alt="Adobe Illustrator" loading="lazy" decoding="async" />
-          <span>Adobe Illustrator</span>
-          <p class="skill-summary" data-i18n="skills.summary.illustrator">Cria ilustrações vetoriais, logótipos, ícones e peças gráficas escaláveis.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=ps" alt="Adobe Photoshop" loading="lazy" decoding="async" />
-          <span>Adobe Photoshop</span>
-          <p class="skill-summary" data-i18n="skills.summary.photoshop">Edita imagens, composições visuais, mockups e tratamento gráfico.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=pr" alt="Premiere Pro" loading="lazy" decoding="async" />
-          <span>Premiere Pro</span>
-          <p class="skill-summary" data-i18n="skills.summary.premiere">Edita vídeo, ritmo, cortes, áudio e conteúdos para formatos digitais.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=ae" alt="After Effects" loading="lazy" decoding="async" />
-          <span>After Effects</span>
-          <p class="skill-summary" data-i18n="skills.summary.afterEffects">Produz motion graphics, animações, títulos e efeitos visuais.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=blender" alt="Blender" loading="lazy" decoding="async" />
-          <span>Blender</span>
-          <p class="skill-summary" data-i18n="skills.summary.blender">Modela, ilumina, anima e renderiza projetos 3D.</p>
-        </article>
-        <article class="skill-card" tabindex="0">
-          <img src="https://skillicons.dev/icons?i=unity" alt="Unity" loading="lazy" decoding="async" />
-          <span>Unity</span>
-          <p class="skill-summary" data-i18n="skills.summary.unity">Cria experiências interativas, jogos e protótipos em tempo real.</p>
-        </article>
+      <div class="skills-groups">
+        <div class="skill-group">
+          <div class="skill-group-header">
+            <h3 class="skill-group-title" data-i18n="skills.group.frontend">Frontend &amp; UI</h3>
+            <span class="skill-group-count" aria-hidden="true">06</span>
+          </div>
+          <div class="skills-grid">
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=html" alt="HTML" loading="lazy" decoding="async" />
+              <span>HTML</span>
+              <p class="skill-summary" data-i18n="skills.summary.html">Estrutura o conteúdo e a base semântica das páginas web.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=css" alt="CSS" loading="lazy" decoding="async" />
+              <span>CSS</span>
+              <p class="skill-summary" data-i18n="skills.summary.css">Define estilos, layouts responsivos, animações e identidade visual.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" loading="lazy" decoding="async" />
+              <span>JavaScript</span>
+              <p class="skill-summary" data-i18n="skills.summary.javascript">Adiciona interação, lógica e comportamento dinâmico às interfaces.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" loading="lazy" decoding="async" />
+              <span>TypeScript</span>
+              <p class="skill-summary" data-i18n="skills.summary.typescript">Superset de JavaScript que adiciona tipagem estática e segurança ao código.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=angular" alt="Angular" loading="lazy" decoding="async" />
+              <span>Angular</span>
+              <p class="skill-summary" data-i18n="skills.summary.angular">Framework para aplicações web estruturadas, escaláveis e reativas.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=react" alt="React" loading="lazy" decoding="async" />
+              <span>React</span>
+              <p class="skill-summary" data-i18n="skills.summary.react">Biblioteca para construir interfaces por componentes reutilizáveis.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-header">
+            <h3 class="skill-group-title" data-i18n="skills.group.backend">Backend, Dados &amp; Core</h3>
+            <span class="skill-group-count" aria-hidden="true">06</span>
+          </div>
+          <div class="skills-grid">
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=nodejs" alt="Node.js" loading="lazy" decoding="async" />
+              <span>Node.js</span>
+              <p class="skill-summary" data-i18n="skills.summary.nodejs">Ambiente JavaScript para criar servidores, APIs e ferramentas web.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=java" alt="Java" loading="lazy" decoding="async" />
+              <span>Java</span>
+              <p class="skill-summary" data-i18n="skills.summary.java">Linguagem orientada a objetos para lógica, apps e bases sólidas de programação.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=php" alt="PHP" loading="lazy" decoding="async" />
+              <span>PHP</span>
+              <p class="skill-summary" data-i18n="skills.summary.php">Linguagem server-side usada para sites dinâmicos e integração com bases de dados.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=py" alt="Python" loading="lazy" decoding="async" />
+              <span>Python</span>
+              <p class="skill-summary" data-i18n="skills.summary.python">Linguagem versátil usada para automação, scripts, backend e análise de dados.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img class="framed-skill-icon" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="SQL" loading="lazy" decoding="async" />
+              <span>SQL</span>
+              <p class="skill-summary" data-i18n="skills.summary.sql">Consulta, organiza e relaciona dados em bases de dados relacionais.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=git" alt="Git" loading="lazy" decoding="async" />
+              <span>Git</span>
+              <p class="skill-summary" data-i18n="skills.summary.git">Sistema de controlo de versões para gerir e rastrear o histórico do código.</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-header">
+            <h3 class="skill-group-title" data-i18n="skills.group.creative">Design, Motion &amp; 3D</h3>
+            <span class="skill-group-count" aria-hidden="true">07</span>
+          </div>
+          <div class="skills-grid skills-grid--seven">
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=figma" alt="Figma" loading="lazy" decoding="async" />
+              <span>Figma</span>
+              <p class="skill-summary" data-i18n="skills.summary.figma">Ferramenta de design e prototipagem colaborativa para interfaces digitais.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=ai" alt="Adobe Illustrator" loading="lazy" decoding="async" />
+              <span>Adobe Illustrator</span>
+              <p class="skill-summary" data-i18n="skills.summary.illustrator">Cria ilustrações vetoriais, logótipos, ícones e peças gráficas escaláveis.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=ps" alt="Adobe Photoshop" loading="lazy" decoding="async" />
+              <span>Adobe Photoshop</span>
+              <p class="skill-summary" data-i18n="skills.summary.photoshop">Edita imagens, composições visuais, mockups e tratamento gráfico.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=pr" alt="Premiere Pro" loading="lazy" decoding="async" />
+              <span>Premiere Pro</span>
+              <p class="skill-summary" data-i18n="skills.summary.premiere">Edita vídeo, ritmo, cortes, áudio e conteúdos para formatos digitais.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=ae" alt="After Effects" loading="lazy" decoding="async" />
+              <span>After Effects</span>
+              <p class="skill-summary" data-i18n="skills.summary.afterEffects">Produz motion graphics, animações, títulos e efeitos visuais.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=blender" alt="Blender" loading="lazy" decoding="async" />
+              <span>Blender</span>
+              <p class="skill-summary" data-i18n="skills.summary.blender">Modela, ilumina, anima e renderiza projetos 3D.</p>
+            </article>
+            <article class="skill-card" tabindex="0">
+              <img src="https://skillicons.dev/icons?i=unity" alt="Unity" loading="lazy" decoding="async" />
+              <span>Unity</span>
+              <p class="skill-summary" data-i18n="skills.summary.unity">Cria experiências interativas, jogos e protótipos em tempo real.</p>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
     <section id="projetos" class="projects section reveal">
-      <div class="section-heading">
-        <p class="eyebrow" data-i18n="projects.eyebrow">Portefólio</p>
-        <h2 data-i18n="projects.title">Projetos selecionados</h2>
-      </div>
+      <div class="projects-header">
+        <div class="section-heading">
+          <p class="eyebrow" data-section-num="03" data-i18n="projects.eyebrow">Portefólio</p>
+          <h2 data-i18n="projects.title">Projetos selecionados</h2>
+        </div>
 
-      <div class="project-filters" role="group" aria-label="Categorias de projetos" data-i18n-attr="aria-label:projects.categoriesAria">
-        <button class="category-btn active" type="button" data-project-filter="all" aria-pressed="true" data-i18n="projects.filter.all">Todos</button>
-        <button class="category-btn" type="button" data-project-filter="web" aria-pressed="false" data-i18n="projects.filter.web">Web</button>
-        <button class="category-btn" type="button" data-project-filter="multimedia" aria-pressed="false" data-i18n="projects.filter.multimedia">Multimédia</button>
-        <button class="category-btn" type="button" data-project-filter="design" aria-pressed="false" data-i18n="projects.filter.design">Design &amp; 3D</button>
+        <div class="project-filters" role="group" aria-label="Categorias de projetos" data-i18n-attr="aria-label:projects.categoriesAria">
+          <button class="category-btn active" type="button" data-project-filter="all" aria-pressed="true" data-i18n="projects.filter.all">Todos</button>
+          <button class="category-btn" type="button" data-project-filter="web" aria-pressed="false" data-i18n="projects.filter.web">Web</button>
+          <button class="category-btn" type="button" data-project-filter="multimedia" aria-pressed="false" data-i18n="projects.filter.multimedia">Multimédia</button>
+          <button class="category-btn" type="button" data-project-filter="design" aria-pressed="false" data-i18n="projects.filter.design">Design &amp; 3D</button>
+        </div>
       </div>
 
       <div class="projects-grid">
@@ -592,41 +625,38 @@
         </article>
       </div>
     </section>
-    
 
-    <section id="contacto" class="contact section reveal">
-      <div>
-        <p class="eyebrow" data-i18n="contact.eyebrow">Pronto a criar</p>
-        <h2 data-i18n="contact.title">Vamos falar?</h2>
-      </div>
-      <div class="contact-actions">
-        <a class="button primary" href="mailto:davidjplopes@gmail.com">davidjplopes@gmail.com</a>
-        <button class="button secondary copy-email-btn" type="button" data-copy-email="davidjplopes@gmail.com" data-i18n="contact.copyEmail">Copiar email</button>
-        <a class="button secondary" href="https://www.linkedin.com/in/david-lopes-774a16228/" target="_blank" rel="noreferrer">LinkedIn</a>
-        <a class="button secondary" href="https://github.com/dlopes02" target="_blank" rel="noreferrer">GitHub</a>
+    <section id="contacto" class="contact-band">
+      <div class="contact section reveal">
+        <div class="contact-heading">
+          <p class="eyebrow" data-section-num="04" data-i18n="contact.eyebrow">Pronto a criar</p>
+          <h2 data-i18n="contact.title">Vamos falar?</h2>
+        </div>
+        <div class="contact-actions">
+          <a class="button primary" href="mailto:davidjplopes@gmail.com">davidjplopes@gmail.com</a>
+          <button class="button secondary copy-email-btn" type="button" data-copy-email="davidjplopes@gmail.com" data-i18n="contact.copyEmail">Copiar email</button>
+          <a class="button secondary" href="https://www.linkedin.com/in/david-lopes-774a16228/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a class="button secondary" href="https://github.com/dlopes02" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p data-i18n="footer.rights">&copy; 2026 David Lopes. Todos os direitos reservados.</p>
-  </footer>
-
-  <aside class="scroll-rail" aria-label="Progresso das secções">
-    <div class="scroll-rail-track" aria-hidden="true">
-      <span class="scroll-rail-fill"></span>
+    <div class="footer-inner">
+      <p data-i18n="footer.rights">&copy; 2026 David Lopes. Todos os direitos reservados.</p>
     </div>
-    <a class="scroll-rail-dot is-active" href="#home" data-section="home"><span>01</span></a>
-    <a class="scroll-rail-dot" href="#about" data-section="about"><span>02</span></a>
-    <a class="scroll-rail-dot" href="#skills" data-section="skills"><span>03</span></a>
-    <a class="scroll-rail-dot" href="#projetos" data-section="projetos"><span>04</span></a>
-    <a class="scroll-rail-dot" href="#contacto" data-section="contacto"><span>05</span></a>
-  </aside>
+  </footer>
 
   <div class="cmd-backdrop" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Pesquisa rápida" data-i18n-attr="aria-label:cmd.dialogAria" hidden>
     <div class="cmd-dialog">
       <div class="cmd-input-row">
-        <span class="cmd-icon" aria-hidden="true">⌕</span>
+        <span class="cmd-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="m20 20-3.5-3.5"></path>
+          </svg>
+        </span>
         <input class="cmd-input" type="text" autocomplete="off" spellcheck="false" placeholder="Pesquisar projetos, secções ou ações..." data-i18n-attr="placeholder:cmd.placeholder" />
         <button class="cmd-esc" type="button" data-cmd-close>ESC</button>
       </div>

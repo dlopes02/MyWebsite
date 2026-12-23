@@ -2,7 +2,7 @@ const translations = {
   'pt-PT': {
     'skip.content': 'Saltar para o conteúdo principal',
     'meta.title': 'Portefólio | David Lopes',
-    'meta.description': 'Portefólio de David Lopes, Web & Software Developer, UI designer e engenheiro multimédia.',
+    'meta.description': 'Portefólio de David Lopes, Full-Stack Developer, UI designer e engenheiro multimédia.',
     'nav.aria': 'Navegação principal',
     'nav.menu': 'Abrir menu',
     'nav.home': 'Início',
@@ -13,9 +13,11 @@ const translations = {
     'language.current': 'PT',
     'language.next': 'EN',
     'language.toggleAria': 'Switch to English',
-    'hero.eyebrow': 'Web & Software Development / UI Design / Multimédia',
+    'theme.toDark': 'Ativar modo escuro',
+    'theme.toLight': 'Ativar modo claro',
+    'hero.eyebrow': 'Full-Stack Development / UI Design / Multimédia',
     'hero.title': 'Olá, sou o David.',
-    'hero.kicker': 'Web & Software Developer e UI designer com background em Engenharia de Multimédia.',
+    'hero.kicker': 'Full-Stack Developer e UI designer com background em Engenharia de Multimédia.',
     'hero.text': 'Gosto de transformar ideias em interfaces claras, modernas e fáceis de usar, com atenção ao detalhe visual e à experiência do utilizador.',
     'hero.projectsCta': 'Ver projetos',
     'hero.contactCta': 'Contacta-me',
@@ -25,15 +27,22 @@ const translations = {
     'hero.metaProjects': 'Projetos',
     'hero.metaTools': 'Ferramentas',
     'hero.metaDegree': 'Eng. Multimédia',
+    'hero.stripAria': 'Principais áreas de especialidade',
+    'hero.strip.fullstack': 'Full-Stack Web',
+    'hero.strip.uiux': 'UI/UX & Design Systems',
+    'hero.strip.motion': 'Motion Graphics & 3D',
+    'hero.strip.location': 'Lisboa · Remoto / Híbrido',
     'about.eyebrow': 'Sobre mim',
     'about.title': 'Perfil criativo e técnico',
-    'about.text': 'Sou o David Lopes, Web & Software Developer e UI designer com formação em Engenharia de Multimédia. Gosto de criar experiências digitais claras, modernas e funcionais, juntando design visual, interação, desenvolvimento web, software e multimédia. Procuro projetos onde possa transformar ideias em produtos bem estruturados, acessíveis e fáceis de usar.',
+    'about.text': 'Sou o David Lopes, Full-Stack Developer e UI designer com formação em Engenharia de Multimédia. Trabalho de ponta a ponta — do design de interfaces em Figma ao desenvolvimento de websites e aplicações com React, Angular, Node.js, PHP e SQL, complementado por 3D e motion. Procuro oportunidades e projetos na área de desenvolvimento web, software e web design onde possa criar produtos digitais bem estruturados, rápidos e acessíveis.',
     'about.education.label': 'Formação',
     'about.education.degree': 'Licenciatura em Engenharia Multimédia',
     'about.education.ctesp': 'CTeSP em Desenvolvimento de Produtos Multimédia',
     'about.experience.label': 'Experiência técnica',
     'about.experience.lnec': 'Estágio em Modelação 3D (Blender)',
+    'about.experience.lnecDetail': 'Modelação, texturização e visualização 3D de ativos técnicos em Blender.',
     'about.experience.it': 'Estágio em Informática',
+    'about.experience.itDetail': 'Suporte técnico a utilizadores, manutenção de hardware/software e apoio a redes.',
     'about.info.label': 'Localização & Idiomas',
     'about.info.location': 'Lisboa, Portugal',
     'about.info.availability': 'Presencial, híbrido ou remoto',
@@ -42,6 +51,9 @@ const translations = {
     'skills.eyebrow': 'Stack',
     'skills.title': 'Skill Set',
     'skills.intro': 'Ferramentas e áreas que uso para desenhar interfaces, desenvolver experiências web e criar conteúdos multimédia.',
+    'skills.group.frontend': 'Frontend & UI',
+    'skills.group.backend': 'Backend, Dados & Core',
+    'skills.group.creative': 'Design, Motion & 3D',
     'skills.summary.html': 'Estrutura o conteúdo e a base semântica das páginas web.',
     'skills.summary.css': 'Define estilos, layouts responsivos, animações e identidade visual.',
     'skills.summary.javascript': 'Adiciona interação, lógica e comportamento dinâmico às interfaces.',
@@ -51,6 +63,7 @@ const translations = {
     'skills.summary.nodejs': 'Ambiente JavaScript para criar servidores, APIs e ferramentas web.',
     'skills.summary.java': 'Linguagem orientada a objetos para lógica, apps e bases sólidas de programação.',
     'skills.summary.php': 'Linguagem server-side usada para sites dinâmicos e integração com bases de dados.',
+    'skills.summary.python': 'Linguagem versátil usada para automação, scripts, backend e análise de dados.',
     'skills.summary.sql': 'Consulta, organiza e relaciona dados em bases de dados relacionais.',
     'skills.summary.git': 'Sistema de controlo de versões para gerir e rastrear o histórico do código.',
     'skills.summary.figma': 'Ferramenta de design e prototipagem colaborativa para interfaces digitais.',
@@ -135,6 +148,8 @@ const translations = {
     'cmd.action.portfolio': 'Transferir Portfólio (PDF)',
     'cmd.action.copyEmail': 'Copiar email (davidjplopes@gmail.com)',
     'cmd.action.lang': 'Mudar idioma para Inglês',
+    'cmd.action.themeToDark': 'Mudar para modo escuro',
+    'cmd.action.themeToLight': 'Mudar para modo claro',
     'cmd.action.github': 'Abrir perfil GitHub',
     'cmd.action.linkedin': 'Abrir perfil LinkedIn',
     'footer.rights': '© 2026 David Lopes. Todos os direitos reservados.'
@@ -142,7 +157,7 @@ const translations = {
   en: {
     'skip.content': 'Skip to main content',
     'meta.title': 'Portfolio | David Lopes',
-    'meta.description': 'Portfolio of David Lopes, Web & Software Developer, UI designer and multimedia engineer.',
+    'meta.description': 'Portfolio of David Lopes, Full-Stack Developer, UI designer and multimedia engineer.',
     'nav.aria': 'Main navigation',
     'nav.menu': 'Open menu',
     'nav.home': 'Home',
@@ -153,9 +168,11 @@ const translations = {
     'language.current': 'EN',
     'language.next': 'PT',
     'language.toggleAria': 'Mudar para português',
-    'hero.eyebrow': 'Web & Software Development / UI Design / Multimedia',
+    'theme.toDark': 'Switch to dark mode',
+    'theme.toLight': 'Switch to light mode',
+    'hero.eyebrow': 'Full-Stack Development / UI Design / Multimedia',
     'hero.title': 'Hi, I’m David.',
-    'hero.kicker': 'Web & Software Developer and UI designer with a Multimedia Engineering background.',
+    'hero.kicker': 'Full-Stack Developer and UI designer with a Multimedia Engineering background.',
     'hero.text': 'I like turning ideas into clear, modern and easy-to-use interfaces, with care for visual detail and user experience.',
     'hero.projectsCta': 'View projects',
     'hero.contactCta': 'Contact me',
@@ -165,15 +182,22 @@ const translations = {
     'hero.metaProjects': 'Projects',
     'hero.metaTools': 'Tools & Tech',
     'hero.metaDegree': 'Multimedia Eng.',
+    'hero.stripAria': 'Core areas of expertise',
+    'hero.strip.fullstack': 'Full-Stack Web',
+    'hero.strip.uiux': 'UI/UX & Design Systems',
+    'hero.strip.motion': 'Motion Graphics & 3D',
+    'hero.strip.location': 'Lisbon · Remote / Hybrid',
     'about.eyebrow': 'About me',
     'about.title': 'Creative and technical profile',
-    'about.text': 'I am David Lopes, a Web & Software Developer and UI designer with a Multimedia Engineering background. I enjoy creating clear, modern and functional digital experiences, combining visual design, interaction, web and software development, and multimedia. I am looking for projects where I can turn ideas into well-structured, accessible and easy-to-use products.',
+    'about.text': 'I am David Lopes, a Full-Stack Developer and UI designer with a Multimedia Engineering background. I work end-to-end — from interface design in Figma to building websites and applications with React, Angular, Node.js, PHP, and SQL, complemented by 3D and motion. I am looking for opportunities and projects in web development, software, and web design where I can build well-structured, fast, and accessible digital products.',
     'about.education.label': 'Education',
     'about.education.degree': 'BSc in Multimedia Engineering',
     'about.education.ctesp': 'Higher Technical Course in Multimedia Product Development',
     'about.experience.label': 'Technical experience',
     'about.experience.lnec': '3D Modeling Internship (Blender)',
+    'about.experience.lnecDetail': '3D modeling, texturing and technical asset visualization in Blender.',
     'about.experience.it': 'IT Support Internship',
+    'about.experience.itDetail': 'Technical user support, hardware/software maintenance and network assistance.',
     'about.info.label': 'Location & Languages',
     'about.info.location': 'Lisbon, Portugal',
     'about.info.availability': 'On-site, hybrid or remote',
@@ -182,6 +206,9 @@ const translations = {
     'skills.eyebrow': 'Stack',
     'skills.title': 'Skill Set',
     'skills.intro': 'Tools and areas I use to design interfaces, develop web experiences and create multimedia content.',
+    'skills.group.frontend': 'Frontend & UI',
+    'skills.group.backend': 'Backend, Data & Core',
+    'skills.group.creative': 'Design, Motion & 3D',
     'skills.summary.html': 'Structures page content and semantic foundations for the web.',
     'skills.summary.css': 'Defines visual style, responsive layouts, animation and brand identity.',
     'skills.summary.javascript': 'Adds interaction, logic and dynamic behavior to interfaces.',
@@ -191,6 +218,7 @@ const translations = {
     'skills.summary.nodejs': 'JavaScript runtime for creating servers, APIs and web tooling.',
     'skills.summary.java': 'Object-oriented language for logic, apps and solid programming foundations.',
     'skills.summary.php': 'Server-side language for dynamic websites and database integration.',
+    'skills.summary.python': 'Versatile language used for automation, scripting, backend and data analysis.',
     'skills.summary.sql': 'Queries, organizes and relates data in relational databases.',
     'skills.summary.git': 'Version control system to manage and track code history.',
     'skills.summary.figma': 'Collaborative design and prototyping tool for digital interfaces.',
@@ -275,11 +303,28 @@ const translations = {
     'cmd.action.portfolio': 'Download Portfolio (PDF)',
     'cmd.action.copyEmail': 'Copy email (davidjplopes@gmail.com)',
     'cmd.action.lang': 'Switch language to Portuguese',
+    'cmd.action.themeToDark': 'Switch to dark mode',
+    'cmd.action.themeToLight': 'Switch to light mode',
     'cmd.action.github': 'Open GitHub profile',
     'cmd.action.linkedin': 'Open LinkedIn profile',
     'footer.rights': '© 2026 David Lopes. All rights reserved.'
   }
 };
+
+const pillSyncCallbacks = [];
+
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function syncSlidingPills(instant = false) {
+  pillSyncCallbacks.forEach((callback) => callback(instant));
+}
+
+function getCurrentDictionary() {
+  const lang = document.documentElement.lang;
+  return translations[lang] || translations['pt-PT'];
+}
 
 function setLanguage(language) {
   const dictionary = translations[language] || translations['pt-PT'];
@@ -305,7 +350,167 @@ function setLanguage(language) {
 
   const toggle = document.querySelector('[data-lang-toggle]');
   toggle?.setAttribute('aria-label', dictionary['language.toggleAria']);
+  syncThemeToggleAria();
   localStorage.setItem('portfolio-language', language);
+  window.requestAnimationFrame(() => syncSlidingPills(false));
+}
+
+function isDarkTheme() {
+  return document.documentElement.dataset.theme === 'dark';
+}
+
+function syncThemeToggleAria() {
+  const toggle = document.querySelector('[data-theme-toggle]');
+  if (!toggle) return;
+  const dark = isDarkTheme();
+  const dictionary = getCurrentDictionary();
+  const label = dark ? dictionary['theme.toLight'] : dictionary['theme.toDark'];
+  toggle.setAttribute('aria-label', label);
+  toggle.setAttribute('title', label);
+  toggle.setAttribute('aria-pressed', String(dark));
+}
+
+function setTheme(theme) {
+  const isDark = theme === 'dark';
+  if (isDark) {
+    document.documentElement.dataset.theme = 'dark';
+  } else {
+    delete document.documentElement.dataset.theme;
+  }
+  try {
+    localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
+  } catch {}
+  syncThemeToggleAria();
+}
+
+let themeFallbackTimer;
+
+function toggleThemeWithTransition(originElement) {
+  const nextTheme = isDarkTheme() ? 'light' : 'dark';
+
+  if (prefersReducedMotion()) {
+    setTheme(nextTheme);
+    return;
+  }
+
+  if (typeof document.startViewTransition !== 'function') {
+    document.documentElement.classList.add('theme-transitioning');
+    setTheme(nextTheme);
+    clearTimeout(themeFallbackTimer);
+    themeFallbackTimer = window.setTimeout(() => {
+      document.documentElement.classList.remove('theme-transitioning');
+    }, 260);
+    return;
+  }
+
+  const trigger = originElement || document.querySelector('[data-theme-toggle]');
+  const rect = trigger?.getBoundingClientRect();
+  const x = rect && rect.width ? rect.left + rect.width / 2 : window.innerWidth - 48;
+  const y = rect && rect.height ? rect.top + rect.height / 2 : 36;
+  const endRadius = Math.hypot(
+    Math.max(x, window.innerWidth - x),
+    Math.max(y, window.innerHeight - y)
+  );
+
+  try {
+    const transition = document.startViewTransition(() => {
+      setTheme(nextTheme);
+    });
+
+    transition.ready
+      .then(() => {
+        document.documentElement.animate(
+          {
+            clipPath: [
+              `circle(0px at ${x}px ${y}px)`,
+              `circle(${endRadius}px at ${x}px ${y}px)`
+            ]
+          },
+          {
+            duration: 340,
+            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+            pseudoElement: '::view-transition-new(root)'
+          }
+        );
+      })
+      .catch(() => {});
+  } catch {
+    setTheme(nextTheme);
+  }
+}
+
+function setupThemeToggle() {
+  const toggle = document.querySelector('[data-theme-toggle]');
+  if (!toggle) return;
+
+  let savedTheme = 'light';
+  try {
+    savedTheme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light';
+  } catch {}
+  setTheme(savedTheme);
+
+  toggle.addEventListener('click', () => {
+    toggleThemeWithTransition(toggle);
+  });
+}
+
+function setupHeaderScroll() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+
+  let ticking = false;
+
+  const updateHeader = () => {
+    ticking = false;
+    header.classList.toggle('is-scrolled', window.scrollY > 12);
+  };
+
+  updateHeader();
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateHeader);
+    }
+  }, { passive: true });
+}
+
+function setupHeroCountUp() {
+  const counters = Array.from(document.querySelectorAll('.portrait-meta [data-count-to]'));
+  if (!counters.length) return;
+
+  if (prefersReducedMotion()) {
+    counters.forEach((el) => {
+      const target = Number(el.dataset.countTo) || 0;
+      const suffix = el.dataset.countSuffix || '';
+      el.textContent = `${target}${suffix}`;
+    });
+    return;
+  }
+
+  const duration = 550;
+  const startDelay = 70;
+
+  window.setTimeout(() => {
+    const startTime = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+
+      counters.forEach((el) => {
+        const target = Number(el.dataset.countTo) || 0;
+        const suffix = el.dataset.countSuffix || '';
+        const value = progress >= 1 ? target : Math.round(target * eased);
+        el.textContent = `${value}${suffix}`;
+      });
+
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      }
+    };
+
+    window.requestAnimationFrame(step);
+  }, startDelay);
 }
 
 function setupLanguageToggle() {
@@ -319,201 +524,6 @@ function setupLanguageToggle() {
   toggle.addEventListener('click', () => {
     const nextLanguage = document.documentElement.lang === 'en' ? 'pt-PT' : 'en';
     setLanguage(nextLanguage);
-    scrambleHeroEyebrow();
-  });
-}
-
-let scrambleFrameId = null;
-
-function scrambleHeroEyebrow() {
-  const el = document.querySelector('.hero .eyebrow');
-  if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-  const finalText = el.textContent;
-  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·';
-  const duration = 560;
-  const start = performance.now();
-
-  if (scrambleFrameId) window.cancelAnimationFrame(scrambleFrameId);
-
-  const step = (now) => {
-    const progress = Math.min(1, (now - start) / duration);
-    const revealedCount = Math.floor(progress * finalText.length);
-
-    let output = '';
-    for (let i = 0; i < finalText.length; i += 1) {
-      const char = finalText[i];
-      if (char === ' ' || char === '/' || i < revealedCount) {
-        output += char;
-      } else {
-        output += chars[Math.floor(Math.random() * chars.length)];
-      }
-    }
-
-    el.textContent = output;
-
-    if (progress < 1) {
-      scrambleFrameId = window.requestAnimationFrame(step);
-    } else {
-      el.textContent = finalText;
-      scrambleFrameId = null;
-    }
-  };
-
-  scrambleFrameId = window.requestAnimationFrame(step);
-}
-
-function setupCursorGlow() {
-  const glow = document.querySelector('.cursor-glow');
-  if (
-    !glow ||
-    !window.matchMedia('(hover: hover)').matches ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    return;
-  }
-
-  let targetX = window.innerWidth / 2;
-  let targetY = window.innerHeight / 2;
-  let currentX = targetX;
-  let currentY = targetY;
-  let rafId = null;
-
-  const animate = () => {
-    currentX += (targetX - currentX) * 0.1;
-    currentY += (targetY - currentY) * 0.1;
-    glow.style.transform = `translate3d(${(currentX - 140).toFixed(1)}px, ${(currentY - 140).toFixed(1)}px, 0)`;
-
-    if (Math.abs(targetX - currentX) > 0.4 || Math.abs(targetY - currentY) > 0.4) {
-      rafId = window.requestAnimationFrame(animate);
-    } else {
-      rafId = null;
-    }
-  };
-
-  document.addEventListener('pointermove', (event) => {
-    targetX = event.clientX;
-    targetY = event.clientY;
-    glow.classList.add('is-active');
-    if (!rafId) {
-      rafId = window.requestAnimationFrame(animate);
-    }
-  }, { passive: true });
-
-  document.addEventListener('pointerleave', () => {
-    glow.classList.remove('is-active');
-  });
-}
-
-function setupCustomCursor() {
-  const dot = document.querySelector('.custom-cursor-dot');
-  const ring = document.querySelector('.custom-cursor-ring');
-  if (
-    !dot ||
-    !ring ||
-    !window.matchMedia('(hover: hover) and (pointer: fine)').matches ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    return;
-  }
-
-  let initialized = false;
-  let pendingX = 0;
-  let pendingY = 0;
-  let pendingTarget = null;
-  let rafId = null;
-  const interactiveSelector = 'a, button, .skill-card, .project-card, .cmd-item, [role="button"]';
-
-  const applyCursor = () => {
-    rafId = null;
-    if (!initialized) {
-      initialized = true;
-      document.body.classList.add('has-custom-cursor');
-    }
-
-    const pos = `${pendingX.toFixed(1)}px ${pendingY.toFixed(1)}px`;
-    dot.style.translate = pos;
-    ring.style.translate = pos;
-    dot.classList.add('is-visible');
-    ring.classList.add('is-visible');
-
-    const isInteractive = Boolean(pendingTarget?.closest?.(interactiveSelector));
-    dot.classList.toggle('is-hover', isInteractive);
-    ring.classList.toggle('is-hover', isInteractive);
-  };
-
-  document.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'touch') return;
-    pendingX = event.clientX;
-    pendingY = event.clientY;
-    pendingTarget = event.target;
-    if (!rafId) {
-      rafId = window.requestAnimationFrame(applyCursor);
-    }
-  }, { passive: true });
-
-  document.addEventListener('pointerdown', () => {
-    dot.classList.add('is-pressed');
-    ring.classList.add('is-pressed');
-  });
-
-  document.addEventListener('pointerup', () => {
-    dot.classList.remove('is-pressed');
-    ring.classList.remove('is-pressed');
-  });
-
-  document.addEventListener('pointerleave', () => {
-    if (rafId) {
-      window.cancelAnimationFrame(rafId);
-      rafId = null;
-    }
-    dot.classList.remove('is-visible');
-    ring.classList.remove('is-visible');
-  });
-}
-
-function setupMagneticButtons() {
-  if (
-    !window.matchMedia('(hover: hover)').matches ||
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  ) {
-    return;
-  }
-
-  document.querySelectorAll('.hero-actions .button, .contact-actions .button').forEach((button) => {
-    let rect = null;
-    let rafId = null;
-    let lastX = 0;
-    let lastY = 0;
-
-    button.addEventListener('mouseenter', () => {
-      rect = button.getBoundingClientRect();
-    }, { passive: true });
-
-    button.addEventListener('mousemove', (event) => {
-      if (!rect) rect = button.getBoundingClientRect();
-      lastX = event.clientX;
-      lastY = event.clientY;
-      if (rafId) return;
-      rafId = window.requestAnimationFrame(() => {
-        rafId = null;
-        if (!rect) return;
-        const offsetX = ((lastX - rect.left) / rect.width - 0.5) * 10;
-        const offsetY = ((lastY - rect.top) / rect.height - 0.5) * 8;
-        button.style.transform = `translate3d(${offsetX.toFixed(1)}px, ${(offsetY - 2).toFixed(1)}px, 0)`;
-        button.style.transition = 'transform 110ms ease-out';
-      });
-    }, { passive: true });
-
-    button.addEventListener('mouseleave', () => {
-      rect = null;
-      if (rafId) {
-        window.cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-      button.style.transform = '';
-      button.style.transition = 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1)';
-    });
   });
 }
 
@@ -551,16 +561,68 @@ function setupMenu() {
 }
 
 function setupActiveNav() {
+  const navList = document.querySelector('.nav-links');
   const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
   const sections = navLinks
     .map((link) => document.querySelector(link.getAttribute('href')))
     .filter(Boolean);
 
-  if (!navLinks.length || !sections.length) return;
+  if (!navList || !navLinks.length || !sections.length) return;
+
+  const pill = document.createElement('li');
+  pill.className = 'nav-pill';
+  pill.setAttribute('aria-hidden', 'true');
+  pill.setAttribute('role', 'presentation');
+  navList.prepend(pill);
+
+  let activeLinkEl = null;
+  let pillInitialized = false;
+
+  const updateNavPill = (instant = false) => {
+    if (window.innerWidth <= 720) {
+      navList.classList.remove('has-pill');
+      pill.classList.remove('is-ready');
+      pillInitialized = false;
+      return;
+    }
+
+    const current = activeLinkEl || navList.querySelector('a.is-active');
+    if (!current) return;
+
+    const listRect = navList.getBoundingClientRect();
+    const linkRect = current.getBoundingClientRect();
+    if (!linkRect.width || !linkRect.height) return;
+
+    const x = linkRect.left - listRect.left;
+    const y = linkRect.top - listRect.top;
+
+    if (instant || !pillInitialized) {
+      pill.classList.remove('is-ready');
+    }
+
+    pill.style.width = `${linkRect.width}px`;
+    pill.style.height = `${linkRect.height}px`;
+    pill.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    navList.classList.add('has-pill');
+
+    if (instant || !pillInitialized) {
+      pillInitialized = true;
+      window.requestAnimationFrame(() => {
+        pill.classList.add('is-ready');
+      });
+    }
+  };
+
+  pillSyncCallbacks.push(updateNavPill);
 
   const setActiveLink = (id) => {
+    let changed = false;
     navLinks.forEach((link) => {
       const isActive = link.getAttribute('href') === `#${id}`;
+      if (isActive && activeLinkEl !== link) {
+        activeLinkEl = link;
+        changed = true;
+      }
       link.classList.toggle('is-active', isActive);
       if (isActive) {
         link.setAttribute('aria-current', 'page');
@@ -568,10 +630,9 @@ function setupActiveNav() {
         link.removeAttribute('aria-current');
       }
     });
-
-    document.querySelectorAll('.scroll-rail-dot').forEach((dot) => {
-      dot.classList.toggle('is-active', dot.dataset.section === id);
-    });
+    if (changed || !pillInitialized) {
+      updateNavPill(!pillInitialized);
+    }
   };
 
   let headerHeight = 0;
@@ -617,6 +678,7 @@ function setupActiveNav() {
   window.addEventListener('load', () => {
     measureNav();
     updateActiveLink();
+    updateNavPill(true);
   }, { passive: true });
 
   navLinks.forEach((link) => {
@@ -648,56 +710,31 @@ function setupActiveNav() {
   window.addEventListener('resize', () => {
     measureNav();
     updateActiveLink();
+    updateNavPill(true);
   }, { passive: true });
 }
 
-function setupScrollEffects() {
+function setupScrollProgress() {
   const progressBar = document.querySelector('.scroll-progress');
-  const railFill = document.querySelector('.scroll-rail-fill');
-  const hero = document.querySelector('.hero');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  if (hero && 'IntersectionObserver' in window) {
-    const heroObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        hero.classList.toggle('is-offscreen', !entry.isIntersecting);
-      });
-    }, { threshold: 0 });
-    heroObserver.observe(hero);
-  }
+  if (!progressBar) return;
 
   let maxScroll = 0;
-  let heroHeight = 1;
   let ticking = false;
 
   const measureLayout = () => {
     maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    heroHeight = hero?.offsetHeight || window.innerHeight || 1;
   };
 
-  const updateScrollState = () => {
+  const updateProgress = () => {
     ticking = false;
-    const scrollTop = window.scrollY;
-    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
-
-    if (progressBar) {
-      progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
-    }
-
-    if (railFill) {
-      railFill.style.transform = `scaleY(${progress.toFixed(4)})`;
-    }
-
-    if (!reducedMotion && hero && scrollTop <= heroHeight + 80) {
-      const heroProgress = Math.min(1, Math.max(0, scrollTop / heroHeight));
-      hero.style.setProperty('--hero-scroll', heroProgress.toFixed(4));
-    }
+    const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+    progressBar.style.transform = `scaleX(${progress.toFixed(4)})`;
   };
 
   const onScroll = () => {
     if (!ticking) {
       ticking = true;
-      window.requestAnimationFrame(updateScrollState);
+      window.requestAnimationFrame(updateProgress);
     }
   };
 
@@ -707,7 +744,7 @@ function setupScrollEffects() {
   };
 
   measureLayout();
-  updateScrollState();
+  updateProgress();
   window.addEventListener('load', onResize, { passive: true });
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize, { passive: true });
@@ -715,9 +752,8 @@ function setupScrollEffects() {
 
 function setupRevealAnimations() {
   const staggerGroups = [
-    { selector: '.about-highlights .highlight-card', step: 80, cols: 3 },
-    { selector: '.skills-grid .skill-card', step: 45, cols: 4 },
-    { selector: '.projects-grid .project-card', step: 70, cols: 3 }
+    { selector: '.about-highlights .highlight-card', step: 55, cols: 3 },
+    { selector: '.projects-grid .project-card', step: 50, cols: 3 }
   ];
 
   staggerGroups.forEach(({ selector, step, cols }) => {
@@ -726,32 +762,43 @@ function setupRevealAnimations() {
     });
   });
 
+  document.querySelectorAll('.skills-grid').forEach((grid) => {
+    const cols = grid.classList.contains('skills-grid--seven') ? 7 : 6;
+    grid.querySelectorAll('.skill-card').forEach((el, index) => {
+      el.style.setProperty('--reveal-delay', `${(index % cols) * 26}ms`);
+    });
+  });
+
   const items = document.querySelectorAll('.reveal, .highlight-card, .project-card, .skill-card');
+
+  if (!('IntersectionObserver' in window) || prefersReducedMotion()) {
+    items.forEach((item) => {
+      item.classList.add('reveal', 'is-visible', 'is-settled');
+      item.style.removeProperty('--reveal-delay');
+    });
+    return;
+  }
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
         const el = entry.target;
+        const delayMs = parseInt(el.style.getPropertyValue('--reveal-delay'), 10) || 0;
         el.classList.add('is-visible');
         observer.unobserve(el);
 
-        // Clear reveal stagger delay after entrance so hover/tilt stays instant
         window.setTimeout(() => {
           el.style.removeProperty('--reveal-delay');
-        }, 900);
+          el.classList.add('is-settled');
+        }, 560 + delayMs);
       }
     });
-  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
 
   items.forEach((item) => {
     item.classList.add('reveal');
     observer.observe(item);
   });
-}
-
-function getCurrentDictionary() {
-  const lang = document.documentElement.lang;
-  return translations[lang] || translations['pt-PT'];
 }
 
 function setupImageModal() {
@@ -862,22 +909,92 @@ function setupVideos() {
 }
 
 function setupProjectFilters() {
-  const buttons = document.querySelectorAll('.project-filters .category-btn');
-  const cards = document.querySelectorAll('.project-card');
-  if (!buttons.length || !cards.length) return;
+  const filtersContainer = document.querySelector('.project-filters');
+  const buttons = Array.from(document.querySelectorAll('.project-filters .category-btn'));
+  const grid = document.querySelector('.projects-grid');
+  const cards = Array.from(document.querySelectorAll('.project-card'));
+  if (!filtersContainer || !buttons.length || !grid || !cards.length) return;
+
+  const pill = document.createElement('span');
+  pill.className = 'filter-pill';
+  pill.setAttribute('aria-hidden', 'true');
+  filtersContainer.prepend(pill);
+
+  let pillInitialized = false;
+  const flipTimers = new WeakMap();
+
+  const updateFilterPill = (instant = false) => {
+    const activeBtn = filtersContainer.querySelector('.category-btn.active');
+    if (!activeBtn) return;
+
+    const containerRect = filtersContainer.getBoundingClientRect();
+    const btnRect = activeBtn.getBoundingClientRect();
+    if (!btnRect.width || !btnRect.height) return;
+
+    const x = btnRect.left - containerRect.left;
+    const y = btnRect.top - containerRect.top;
+
+    if (instant || !pillInitialized) {
+      pill.classList.remove('is-ready');
+    }
+
+    pill.style.width = `${btnRect.width}px`;
+    pill.style.height = `${btnRect.height}px`;
+    pill.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    filtersContainer.classList.add('has-pill');
+
+    if (instant || !pillInitialized) {
+      pillInitialized = true;
+      window.requestAnimationFrame(() => {
+        pill.classList.add('is-ready');
+      });
+    }
+  };
+
+  pillSyncCallbacks.push(updateFilterPill);
+  updateFilterPill(true);
+  window.addEventListener('resize', () => updateFilterPill(true), { passive: true });
+
+  const clearCardInlineStyles = (card) => {
+    const existingTimer = flipTimers.get(card);
+    if (existingTimer) {
+      clearTimeout(existingTimer);
+      flipTimers.delete(card);
+    }
+    card.style.removeProperty('transition');
+    card.style.removeProperty('transform');
+    card.style.removeProperty('opacity');
+  };
 
   buttons.forEach((btn) => {
     btn.addEventListener('click', () => {
+      if (btn.classList.contains('active')) return;
+
+      const reduced = prefersReducedMotion();
+
+      cards.forEach(clearCardInlineStyles);
+
+      // FLIP: Step 1 — First
+      const firstRects = new Map();
+      if (!reduced) {
+        cards.forEach((card) => {
+          if (!card.classList.contains('hidden')) {
+            firstRects.set(card, card.getBoundingClientRect());
+          }
+        });
+      }
+
+      // FLIP: Step 2 — Apply filter
       buttons.forEach((b) => {
         b.classList.remove('active');
         b.setAttribute('aria-pressed', 'false');
       });
       btn.classList.add('active');
       btn.setAttribute('aria-pressed', 'true');
+      updateFilterPill(false);
 
       const filter = btn.dataset.projectFilter;
-      let visibleIndex = 0;
-      const toAnimate = [];
+      const visibleCards = [];
 
       cards.forEach((card) => {
         const categories = card.dataset.category ? card.dataset.category.split(' ') : [];
@@ -886,9 +1003,8 @@ function setupProjectFilters() {
 
         if (filter === 'all' || categories.includes(filter)) {
           card.classList.remove('hidden');
-          card.classList.add('is-visible');
-          toAnimate.push({ card, delay: Math.min(visibleIndex, 6) * 45 });
-          visibleIndex += 1;
+          card.classList.add('is-visible', 'is-settled');
+          visibleCards.push(card);
         } else {
           const video = card.querySelector('video');
           if (video && !video.paused) video.pause();
@@ -896,15 +1012,120 @@ function setupProjectFilters() {
         }
       });
 
+      if (reduced) {
+        window.dispatchEvent(new Event('resize'));
+        return;
+      }
+
+      // FLIP: Step 3 — Last + Invert
+      const movedCards = [];
+      const enteringCards = [];
+
+      visibleCards.forEach((card) => {
+        const first = firstRects.get(card);
+        if (first) {
+          const last = card.getBoundingClientRect();
+          const dx = first.left - last.left;
+          const dy = first.top - last.top;
+          if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) {
+            card.style.transition = 'none';
+            card.style.transform = `translate3d(${dx}px, ${dy}px, 0)`;
+            movedCards.push(card);
+          }
+        } else {
+          card.style.transition = 'none';
+          card.style.opacity = '0';
+          card.style.transform = 'translate3d(0, 10px, 0) scale(0.96)';
+          enteringCards.push(card);
+        }
+      });
+
+      // Single reflow before Play
+      void grid.offsetHeight;
+
+      // FLIP: Step 4 — Play
       window.requestAnimationFrame(() => {
-        toAnimate.forEach(({ card, delay }) => {
-          card.style.animationDelay = `${delay}ms`;
-          card.classList.add('filter-enter');
+        movedCards.forEach((card) => {
+          card.style.transition = 'transform 340ms cubic-bezier(0.22, 1, 0.36, 1)';
+          card.style.transform = 'translate3d(0, 0, 0)';
+          const timer = window.setTimeout(() => clearCardInlineStyles(card), 380);
+          flipTimers.set(card, timer);
         });
+
+        enteringCards.forEach((card, index) => {
+          const delay = Math.min(index, 6) * 26;
+          card.style.transition = `transform 340ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, opacity 300ms cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms`;
+          card.style.opacity = '1';
+          card.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          const timer = window.setTimeout(() => clearCardInlineStyles(card), 380 + delay);
+          flipTimers.set(card, timer);
+        });
+
         window.dispatchEvent(new Event('resize'));
       });
     });
   });
+}
+
+function setupParallax() {
+  if (!window.matchMedia('(hover: hover)').matches || prefersReducedMotion()) return;
+
+  const hero = document.getElementById('home');
+  const heroVisual = hero?.querySelector('.hero-visual');
+  const featuredImages = Array.from(document.querySelectorAll('.project-featured .image-button img'));
+  if (!heroVisual && !featuredImages.length) return;
+
+  let ticking = false;
+
+  const resetParallax = () => {
+    heroVisual?.style.removeProperty('--parallax-y');
+    featuredImages.forEach((img) => img.style.removeProperty('--img-parallax-y'));
+  };
+
+  const updateParallax = () => {
+    ticking = false;
+    if (prefersReducedMotion() || window.innerWidth <= 720) {
+      resetParallax();
+      return;
+    }
+
+    const vh = window.innerHeight || 1;
+
+    if (hero && heroVisual) {
+      const heroRect = hero.getBoundingClientRect();
+      if (heroRect.bottom > 0 && heroRect.top < vh) {
+        const progress = ((heroRect.top + heroRect.height * 0.5) - vh * 0.5) / (vh * 0.5 + heroRect.height * 0.5);
+        const clamped = Math.max(-1, Math.min(1, progress));
+        const offset = clamped * -12;
+        heroVisual.style.setProperty('--parallax-y', `${offset.toFixed(2)}px`);
+      }
+    }
+
+    featuredImages.forEach((img) => {
+      const card = img.closest('.project-card');
+      if (!card || card.classList.contains('hidden')) return;
+      const frame = img.parentElement;
+      if (!frame) return;
+      const rect = frame.getBoundingClientRect();
+      if (rect.bottom > -40 && rect.top < vh + 40) {
+        const progress = ((rect.top + rect.height * 0.5) - vh * 0.5) / (vh * 0.5 + rect.height * 0.5);
+        const clamped = Math.max(-1, Math.min(1, progress));
+        const offset = clamped * 10;
+        img.style.setProperty('--img-parallax-y', `${offset.toFixed(2)}px`);
+      }
+    });
+  };
+
+  const scheduleParallax = () => {
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateParallax);
+    }
+  };
+
+  updateParallax();
+  window.addEventListener('scroll', scheduleParallax, { passive: true });
+  window.addEventListener('resize', scheduleParallax, { passive: true });
 }
 
 function setupCopyEmail() {
@@ -943,132 +1164,6 @@ function setupCopyEmail() {
   });
 }
 
-function setupProjectTilt() {
-  if (window.matchMedia('(hover: hover)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const projectCards = document.querySelectorAll('.project-card');
-
-    projectCards.forEach((card) => {
-      let rect = null;
-      let rafId = null;
-      let lastX = 0;
-      let lastY = 0;
-
-      card.addEventListener('mouseenter', () => {
-        rect = card.getBoundingClientRect();
-      }, { passive: true });
-
-      card.addEventListener('mousemove', (e) => {
-        if (!rect) rect = card.getBoundingClientRect();
-        lastX = e.clientX;
-        lastY = e.clientY;
-        if (rafId) return;
-        rafId = window.requestAnimationFrame(() => {
-          rafId = null;
-          if (!rect) return;
-          const x = lastX - rect.left;
-          const y = lastY - rect.top;
-
-          card.style.setProperty('--spot-x', `${x.toFixed(1)}px`);
-          card.style.setProperty('--spot-y', `${y.toFixed(1)}px`);
-
-          const percentX = (x / rect.width) - 0.5;
-          const percentY = (y / rect.height) - 0.5;
-
-          const rotateX = -(percentY * 8).toFixed(2);
-          const rotateY = (percentX * 8).toFixed(2);
-
-          card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.015, 1.015, 1.015)`;
-          card.style.transition = 'transform 80ms ease';
-        });
-      }, { passive: true });
-
-      card.addEventListener('mouseleave', () => {
-        rect = null;
-        if (rafId) {
-          window.cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-        card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-        card.style.transition = 'transform 450ms cubic-bezier(0.16, 1, 0.3, 1)';
-      });
-    });
-
-    document.querySelectorAll('.highlight-card').forEach((card) => {
-      let rect = null;
-      let rafId = null;
-      let lastX = 0;
-      let lastY = 0;
-
-      card.addEventListener('mouseenter', () => {
-        rect = card.getBoundingClientRect();
-      }, { passive: true });
-
-      card.addEventListener('mousemove', (e) => {
-        if (!rect) rect = card.getBoundingClientRect();
-        lastX = e.clientX;
-        lastY = e.clientY;
-        if (rafId) return;
-        rafId = window.requestAnimationFrame(() => {
-          rafId = null;
-          if (!rect) return;
-          card.style.setProperty('--spot-x', `${(lastX - rect.left).toFixed(1)}px`);
-          card.style.setProperty('--spot-y', `${(lastY - rect.top).toFixed(1)}px`);
-        });
-      }, { passive: true });
-
-      card.addEventListener('mouseleave', () => {
-        rect = null;
-        if (rafId) {
-          window.cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-      });
-    });
-
-    const heroVisual = document.querySelector('.hero-visual');
-    const portraitCard = document.querySelector('.portrait-card');
-    if (portraitCard) {
-      let rect = null;
-      let rafId = null;
-      let lastX = 0;
-      let lastY = 0;
-
-      portraitCard.addEventListener('mouseenter', () => {
-        rect = portraitCard.getBoundingClientRect();
-      }, { passive: true });
-
-      portraitCard.addEventListener('mousemove', (e) => {
-        if (!rect) rect = portraitCard.getBoundingClientRect();
-        lastX = e.clientX;
-        lastY = e.clientY;
-        if (rafId) return;
-        rafId = window.requestAnimationFrame(() => {
-          rafId = null;
-          if (!rect) return;
-          const percentX = (lastX - rect.left) / rect.width - 0.5;
-          const percentY = (lastY - rect.top) / rect.height - 0.5;
-          const rotateX = -(percentY * 10).toFixed(2);
-          const rotateY = (percentX * 10).toFixed(2);
-          portraitCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
-          heroVisual?.style.setProperty('--ghost-x', `${(-percentX * 22).toFixed(1)}px`);
-          heroVisual?.style.setProperty('--ghost-y', `${(-percentY * 22).toFixed(1)}px`);
-        });
-      }, { passive: true });
-
-      portraitCard.addEventListener('mouseleave', () => {
-        rect = null;
-        if (rafId) {
-          window.cancelAnimationFrame(rafId);
-          rafId = null;
-        }
-        portraitCard.style.transform = '';
-        heroVisual?.style.setProperty('--ghost-x', '0px');
-        heroVisual?.style.setProperty('--ghost-y', '0px');
-      });
-    }
-  }
-}
-
 function setupCommandPalette() {
   const backdrop = document.getElementById('cmd-palette');
   const input = backdrop?.querySelector('.cmd-input');
@@ -1098,7 +1193,7 @@ function setupCommandPalette() {
     return [
       { group: d['cmd.group.nav'], label: d['nav.home'], meta: '#home', keywords: 'inicio home topo top', run: () => document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' }) },
       { group: d['cmd.group.nav'], label: d['nav.about'], meta: '#about', keywords: 'sobre about formacao istec lnec', run: () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) },
-      { group: d['cmd.group.nav'], label: d['nav.skills'], meta: '#skills', keywords: 'skills stack react angular js html css blender', run: () => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }) },
+      { group: d['cmd.group.nav'], label: d['nav.skills'], meta: '#skills', keywords: 'skills stack react angular js html css python blender', run: () => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }) },
       { group: d['cmd.group.nav'], label: d['nav.projects'], meta: '#projetos', keywords: 'projetos projects portfolio', run: () => document.getElementById('projetos')?.scrollIntoView({ behavior: 'smooth' }) },
       { group: d['cmd.group.nav'], label: d['nav.contacts'], meta: '#contacto', keywords: 'contactos contact email', run: () => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' }) },
 
@@ -1121,6 +1216,7 @@ function setupCommandPalette() {
       { group: d['cmd.group.actions'], label: d['cmd.action.portfolio'], meta: 'PDF', keywords: 'portfolio pdf download', run: () => { const a = document.createElement('a'); a.href = 'files/David_Lopes_Portfolio.pdf'; a.download = ''; a.click(); } },
       { group: d['cmd.group.actions'], label: d['cmd.action.copyEmail'], meta: 'Email', keywords: 'copiar copy email gmail', run: () => document.querySelector('[data-copy-email]')?.click() },
       { group: d['cmd.group.actions'], label: d['cmd.action.lang'], meta: 'PT / EN', keywords: 'idioma language portugues english', run: () => document.querySelector('[data-lang-toggle]')?.click() },
+      { group: d['cmd.group.actions'], label: isDarkTheme() ? d['cmd.action.themeToLight'] : d['cmd.action.themeToDark'], meta: isDarkTheme() ? 'Light' : 'Dark', keywords: 'tema theme escuro claro dark light mode', run: () => document.querySelector('[data-theme-toggle]')?.click() },
       { group: d['cmd.group.actions'], label: d['cmd.action.github'], meta: 'GitHub ↗', keywords: 'github codigo code repo', run: () => window.open('https://github.com/dlopes02', '_blank', 'noreferrer') },
       { group: d['cmd.group.actions'], label: d['cmd.action.linkedin'], meta: 'LinkedIn ↗', keywords: 'linkedin perfil profile', run: () => window.open('https://www.linkedin.com/in/david-lopes-774a16228/', '_blank', 'noreferrer') }
     ];
@@ -1158,6 +1254,7 @@ function setupCommandPalette() {
       btn.type = 'button';
       btn.className = idx === activeIndex ? 'cmd-item is-selected' : 'cmd-item';
       btn.setAttribute('role', 'option');
+      btn.setAttribute('aria-selected', String(idx === activeIndex));
       btn.dataset.cmdIndex = String(idx);
 
       const labelSpan = document.createElement('span');
@@ -1178,7 +1275,9 @@ function setupCommandPalette() {
     activeIndex = (nextIndex + visibleCommands.length) % visibleCommands.length;
     const buttons = list.querySelectorAll('.cmd-item');
     buttons.forEach((btn, idx) => {
-      btn.classList.toggle('is-selected', idx === activeIndex);
+      const selected = idx === activeIndex;
+      btn.classList.toggle('is-selected', selected);
+      btn.setAttribute('aria-selected', String(selected));
     });
     buttons[activeIndex]?.scrollIntoView({ block: 'nearest' });
   };
@@ -1240,81 +1339,27 @@ function setupCommandPalette() {
   });
 }
 
-function setupPageLoader(onComplete) {
-  const loader = document.getElementById('site-loader');
-  if (!loader) {
-    onComplete?.();
-    return;
-  }
-
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    loader.remove();
-    onComplete?.();
-    return;
-  }
-
-  const barFill = loader.querySelector('.loader-bar-fill');
-  const percentEl = document.getElementById('loader-percent');
-  document.documentElement.style.overflow = 'hidden';
-
-  const minDuration = 1280;
-  const maxDuration = 1900;
-  const start = performance.now();
-  let pageLoaded = document.readyState === 'complete';
-  let finished = false;
-
-  if (!pageLoaded) {
-    window.addEventListener('load', () => {
-      pageLoaded = true;
-    }, { once: true });
-  }
-
-  const finishLoader = () => {
-    if (finished) return;
-    finished = true;
-    if (barFill) barFill.style.transform = 'scaleX(1)';
-    if (percentEl) percentEl.textContent = '100%';
-    loader.classList.add('is-leaving');
-    document.documentElement.style.overflow = '';
-    onComplete?.();
-    window.setTimeout(() => loader.remove(), 700);
-  };
-
-  const tick = (now) => {
-    if (finished) return;
-    const elapsed = now - start;
-    const raw = Math.min(1, elapsed / minDuration);
-    const eased = 1 - Math.pow(1 - raw, 3);
-    const progress = pageLoaded ? eased : Math.min(0.92, eased * 0.92);
-
-    if (barFill) barFill.style.transform = `scaleX(${progress.toFixed(4)})`;
-    if (percentEl) percentEl.textContent = `${String(Math.round(progress * 100)).padStart(2, '0')}%`;
-
-    if ((elapsed >= minDuration && pageLoaded) || elapsed >= maxDuration) {
-      finishLoader();
-      return;
-    }
-
-    window.requestAnimationFrame(tick);
-  };
-
-  window.requestAnimationFrame(tick);
-}
-
 document.addEventListener('DOMContentLoaded', () => {
+  setupThemeToggle();
   setupLanguageToggle();
-  setupPageLoader(scrambleHeroEyebrow);
+  setupHeaderScroll();
+  setupHeroCountUp();
   setupMenu();
   setupActiveNav();
-  setupScrollEffects();
-  setupCursorGlow();
-  setupCustomCursor();
-  setupMagneticButtons();
+  setupScrollProgress();
   setupRevealAnimations();
   setupImageModal();
   setupVideos();
   setupProjectFilters();
+  setupParallax();
   setupCopyEmail();
-  setupProjectTilt();
   setupCommandPalette();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      window.requestAnimationFrame(() => syncSlidingPills(true));
+    });
+  }
+
+  window.addEventListener('load', () => syncSlidingPills(true), { passive: true });
 });
