@@ -52,7 +52,7 @@ Não é preciso instalar dependências. O site funciona como uma página estáti
 
 ### Web & Software
 - **v.graphiks**: website de identidade visual e branding ([Site](https://v-graphiks2.vercel.app/) · [GitHub](https://github.com/dlopes02/V.GRAPHIKS))
-- **Vaultex**: aplicação web de controlo financeiro pessoal e partilhado ([Site](https://dlopes02.github.io/Vaultex/) · [GitHub](https://github.com/dlopes02/Vaultex))
+- **Vaultex**: PWA instalável e offline de controlo financeiro pessoal com modo a dois (50/50) opcional, movimentos recorrentes, gráficos analíticos, modo privacidade, exportação PDF/CSV/JSON, tema claro/escuro e suporte PT/EN ([Site](https://dlopes02.github.io/Vaultex/) · [GitHub](https://github.com/dlopes02/Vaultex))
 - **ArcSight**: conversor de sensibilidade FPS multi-jogos com Arena 3D em tempo real no browser em React, TypeScript e Three.js ([Site](https://dlopes02.github.io/ArcSight/) · [GitHub](https://github.com/dlopes02/ArcSight))
 - **FutureFrame**: aplicação Windows de upscaling em GPU (AMD FSR 1.0, NVIDIA NIS, Bicubic, Integer) e geração de frames 2×–5× (Optical Flow) em Direct3D 11 e HLSL ([Releases](https://github.com/dlopes02/FutureFrame/releases) · [GitHub](https://github.com/dlopes02/FutureFrame))
 - **noir detail**: website institucional para serviços de detailing premium ([Site](https://dlopes02.github.io/NoirDetail/) · [GitHub](https://github.com/dlopes02/NoirDetail))
