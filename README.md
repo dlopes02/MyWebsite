@@ -10,7 +10,7 @@ Este portefólio é um site estático e responsivo com estética editorial (*col
 - Hero editorial com retrato, métricas animadas, faixa de especialidades e acesso rápido ao CV e Portfólio em PDF
 - Secção *Sobre mim* com formação, experiência técnica expansível e disponibilidade
 - *Skill Set* interativo em bloco escuro de alto contraste, organizado em 3 categorias (`Frontend & UI`, `Backend, Dados & Core`, `Design, Motion & 3D`) com descrições por tecnologia
-- Projetos selecionados (14) sobre superfície de estúdio com cartões em relevo, projetos em destaque e filtros animados (`Todos`, `Web & Software`, `Multimédia`, `Design & 3D`)
+- Projetos selecionados (15) sobre superfície de estúdio com cartões em relevo, projetos em destaque e filtros animados (`Todos`, `Web & Software`, `Multimédia`, `Design & 3D`)
 - Links diretos para demonstração online e código no GitHub nos projetos Web e Software
 - Modo Claro (padrão) e Modo Escuro com transição circular (View Transitions API) e proteção anti-FOUC
 - Modo bilingue Português / Inglês (com preferência guardada em `localStorage`)
@@ -51,6 +51,7 @@ Não é preciso instalar dependências. O site funciona como uma página estáti
 ## Projetos Destacados
 
 ### Web & Software
+- **KOMA**: estúdio web full-stack widescreen para acompanhar filmes, séries e anime numa única biblioteca editorial, com pesquisa paralela em TMDB + AniList, tracking otimista, vitrine com capas oficiais, perfis públicos com métricas SQL, tema Dark/Light (Velvet Cinema) e suporte PT/EN ([Site](https://koma-list.vercel.app/) · [GitHub](https://github.com/dlopes02/Koma))
 - **v.graphiks**: website de estúdio criativo e laboratório visual com estética Obsidian Kinetic, efeitos neon, portefólio interativo e suporte PT/EN ([Site](https://v-graphiks2.vercel.app/) · [GitHub](https://github.com/dlopes02/V.GRAPHIKS))
 - **Vaultex**: PWA instalável e offline de controlo financeiro pessoal com modo a dois (50/50) opcional, movimentos recorrentes, gráficos analíticos, modo privacidade, exportação PDF/CSV/JSON, tema claro/escuro e suporte PT/EN ([Site](https://dlopes02.github.io/Vaultex/) · [GitHub](https://github.com/dlopes02/Vaultex))
 - **ArcSight**: conversor de sensibilidade FPS multi-jogos (VIP Pro Edition) com Arena 3D em tempo real no browser em React, TypeScript e Three.js, presets Pro, PSA Finder, Hardware Lab, ranking e suporte PT/EN ([Site](https://dlopes02.github.io/ArcSight/) · [GitHub](https://github.com/dlopes02/ArcSight))
