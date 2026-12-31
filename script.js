@@ -1181,7 +1181,7 @@ function setupScenes() {
       if (pinned.matches) {
         const arrived = clamp((vh - sceneRect.top) / (vh - headerHeight));
         const along = pinProgress(sceneRect, aboutPin);
-        build = clamp((arrived - 0.5) * 0.8 + along * 2.4);
+        build = clamp(arrived * 0.6 + along * 1.8);
         sweep = clamp((along - 0.32) / 0.5);
         fill = clamp(along * 1.35);
       } else {

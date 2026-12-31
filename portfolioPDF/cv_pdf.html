@@ -6,379 +6,77 @@
   <title>CV | David Lopes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FEFFFE;
-      --surface: #F6FAF8;
-      --surface-tinted: #EFF6F3;
-      --surface-mint: #E5FCF5;
-      --accent-mint: #B3DEC1;
-      --ink: #210124;
-      --ink-muted: #59465B;
-      --accent: #750D37;
-      --accent-dark: #540827;
-      --font-display: "Bricolage Grotesque", "DM Sans", -apple-system, sans-serif;
-      --font-sans: "DM Sans", -apple-system, "Segoe UI", Arial, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --grey: #EAEAEA; --plum: #893168; --wine: #4A1942; --night: #050404; --tint: #DC9CC4; --muted: #5C4C59; --line: #D0C8CE;
+      --display: "Bricolage Grotesque", "DM Sans", sans-serif;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @page { size: A4 portrait; margin: 0; }
+    body { font-family: "DM Sans", Arial, sans-serif; font-size: 9.6pt; line-height: 1.45; color: var(--night); background: #FFFFFF; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    ul { list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    .cv-page { position: relative; z-index: 0; width: 210mm; height: 297mm; overflow: hidden; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    /* Header: same colour, artwork and diagonal as the site */
+    .top { height: 88mm; padding: 15mm 14mm 0; color: var(--grey); }
+    .cv-page::before { content: ""; position: absolute; inset: 0 0 auto; z-index: -1; height: 88mm; background: var(--wine); clip-path: polygon(0 0, 100% 0, 100% 78mm, 0 100%); }
+    .top h1 { font: 800 46pt/0.95 var(--display); letter-spacing: -0.04em; word-spacing: 0.08em; }
+    .role { margin-top: 4mm; font-size: 11pt; font-weight: 600; }
+    .contacts { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 1.7mm 9mm; margin-top: 9mm; font-size: 9.4pt; }
+    .contacts a { text-decoration: underline; text-decoration-color: rgba(234, 234, 234, 0.5); text-underline-offset: 3px; }
+    .stage { position: absolute; right: 12mm; top: 11mm; width: 56mm; }
+    .emblem { display: block; width: 100%; overflow: visible; }
+    .piece-side { fill: var(--night); }
+    .stage img { position: absolute; left: 50%; top: 50%; width: 28mm; height: 35mm; padding: 1.1mm; border-radius: 1.6mm; background: var(--grey); object-fit: cover; object-position: 50% 21%; transform: translate(-50%, -50%); }
 
-    @page {
-      size: A4 portrait;
-      margin: 0;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      color: var(--ink);
-      background: var(--bg);
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
-
-    .cv-page {
-      width: 210mm;
-      height: 297mm;
-      display: grid;
-      grid-template-columns: 71mm 1fr;
-      overflow: hidden;
-      background: var(--bg);
-    }
-
-    /* Left Sidebar */
-    .sidebar {
-      background-color: var(--ink);
-      background-image:
-        radial-gradient(circle at 18% 8%, rgba(117, 13, 55, 0.34), transparent 56%),
-        radial-gradient(circle at 86% 94%, rgba(117, 13, 55, 0.28), transparent 52%);
-      color: #FEFFFE;
-      padding: 13mm 7.5mm 12mm;
-      display: flex;
-      flex-direction: column;
-      gap: 6.8mm;
-      border-right: 1px solid rgba(179, 222, 193, 0.16);
-    }
-
-    .photo-wrap {
-      width: 48mm;
-      height: 48mm;
-      margin: 0 auto 1mm;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2.5px solid var(--surface-mint);
-      box-shadow: 0 0 0 3px rgba(179, 222, 193, 0.35), 0 8px 20px rgba(0, 0, 0, 0.32);
-      background: var(--ink);
-    }
-
-    .photo-wrap img {
-      display: block;
-      width: 92%;
-      height: auto;
-      margin: -13% auto 0;
-    }
-
-    .side-pill {
-      font-family: var(--font-mono);
-      border: 1px solid rgba(179, 222, 193, 0.55);
-      background: rgba(229, 252, 245, 0.08);
-      border-radius: 999px;
-      padding: 1.8mm 4mm;
-      text-align: center;
-      font-size: 8pt;
-      font-weight: 600;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--surface-mint);
-      margin-bottom: 3.4mm;
-    }
-
-    .contact-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 2.9mm;
-      font-size: 8.3pt;
-      line-height: 1.35;
-      color: var(--surface-mint);
-    }
-
-    .contact-list li {
-      display: flex;
-      align-items: center;
-      gap: 2.6mm;
-      word-break: break-word;
-    }
-
-    .contact-badge {
-      flex: 0 0 6.2mm;
-      height: 6.2mm;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 1px solid rgba(179, 222, 193, 0.3);
-      color: #FEFFFE;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-mono);
-      font-size: 6.3pt;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-
-    .contact-list a {
-      color: var(--surface-mint);
-      text-decoration: underline;
-      text-decoration-color: rgba(179, 222, 193, 0.55);
-      text-underline-offset: 2px;
-    }
-
-    .side-bullets {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 2.4mm;
-      font-size: 8.5pt;
-      line-height: 1.4;
-      color: rgba(254, 255, 254, 0.88);
-      padding-left: 1mm;
-    }
-
-    .side-bullets li::before {
-      content: "•";
-      color: var(--accent-mint);
-      font-weight: 700;
-      margin-right: 2.2mm;
-    }
-
-    /* Main Content */
-    .main {
-      background: var(--bg);
-      padding: 12.5mm 11mm 10.5mm 10mm;
-      display: flex;
-      flex-direction: column;
-      gap: 5.8mm;
-    }
-
-    .header {
-      position: relative;
-      padding-bottom: 4.5mm;
-      border-bottom: 2px solid var(--ink);
-    }
-
-    .header::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -2px;
-      width: 46%;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-mint) 100%);
-    }
-
-    .header h1 {
-      font-family: var(--font-display);
-      font-size: 27pt;
-      font-weight: 800;
-      color: var(--ink);
-      letter-spacing: -0.025em;
-      line-height: 1.04;
-    }
-
-    .header .role {
-      margin-top: 2mm;
-      font-family: var(--font-sans);
-      font-size: 10pt;
-      font-weight: 600;
-      color: var(--accent);
-      letter-spacing: 0.02em;
-    }
-
-    .section-title {
-      font-family: var(--font-display);
-      font-size: 10pt;
-      font-weight: 700;
-      color: var(--ink);
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      padding-bottom: 1.6mm;
-      border-bottom: 1.5px solid var(--accent);
-      margin-bottom: 3.3mm;
-    }
-
-    .timeline {
-      border-left: 1.5px solid rgba(33, 1, 36, 0.22);
-      padding-left: 4.5mm;
-      display: flex;
-      flex-direction: column;
-      gap: 3.4mm;
-    }
-
-    .entry {
-      position: relative;
-    }
-
-    .entry::before {
-      content: "";
-      position: absolute;
-      left: -6.15mm;
-      top: 1.1mm;
-      width: 2.3mm;
-      height: 2.3mm;
-      border-radius: 50%;
-      background: var(--accent);
-      border: 1.5px solid var(--bg);
-      box-sizing: content-box;
-    }
-
-    .entry-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 3mm;
-    }
-
-    .entry-title {
-      font-size: 9.2pt;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.3;
-    }
-
-    .entry-date {
-      flex-shrink: 0;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 7.4pt;
-      font-weight: 500;
-      color: var(--ink-muted);
-    }
-
-    .entry-sub {
-      font-size: 8.4pt;
-      color: var(--ink-muted);
-      margin-top: 0.4mm;
-    }
-
-    .entry ul {
-      margin-top: 1.1mm;
-      padding-left: 4mm;
-      font-size: 8.4pt;
-      line-height: 1.42;
-      color: var(--ink-muted);
-    }
-
-    .entry ul li + li {
-      margin-top: 0.65mm;
-    }
-
-    .tech-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.8mm 5mm;
-      font-size: 8.35pt;
-      line-height: 1.42;
-      color: var(--ink-muted);
-    }
-
-    .tech-group strong {
-      display: block;
-      font-size: 8.6pt;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 0.6mm;
-    }
-
-    .lang-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6mm;
-      font-size: 8.4pt;
-      color: var(--ink-muted);
-    }
-
-    .lang-grid strong {
-      display: block;
-      font-size: 8.9pt;
-      font-weight: 700;
-      color: var(--ink);
-      margin-bottom: 1.1mm;
-    }
-
-    .lang-grid ul {
-      padding-left: 4mm;
-      line-height: 1.44;
-    }
+    .body { display: grid; grid-template-columns: 1fr 55mm; gap: 0 12mm; padding: 9mm 14mm 0; }
+    .column { display: flex; flex-direction: column; gap: 9mm; }
+    .column.side { gap: 8mm; }
+    .section-title { margin-bottom: 4.5mm; padding-top: 3.6mm; border-top: 0.5mm solid var(--plum); font: 700 14.5pt/1.1 var(--display); letter-spacing: -0.03em; }
+    .section-title::before { content: ""; display: block; margin: -5.65mm 0 2.05mm; width: 3.6mm; height: 3.6mm; background: var(--plum); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+    .timeline { display: grid; gap: 4.6mm; }
+    .entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: 5mm; }
+    .entry-title { font-size: 10.4pt; font-weight: 700; line-height: 1.3; }
+    .entry-date { flex-shrink: 0; color: var(--plum); font-size: 9pt; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .entry-sub, .entry ul { color: var(--muted); }
+    .entry ul { margin-top: 0.6mm; }
+    .tech-grid, .lang-grid { display: grid; gap: 4mm; color: var(--muted); }
+    .tech-group strong, .lang-grid strong { display: block; margin-bottom: 0.6mm; color: var(--night); font-size: 10pt; font-weight: 700; }
+    .side-bullets { display: grid; gap: 1.2mm; color: var(--muted); }
   </style>
 </head>
 <body>
   <div class="cv-page">
-    <aside class="sidebar">
-      <div class="photo-wrap">
+    <header class="top">
+      <h1>David Lopes</h1>
+      <p class="role">Full-Stack Developer · UI Designer<br />Engenheiro de Multimédia</p>
+      <ul class="contacts">
+        <li>Lisboa — Loures</li>
+        <li><a href="https://dlopes02.github.io/MyWebsite/">dlopes02.github.io/MyWebsite</a></li>
+        <li>(+351) 966 898 553</li>
+        <li><a href="https://www.linkedin.com/in/david-lopes-774a16228/">linkedin.com/in/david-lopes-774a16228</a></li>
+        <li><a href="mailto:davidjplopes@gmail.com">davidjplopes@gmail.com</a></li>
+        <li><a href="https://github.com/dlopes02">github.com/dlopes02</a></li>
+      </ul>
+      <div class="stage">
+      <svg class="emblem" viewBox="4 3 24 26" fill="none" aria-hidden="true">
+        <g class="piece blade-a"><path class="piece-side" transform="translate(0.42 0.42)" d="M5 7.5L7.25 5.75V26.25L5 24.5Z" /><path fill="#EAEAEA" d="M5 7.5L7.25 5.75V26.25L5 24.5Z" /></g>
+        <g class="piece blade-b"><path class="piece-side" transform="translate(0.42 0.42)" d="M7.25 5.75L9.5 4V28L7.25 26.25Z" /><path fill="#893168" d="M7.25 5.75L9.5 4V28L7.25 26.25Z" /></g>
+        <g class="piece prism-b"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 6.8L23.65 16H20.3L12.5 9.6Z" /><path fill="#2E1C2B" d="M12.5 6.8L23.65 16H20.3L12.5 9.6Z" /></g>
+        <g class="piece prism-d"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 25.2L23.65 16H20.3L12.5 22.4Z" /><path fill="#EAEAEA" d="M12.5 25.2L23.65 16H20.3L12.5 22.4Z" /></g>
+        <g class="piece prism-a"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 4L27 16H23.65L12.5 6.8Z" /><path fill="#EAEAEA" d="M12.5 4L27 16H23.65L12.5 6.8Z" /></g>
+        <g class="piece prism-c"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 28L27 16H23.65L12.5 25.2Z" /><path fill="#893168" d="M12.5 28L27 16H23.65L12.5 25.2Z" /></g>
+      </svg>
         <img src="../files/me.jpg" alt="David Lopes" />
       </div>
+    </header>
 
-      <div>
-        <div class="side-pill">Morada</div>
-        <ul class="contact-list">
-          <li>
-            <span class="contact-badge">PT</span>
-            <span>Lisboa — Loures</span>
-          </li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="side-pill">Contactos</div>
-        <ul class="contact-list">
-          <li>
-            <span class="contact-badge">TEL</span>
-            <span>(+351) 966 898 553</span>
-          </li>
-          <li>
-            <span class="contact-badge">@</span>
-            <a href="mailto:davidjplopes@gmail.com">davidjplopes@gmail.com</a>
-          </li>
-          <li>
-            <span class="contact-badge">WEB</span>
-            <a href="https://dlopes02.github.io/MyWebsite/" target="_blank" rel="noreferrer">dlopes02.github.io/MyWebsite</a>
-          </li>
-          <li>
-            <span class="contact-badge">IN</span>
-            <a href="https://www.linkedin.com/in/david-lopes-774a16228/" target="_blank" rel="noreferrer">linkedin.com/in/david-lopes-774a16228</a>
-          </li>
-          <li>
-            <span class="contact-badge">GH</span>
-            <a href="https://github.com/dlopes02" target="_blank" rel="noreferrer">github.com/dlopes02</a>
-          </li>
-        </ul>
-      </div>
-
-      <div>
-        <div class="side-pill">Soft Skills</div>
-        <ul class="side-bullets">
-          <li>Organização e gestão de tempo</li>
-          <li>Criatividade</li>
-          <li>Calmo em situações stressantes</li>
-          <li>Pensamento crítico</li>
-          <li>Vontade de aprender</li>
-        </ul>
-      </div>
-    </aside>
-
-    <main class="main">
-      <header class="header">
-        <h1>David Lopes</h1>
-        <p class="role">Full-Stack Developer · UI Designer · Engenheiro de Multimédia</p>
-      </header>
-
+    <div class="body">
+      <main class="column">
       <section>
-        <h2 class="section-title">Experiência Profissional</h2>
+        <h2 class="section-title">Experiência profissional</h2>
         <div class="timeline">
           <div class="entry">
             <div class="entry-head">
@@ -414,7 +112,7 @@
       </section>
 
       <section>
-        <h2 class="section-title">Educação e Formação</h2>
+        <h2 class="section-title">Educação e formação</h2>
         <div class="timeline">
           <div class="entry">
             <div class="entry-head">
@@ -449,9 +147,11 @@
           </div>
         </div>
       </section>
+      </main>
 
+      <aside class="column side">
       <section>
-        <h2 class="section-title">Competências Técnicas</h2>
+        <h2 class="section-title">Competências técnicas</h2>
         <div class="tech-grid">
           <div class="tech-group">
             <strong>Desenvolvimento Full-Stack</strong>
@@ -465,13 +165,16 @@
       </section>
 
       <section>
-        <h2 class="section-title">Competências Linguísticas</h2>
+        <h2 class="section-title">Competências linguísticas</h2>
         <div class="lang-grid">
           <div>
             <strong>Inglês</strong>
             <ul>
-              <li>Leitura — C2 · Compreensão Oral — C1 · Escrita — C1</li>
-              <li>Produção Oral — B2 · Interação Oral — B1</li>
+              <li>Leitura — C2</li>
+              <li>Compreensão Oral — C1</li>
+              <li>Escrita — C1</li>
+              <li>Produção Oral — B2</li>
+              <li>Interação Oral — B1</li>
             </ul>
           </div>
           <div>
@@ -482,7 +185,19 @@
           </div>
         </div>
       </section>
-    </main>
+
+      <section>
+        <h2 class="section-title">Soft skills</h2>
+        <ul class="side-bullets">
+          <li>Organização e gestão de tempo</li>
+          <li>Criatividade</li>
+          <li>Calmo em situações stressantes</li>
+          <li>Pensamento crítico</li>
+          <li>Vontade de aprender</li>
+        </ul>
+      </section>
+      </aside>
+    </div>
   </div>
 </body>
 </html>

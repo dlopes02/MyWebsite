@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8" />
+  <title>Imagem de partilha | David Lopes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #4A1942; color: #EAEAEA; font-family: "DM Sans", sans-serif; }
+    .copy { position: absolute; left: 64px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+    .name { font: 700 38px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -0.025em; }
+    h1 { margin-top: 30px; font: 800 96px/0.94 "Bricolage Grotesque", sans-serif; letter-spacing: -0.045em; }
+    .role { margin-top: 36px; font-size: 31px; font-weight: 500; }
+    .stage { position: absolute; right: 48px; top: 58px; width: 474px; }
+    .emblem { display: block; width: 100%; overflow: visible; }
+    .piece-side { fill: #050404; }
+    figure { position: absolute; left: 50%; top: 50%; width: 208px; padding: 9px; border-radius: 10px; background: #EAEAEA; box-shadow: 0 24px 48px rgba(5, 4, 4, 0.4); transform: translate(-50%, -50%); }
+    figure img { display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 4px; object-fit: cover; object-position: 50% 21%; }
+  </style>
+</head>
+<body>
+  <div class="copy">
+    <p class="name">David Lopes</p>
+    <h1>Desenho<br />e construo<br />produtos<br />digitais.</h1>
+    <p class="role">Full-Stack Developer e UI designer</p>
+  </div>
+  <div class="stage">
+      <svg class="emblem" viewBox="4 3 24 26" fill="none" aria-hidden="true">
+        <g class="piece blade-a"><path class="piece-side" transform="translate(0.42 0.42)" d="M5 7.5L7.25 5.75V26.25L5 24.5Z" /><path fill="#EAEAEA" d="M5 7.5L7.25 5.75V26.25L5 24.5Z" /></g>
+        <g class="piece blade-b"><path class="piece-side" transform="translate(0.42 0.42)" d="M7.25 5.75L9.5 4V28L7.25 26.25Z" /><path fill="#893168" d="M7.25 5.75L9.5 4V28L7.25 26.25Z" /></g>
+        <g class="piece prism-b"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 6.8L23.65 16H20.3L12.5 9.6Z" /><path fill="#2E1C2B" d="M12.5 6.8L23.65 16H20.3L12.5 9.6Z" /></g>
+        <g class="piece prism-d"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 25.2L23.65 16H20.3L12.5 22.4Z" /><path fill="#EAEAEA" d="M12.5 25.2L23.65 16H20.3L12.5 22.4Z" /></g>
+        <g class="piece prism-a"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 4L27 16H23.65L12.5 6.8Z" /><path fill="#EAEAEA" d="M12.5 4L27 16H23.65L12.5 6.8Z" /></g>
+        <g class="piece prism-c"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 28L27 16H23.65L12.5 25.2Z" /><path fill="#893168" d="M12.5 28L27 16H23.65L12.5 25.2Z" /></g>
+      </svg>
+    <figure><img src="../files/me.jpg" alt="" /></figure>
+  </div>
+</body>
+</html>

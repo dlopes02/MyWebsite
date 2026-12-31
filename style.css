@@ -1739,6 +1739,11 @@ button.image-button {
   .projects-grid:is([data-active-filter="all"], [data-active-filter="web"], :not([data-active-filter])) .project-card:nth-child(7) {
     margin-bottom: 72px;
   }
+
+  /* The row is taller because of that margin; this card keeps its own height */
+  .projects-grid:is([data-active-filter="all"], [data-active-filter="web"], :not([data-active-filter])) .project-card:nth-child(6) {
+    align-self: start;
+  }
 }
 
 .hero h1 {

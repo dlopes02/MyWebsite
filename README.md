@@ -36,6 +36,7 @@ portfolio/
 ├── portfolioPDF/
 │   ├── cv_pdf.html
 │   ├── portfolio_pdf.html
+│   ├── share_image.html
 │   └── video.html
 ├── index.html
 ├── style.css
