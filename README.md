@@ -2,7 +2,7 @@
 
 Portefólio pessoal criado para apresentar o meu trabalho como Full-Stack Developer, UI designer e engenheiro de multimédia.
 
-**Website online:** https://dlopes02.github.io/MyWebsite/
+**Website online:** https://davidjplopes.vercel.app/
 
 ## Visão Geral
 
@@ -73,7 +73,7 @@ Não é preciso instalar dependências. O site funciona como uma página estáti
 
 ## Contactos
 
-- **Website:** https://dlopes02.github.io/MyWebsite/
+- **Website:** https://davidjplopes.vercel.app/
 - **LinkedIn:** https://www.linkedin.com/in/david-lopes-774a16228/
 - **GitHub:** https://github.com/dlopes02
 - **Email:** `davidjplopes@gmail.com`
