@@ -6,979 +6,489 @@
   <title>Portefólio | David Lopes</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #FEFFFE;
-      --surface: #F6FAF8;
-      --surface-tinted: #EFF6F3;
-      --surface-mint: #E5FCF5;
-      --accent-mint: #B3DEC1;
-      --ink: #210124;
-      --ink-muted: #59465B;
-      --accent: #750D37;
-      --accent-dark: #540827;
-      --font-display: "Bricolage Grotesque", "DM Sans", -apple-system, sans-serif;
-      --font-sans: "DM Sans", -apple-system, "Segoe UI", Arial, sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --grey: #EAEAEA; --plum: #893168; --wine: #4A1942; --aubergine: #2E1C2B; --night: #050404;
+      --tint: #DC9CC4; --white: #FFFFFF; --muted: #5C4C59;
+      --display: "Bricolage Grotesque", "DM Sans", sans-serif;
     }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @page { size: 297mm 210mm; margin: 0; }
+    html { font-size: 16px; }
+    body { font-family: "DM Sans", Arial, sans-serif; font-size: 15px; line-height: 1.5; color: var(--night); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    ul { list-style: none; }
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 800; letter-spacing: -0.04em; line-height: 0.98; }
+    .page { position: relative; width: 297mm; height: 210mm; overflow: hidden; padding: 15mm 16mm; break-after: page; background: var(--grey); }
+    .page:last-child { break-after: auto; }
+    .folio { position: absolute; right: 16mm; bottom: 9mm; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .lead { font-size: 18px; line-height: 1.5; }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    /* Cover and closing */
+    .cover, .closing { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: 12mm; background: var(--wine); color: var(--grey); }
+    .name { margin-bottom: 14mm; font-family: var(--display); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
+    .cover h1 { font-size: 72px; }
+    .closing h2 { font-size: 104px; }
+    .cover-copy .lead { max-width: 44ch; margin-top: 8mm; }
+    .contacts { margin-top: 12mm; font-size: 15px; font-weight: 500; line-height: 1.8; }
+    .contacts a { text-decoration: underline; text-decoration-color: rgba(234, 234, 234, 0.45); text-underline-offset: 4px; }
+    .stage { position: relative; }
+    .emblem { width: 100%; }
+    .piece-side { fill: var(--night); }
+    .stage figure { position: absolute; left: 50%; top: 50%; width: 50mm; padding: 2mm; border-radius: 6px; background: var(--grey); color: var(--night); transform: translate(-50%, -50%); }
+    .stage figure img { width: 100%; height: 58mm; object-fit: cover; object-position: 50% 30%; border-radius: 3px; }
+    .stage figcaption { padding: 2mm 0 0.6mm; font-size: 13px; font-weight: 600; text-align: center; }
 
-    @page {
-      size: A4 landscape;
-      margin: 0;
-    }
+    /* About */
+    .about { display: flex; flex-direction: column; justify-content: space-between; background: var(--plum); color: var(--white); }
+    .about-top { display: grid; grid-template-columns: 1fr 125mm; align-items: center; gap: 14mm; }
+    .about h2 { font-size: 50px; }
+    .about .lead { margin-top: 7mm; }
+    .twin { position: relative; aspect-ratio: 27 / 20; overflow: hidden; border-radius: 8px; background: var(--grey); --x: 56%; }
+    .twin svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .twin-stroke { stroke: var(--plum); stroke-width: 27; }
+    .twin-spine { stroke: var(--white); stroke-width: 0.7; }
+    .twin-points path { stroke: var(--night); stroke-width: 0.7; }
+    .twin-points circle { fill: var(--night); }
+    .twin-points rect { fill: var(--white); stroke: var(--night); stroke-width: 0.9; }
+    .twin-typed { background: var(--night); font: 700 6.6px ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre; clip-path: polygon(calc(var(--x) + 5%) 0, 100% 0, 100% 100%, calc(var(--x) - 5%) 100%); }
+    .twin-text-back { fill: #33202F; }
+    .twin-fill { fill: var(--plum); }
+    .twin-text-front { fill: #F3D3E6; }
+    .twin-edge { position: absolute; inset: 0; background: var(--tint); clip-path: polygon(calc(var(--x) + 4.6%) 0, calc(var(--x) + 5.2%) 0, calc(var(--x) - 4.8%) 100%, calc(var(--x) - 5.4%) 100%); }
+    .records { display: grid; grid-template-columns: 5fr 6fr 4fr; gap: 0 10mm; padding-bottom: 5mm; }
+    .record { position: relative; padding-top: 5mm; border-top: 2px solid var(--grey); }
+    .record::before { content: ""; position: absolute; left: 0; top: -8px; width: 14px; height: 14px; background: var(--grey); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+    .record h3 { margin-bottom: 3.5mm; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+    .record li + li { margin-top: 3mm; }
+    .record strong { display: block; font-size: 15px; font-weight: 600; line-height: 1.35; }
+    .record-meta { display: block; color: #EBD5E3; font-size: 14px; }
+    .record p { margin-top: 1mm; font-size: 13.5px; line-height: 1.4; }
 
-    body {
-      font-family: var(--font-sans);
-      background: var(--surface-tinted);
-      color: var(--ink);
-      -webkit-print-color-adjust: exact;
-      print-color-adjust: exact;
-    }
+    /* Skills */
+    .skills { background: var(--night); color: var(--grey); }
+    .skills h2, .works h2 { font-size: 50px; }
+    .groups { display: grid; gap: 8mm; margin-top: 9mm; }
+    .group { display: grid; grid-template-columns: 46mm 1fr; gap: 6mm; }
+    .group h3 { color: var(--tint); font-size: 25px; font-weight: 700; line-height: 1.05; }
+    .group ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2.2mm; }
+    .group li { display: flex; align-items: center; gap: 2.6mm; min-height: 20.5mm; padding: 2.4mm 3mm; background: var(--aubergine); clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 11px, 100% 100%, 0 100%); }
+    .group li img { width: 34px; height: 34px; flex-shrink: 0; }
+    .group strong { display: block; font-size: 14.5px; font-weight: 600; line-height: 1.25; }
+    .group span { display: block; color: #CDBFC9; font-size: 12px; line-height: 1.25; }
 
-    .page {
-      width: 297mm;
-      height: 210mm;
-      page-break-after: always;
-      position: relative;
-      overflow: hidden;
-      padding: 20mm;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      background-color: var(--surface-tinted);
-      background-image:
-        radial-gradient(circle at 8% 12%, rgba(179, 222, 193, 0.28), transparent 360px),
-        radial-gradient(circle at 92% 88%, rgba(117, 13, 55, 0.07), transparent 340px),
-        radial-gradient(circle, rgba(33, 1, 36, 0.035) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 16px 16px;
-    }
+    /* One project per page */
+    .project { --panel: var(--aubergine); display: flex; padding: 0; }
+    .project.plum { --panel: var(--plum); }
+    .project.wine { --panel: var(--wine); }
+    .project.night { --panel: var(--night); }
+    .project.flip { flex-direction: row-reverse; }
+    .show { display: flex; flex: 1; flex-direction: column; justify-content: center; gap: 9mm; padding: 0 4mm 0 16mm; }
+    .flip .show { padding: 0 16mm 0 4mm; }
+    .show h2 { font-size: 92px; letter-spacing: -0.05em; }
+    .show img { width: 100%; border-radius: 8px; }
+    .panel { display: flex; width: 104mm; flex-direction: column; justify-content: flex-end; padding: 22mm 16mm 22mm 19mm; background: var(--panel); color: var(--white); clip-path: polygon(11mm 0, 100% 0, 100% 100%, 0 100%); }
+    .flip .panel { padding: 22mm 19mm 22mm 16mm; clip-path: polygon(0 0, 100% 0, calc(100% - 11mm) 100%, 0 100%); }
+    .panel .text { font-size: 15px; line-height: 1.55; }
+    .tags { margin-top: 5mm; font-size: 14px; font-weight: 600; }
+    .link { display: inline-block; margin-top: 5mm; font-weight: 600; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+    .project .folio { color: var(--white); }
+    .project.flip .folio { right: auto; left: 16mm; }
 
-    .page:last-child {
-      page-break-after: auto;
-    }
-
-    /* Dark Architectural Block Slides (Cover, Skills, Thank You) */
-    .page--dark {
-      background-color: var(--ink);
-      background-image:
-        radial-gradient(circle at 16% 10%, rgba(117, 13, 55, 0.36), transparent 440px),
-        radial-gradient(circle at 88% 90%, rgba(117, 13, 55, 0.22), transparent 420px),
-        radial-gradient(circle, rgba(229, 252, 245, 0.045) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 18px 18px;
-      color: #FEFFFE;
-    }
-
-    .page--dark::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-mint) 55%, var(--accent) 100%);
-    }
-
-    /* Cover & Thank You Pages */
-    .cover-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      width: 100%;
-    }
-
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 4mm;
-    }
-
-    .brand-mark {
-      display: inline-grid;
-      place-items: center;
-      width: 11mm;
-      height: 11mm;
-      border-radius: 3mm;
-      border: 1px solid rgba(179, 222, 193, 0.32);
-      background: rgba(254, 255, 254, 0.06);
-      flex-shrink: 0;
-    }
-
-    .cover-name {
-      font-family: var(--font-display);
-      font-size: 2.15rem;
-      font-weight: 800;
-      color: #FEFFFE;
-      letter-spacing: -0.025em;
-      line-height: 1.08;
-    }
-
-    .cover-title {
-      font-family: var(--font-mono);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--accent-mint);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      margin-top: 1.2mm;
-    }
-
-    .cover-tag {
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--surface-mint);
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      padding: 1.8mm 4mm;
-      border-radius: 999px;
-      border: 1px solid rgba(179, 222, 193, 0.38);
-      background: rgba(229, 252, 245, 0.08);
-    }
-
-    .cover-center {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      flex-grow: 1;
-      width: 100%;
-    }
-
-    .cover-center--stack {
-      flex-direction: column;
-      gap: 4.5mm;
-    }
-
-    .portfolio-title {
-      font-family: var(--font-display);
-      font-size: 5.6rem;
-      font-weight: 800;
-      letter-spacing: 0.14em;
-      color: #FEFFFE;
-      text-transform: uppercase;
-      text-align: center;
-      margin-left: 0.14em;
-    }
-
-    .thankyou-title {
-      font-family: var(--font-display);
-      font-size: 4rem;
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      text-transform: uppercase;
-      color: #FEFFFE;
-    }
-
-    .thankyou-subtitle {
-      font-family: var(--font-sans);
-      font-size: 1.15rem;
-      color: var(--accent-mint);
-    }
-
-    .cover-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      width: 100%;
-    }
-
-    .dots-container {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .dot {
-      width: 12px;
-      height: 12px;
-      border-radius: 50%;
-    }
-
-    .dot.burgundy {
-      background: var(--accent);
-      border: 1px solid rgba(179, 222, 193, 0.45);
-    }
-
-    .dot.mint {
-      background: var(--accent-mint);
-    }
-
-    .dot.ice {
-      background: var(--surface-mint);
-    }
-
-    .cover-contacts {
-      text-align: right;
-      font-family: var(--font-mono);
-      font-size: 0.84rem;
-      color: var(--surface-mint);
-      line-height: 1.6;
-    }
-
-    .cover-contacts strong {
-      color: #FEFFFE;
-      font-weight: 600;
-    }
-
-    .cover-contacts a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .cover-contacts a:hover {
-      text-decoration: underline;
-    }
-
-    /* Inner Page Layouts */
-    .page-title {
-      position: relative;
-      font-family: var(--font-display);
-      font-size: 2rem;
-      font-weight: 800;
-      color: var(--ink);
-      text-transform: uppercase;
-      letter-spacing: -0.02em;
-      border-bottom: 2px solid var(--accent);
-      padding-bottom: 2.8mm;
-      margin-bottom: 8mm;
-      width: fit-content;
-    }
-
-    .page-title::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      bottom: -2px;
-      width: 100%;
-      height: 2px;
-      background: linear-gradient(90deg, var(--accent) 0%, var(--accent-mint) 100%);
-    }
-
-    .page--dark .page-title {
-      color: #FEFFFE;
-      border-bottom-color: var(--accent-mint);
-    }
-
-    .page-number {
-      position: absolute;
-      top: 20mm;
-      right: 20mm;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    .page--dark .page-number {
-      color: var(--accent-mint);
-    }
-
-    .content-split {
-      display: flex;
-      gap: 15mm;
-      align-items: center;
-      flex-grow: 1;
-      height: calc(100% - 25mm);
-    }
-
-    .content-left {
-      flex: 1.1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .content-right {
-      flex: 0.9;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .text-block p {
-      font-size: 1.12rem;
-      line-height: 1.65;
-      color: var(--ink-muted);
-      margin-bottom: 6mm;
-    }
-
-    /* About Me visual */
-    .portrait-frame {
-      width: 80mm;
-      height: 80mm;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 4px solid var(--surface-mint);
-      box-shadow: 0 0 0 3px var(--accent), 0 18px 40px rgba(33, 1, 36, 0.18);
-      background: var(--ink);
-    }
-
-    .portrait-frame img {
-      display: block;
-      width: 92%;
-      height: auto;
-      margin: -13% auto 0;
-    }
-
-    /* Skills Grid page (Dark Architectural Block) */
-    .skills-block {
-      display: flex;
-      flex-direction: column;
-      gap: 5.5mm;
-      width: 100%;
-    }
-
-    .skill-group {
-      background: rgba(254, 255, 254, 0.05);
-      border: 1px solid rgba(179, 222, 193, 0.2);
-      border-radius: 10px;
-      padding: 5mm 5.5mm;
-    }
-
-    .skill-group h3 {
-      font-family: var(--font-mono);
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--surface-mint);
-      margin-bottom: 2mm;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-
-    .skill-group p {
-      font-size: 0.98rem;
-      color: rgba(254, 255, 254, 0.82);
-      line-height: 1.48;
-    }
-
-    .skills-visual-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5mm;
-      width: 100%;
-      max-width: 90mm;
-    }
-
-    .skills-visual-grid img {
-      width: 16mm;
-      height: 16mm;
-      object-fit: contain;
-      border-radius: 10px;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
-    }
-
-    /* Project Cards */
-    .project-desc h3 {
-      font-family: var(--font-display);
-      font-size: 1.85rem;
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      color: var(--ink);
-      margin-bottom: 4mm;
-    }
-
-    .project-desc p {
-      font-size: 1.06rem;
-      line-height: 1.62;
-      color: var(--ink-muted);
-      margin-bottom: 6mm;
-    }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      margin-bottom: 6mm;
-    }
-
-    .project-tag {
-      font-family: var(--font-mono);
-      background: var(--surface-mint);
-      color: var(--accent);
-      border: 1px solid var(--accent-mint);
-      padding: 1.4mm 3.4mm;
-      border-radius: 99px;
-      font-size: 0.76rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .project-link {
-      font-family: var(--font-mono);
-      font-size: 0.86rem;
-      font-weight: 600;
-      color: var(--accent);
-      text-decoration: underline;
-      text-decoration-color: rgba(117, 13, 55, 0.45);
-      text-underline-offset: 3px;
-      display: inline-flex;
-      align-items: center;
-      gap: 1.5mm;
-    }
-
-    .project-mockup {
-      display: block;
-      text-decoration: none;
-      width: 100%;
-      max-width: 120mm;
-      aspect-ratio: 16 / 10;
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: 0 18px 42px rgba(33, 1, 36, 0.16);
-      border: 1px solid rgba(33, 1, 36, 0.16);
-      background: var(--ink);
-    }
-
-    .project-mockup img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .project-mockup.contain-mockup img {
-      object-fit: contain;
-    }
-
-    .project-mockup.contain-mockup.light-bg {
-      background: #FEFFFE;
-    }
-
-    .project-mockup.portrait-mockup {
-      max-width: 110mm;
-      height: 85mm;
-      aspect-ratio: auto;
-    }
+    /* Motion, design and 3D */
+    .works.dark { background: var(--night); color: var(--grey); }
+    .grid { display: grid; margin-top: 9mm; }
+    .feature { grid-template-columns: 146mm 1fr; grid-template-rows: auto auto; gap: 7mm 11mm; }
+    .feature .big { grid-row: 1 / 3; }
+    .pair { grid-template-columns: 1fr 1fr; gap: 11mm; }
+    .shot img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; }
+    .work h3 { margin-top: 3mm; font-size: 20px; font-weight: 700; letter-spacing: -0.025em; }
+    .work p { margin-top: 1.4mm; font-size: 12.5px; line-height: 1.4; }
+    .work .tags { font-size: 12.5px; }
+    .work .link { margin-top: 1.4mm; font-size: 13px; color: var(--plum); }
+    .dark .link { color: var(--tint); }
+    .work.big h3 { margin-top: 6mm; font-size: 34px; }
+    .work.big p { margin-top: 3mm; max-width: 58ch; font-size: 15px; line-height: 1.5; }
+    .work.big .link { margin-top: 3mm; font-size: 15px; }
+    .work:not(.big) .shot img { width: 67mm; }
+    .dark .shot img { outline: 1px solid var(--aubergine); outline-offset: -1px; }
+    .panel .link { font-size: 14px; }
   </style>
 </head>
 <body>
 
-  <!-- Cover Slide (Page 1) -->
-  <section class="page page--dark">
-    <div class="cover-header">
-      <div class="brand-lockup">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 7.5L9.5 4V28L5 24.5V7.5Z" fill="#FEFFFE" />
-            <path d="M12.5 4L27 16L12.5 28V22.4L20.3 16L12.5 9.6V4Z" fill="#B3DEC1" />
-            <path d="M13.5 13.4L16.1 16L13.5 18.6L10.9 16L13.5 13.4Z" fill="#E5FCF5" />
-          </svg>
-        </span>
+  <section class="page cover">
+    <div class="cover-copy">
+      <p class="name">David Lopes</p>
+      <h1>Desenho e construo produtos digitais.</h1>
+      <p class="lead">Sou o David Lopes, Full-Stack Developer e UI designer em Lisboa, com formação em Engenharia de Multimédia.</p>
+      <ul class="contacts">
+        <li><a href="https://dlopes02.github.io/MyWebsite/">dlopes02.github.io/MyWebsite</a></li>
+        <li><a href="mailto:davidjplopes@gmail.com">davidjplopes@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/david-lopes-774a16228">linkedin.com/in/david-lopes-774a16228</a></li>
+        <li><a href="https://github.com/dlopes02">github.com/dlopes02</a></li>
+      </ul>
+    </div>
+    <div class="stage">
+      <svg class="emblem " viewBox="4 3 24 26" fill="none" aria-hidden="true"><g class="piece blade-a"><path class="piece-side" transform="translate(0.42 0.42)" d="M5 7.5L7.25 5.75V26.25L5 24.5Z" /><path fill="#EAEAEA" d="M5 7.5L7.25 5.75V26.25L5 24.5Z" /></g><g class="piece blade-b"><path class="piece-side" transform="translate(0.42 0.42)" d="M7.25 5.75L9.5 4V28L7.25 26.25Z" /><path fill="#893168" d="M7.25 5.75L9.5 4V28L7.25 26.25Z" /></g><g class="piece prism-b"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 6.8L23.65 16H20.3L12.5 9.6Z" /><path fill="#2E1C2B" d="M12.5 6.8L23.65 16H20.3L12.5 9.6Z" /></g><g class="piece prism-d"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 25.2L23.65 16H20.3L12.5 22.4Z" /><path fill="#EAEAEA" d="M12.5 25.2L23.65 16H20.3L12.5 22.4Z" /></g><g class="piece prism-a"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 4L27 16H23.65L12.5 6.8Z" /><path fill="#EAEAEA" d="M12.5 4L27 16H23.65L12.5 6.8Z" /></g><g class="piece prism-c"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 28L27 16H23.65L12.5 25.2Z" /><path fill="#893168" d="M12.5 28L27 16H23.65L12.5 25.2Z" /></g></svg>
+      <figure><img src="../files/me.jpg" alt="David Lopes" /><figcaption>Aberto a oportunidades</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="page about">
+    <div class="about-top">
+      <div>
+        <h2>Design e código, na mesma pessoa.</h2>
+        <p class="lead">Trabalho de ponta a ponta, do design de interfaces em Figma ao desenvolvimento de websites e aplicações com React, Angular, Node.js, PHP e SQL. O 3D e o motion completam o que faço.</p>
+      </div>
+      <div class="twin" aria-hidden="true"><svg class="twin-drawn" viewBox="0 0 270 200" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <g transform="translate(27 0)">
+                <path class="twin-stroke" pathLength="1" d="M190 178L80 66C64 49.7 70 22 100 22C130 22 136 54 110 72C74 97 30 112 30 142C30 166 50 178 80 178C126 178 158 142 186 92"/>
+                <path class="twin-spine" pathLength="1" d="M190 178L80 66C64 49.7 70 22 100 22C130 22 136 54 110 72C74 97 30 112 30 142C30 166 50 178 80 178C126 178 158 142 186 92"/>
+                <g class="twin-points">
+                  <g style="--at: 0.255"><path d="M80 66L64 49.7"/><circle cx="64" cy="49.7" r="2.1"/></g>
+                  <g style="--at: 0.359"><path d="M100 22L70 22"/><circle cx="70" cy="22" r="2.1"/></g>
+                  <g style="--at: 0.359"><path d="M100 22L130 22"/><circle cx="130" cy="22" r="2.1"/></g>
+                  <g style="--at: 0.476"><path d="M110 72L136 54"/><circle cx="136" cy="54" r="2.1"/></g>
+                  <g style="--at: 0.476"><path d="M110 72L74 97"/><circle cx="74" cy="97" r="2.1"/></g>
+                  <g style="--at: 0.655"><path d="M30 142L30 112"/><circle cx="30" cy="112" r="2.1"/></g>
+                  <g style="--at: 0.655"><path d="M30 142L30 166"/><circle cx="30" cy="166" r="2.1"/></g>
+                  <g style="--at: 0.767"><path d="M80 178L50 178"/><circle cx="50" cy="178" r="2.1"/></g>
+                  <g style="--at: 0.767"><path d="M80 178L126 178"/><circle cx="126" cy="178" r="2.1"/></g>
+                  <g style="--at: 1.000"><path d="M186 92L158 142"/><circle cx="158" cy="142" r="2.1"/></g>
+                  <g style="--at: 0.000"><rect x="187.2" y="175.2" width="5.6" height="5.6"/></g>
+                  <g style="--at: 0.255"><rect x="77.2" y="63.2" width="5.6" height="5.6"/></g>
+                  <g style="--at: 0.359"><rect x="97.2" y="19.2" width="5.6" height="5.6"/></g>
+                  <g style="--at: 0.476"><rect x="107.2" y="69.2" width="5.6" height="5.6"/></g>
+                  <g style="--at: 0.655"><rect x="27.2" y="139.2" width="5.6" height="5.6"/></g>
+                  <g style="--at: 0.767"><rect x="77.2" y="175.2" width="5.6" height="5.6"/></g>
+                  <g style="--at: 1.000"><rect x="183.2" y="89.2" width="5.6" height="5.6"/></g>
+                </g>
+              </g>
+            </svg><svg class="twin-typed" viewBox="0 0 270 200" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <mask id="twin-shape" maskUnits="userSpaceOnUse" x="0" y="0" width="270" height="200">
+                  <path transform="translate(27 0)" d="M190 178L80 66C64 49.7 70 22 100 22C130 22 136 54 110 72C74 97 30 112 30 142C30 166 50 178 80 178C126 178 158 142 186 92" stroke="#fff" stroke-width="27"/>
+                </mask>
+                <text id="twin-text">
+                  <tspan x="-24" y="4"> const render = (now) =&gt; { frame = 0; const vh = window.innerHeight; const before = </tspan>
+                  <tspan x="-24" y="12">Array.from(values.values()); const heroRect = hero.getBoundingClientRect(); if (hero</tspan>
+                  <tspan x="-24" y="20">Rect.bottom &gt; 0) { let target; if (pinned.matches) { target = clamp((headerHeight - </tspan>
+                  <tspan x="-24" y="28">heroRect.top) / ((heroRect.height - pin.offsetHeight) * 0.8)); } else { target = cla</tspan>
+                  <tspan x="-24" y="36">mp((vh * 0.3 - stage.getBoundingClientRect().top) / vh) * 0.9; } const progress = ea</tspan>
+                  <tspan x="-24" y="44">se('hero', target); const intro = Math.pow(1 - clamp((now - introStart) / introLengt</tspan>
+                  <tspan x="-24" y="52">h), 3); pin.style.setProperty('--p', (pinned.matches ? progress : 0).toFixed(4)); pi</tspan>
+                  <tspan x="-24" y="60">n.style.setProperty('--e', Math.max(progress, intro).toFixed(4)); pin.classList.togg</tspan>
+                  <tspan x="-24" y="68">le('is-apart', progress &gt; 0.35); } slanted.forEach((section) =&gt; { const top = sectio</tspan>
+                  <tspan x="-24" y="76">n.getBoundingClientRect().top; if (top &gt; vh * 1.1) return; section.style.setProperty</tspan>
+                  <tspan x="-24" y="84">('--in', clamp((vh - top) / (vh - headerHeight)).toFixed(4)); }); if (aboutScene &amp;&amp; </tspan>
+                  <tspan x="-24" y="92">aboutPin &amp;&amp; twin &amp;&amp; inkFill) { const sceneRect = aboutScene.getBoundingClientRect();</tspan>
+                  <tspan x="-24" y="100"> let build; let sweep; let fill; if (pinned.matches) { const arrived = clamp((vh - s</tspan>
+                  <tspan x="-24" y="108">ceneRect.top) / (vh - headerHeight)); const along = pinProgress(sceneRect, aboutPin)</tspan>
+                  <tspan x="-24" y="116">; build = clamp((arrived - 0.5) * 0.8 + along * 2.4); sweep = clamp((along - 0.32) /</tspan>
+                  <tspan x="-24" y="124"> 0.5); fill = clamp(along * 1.35); } else { const twinRect = twin.getBoundingClientR</tspan>
+                  <tspan x="-24" y="132">ect(); const inkRect = inkFill.getBoundingClientRect(); const along = clamp((vh * 0.</tspan>
+                  <tspan x="-24" y="140">95 - twinRect.top) / (vh * 0.85)); build = clamp(along * 2); sweep = clamp((along - </tspan>
+                  <tspan x="-24" y="148">0.4) / 0.4); fill = clamp((vh * 0.85 - inkRect.top) / (vh * 0.35 + inkRect.height));</tspan>
+                  <tspan x="-24" y="156"> } twin.style.setProperty('--b', ease('build', build).toFixed(4)); twin.style.setPro</tspan>
+                  <tspan x="-24" y="164">perty('--sweep', ease('sweep', sweep).toFixed(4)); inkFill.style.setProperty('--fill</tspan>
+                  <tspan x="-24" y="172">', ease('ink', fill).toFixed(4)); } if (skillsScene &amp;&amp; skillsPin &amp;&amp; skillGroups.leng</tspan>
+                  <tspan x="-24" y="180">th) { const sceneRect = skillsScene.getBoundingClientRect(); let track = 0; if (pinn</tspan>
+                  <tspan x="-24" y="188">ed.matches) { const steps = skillGroups.length - 1; track = ease('track', restAtStep</tspan>
+                  <tspan x="-24" y="196">s(clamp((pinProgress(sceneRect, skillsPin) - 0.08) / 0.84) * steps, steps)); } skill</tspan>
+                  <tspan x="-24" y="204">sPin.style.setProperty('--t', track.toFixed(4)); skillGroups.forEach((group, index) </tspan>
+                </text>
+              </defs>
+              <use class="twin-text-back" href="#twin-text"/>
+              <g mask="url(#twin-shape)"><path class="twin-fill" d="M0 0H270V200H0Z"/><use class="twin-text-front" href="#twin-text"/></g>
+            </svg><div class="twin-edge"></div></div>
+    </div>
+    <div class="records">
+          <div class="record">
+            <h3>Formação</h3>
+            <ul>
+              <li>
+                <strong>Licenciatura em Engenharia Multimédia</strong>
+                <span class="record-meta">ISTEC, 2025 – 2028</span>
+              </li>
+              <li>
+                <strong>CTeSP em Desenvolvimento de Produtos Multimédia</strong>
+                <span class="record-meta">ISTEC, 2020 – 2023</span>
+              </li>
+            </ul>
+          </div>
+          <div class="record">
+            <h3>Experiência</h3>
+            <ul>
+              <li>
+                <strong>Estágio em Modelação 3D (Blender)</strong>
+                <span class="record-meta">LNEC, 2022</span>
+                <p>Modelação, texturização e visualização 3D de ativos técnicos em Blender.</p>
+              </li>
+              <li>
+                <strong>Estágio em Informática</strong>
+                <span class="record-meta">Academia dos Saberes, 2019</span>
+                <p>Suporte técnico a utilizadores, manutenção de hardware/software e apoio a redes.</p>
+              </li>
+            </ul>
+          </div>
+          <div class="record">
+            <h3>Localização e idiomas</h3>
+            <ul>
+              <li>
+                <strong>Lisboa, Portugal</strong>
+                <span class="record-meta">Presencial, híbrido ou remoto</span>
+              </li>
+              <li>
+                <strong>Português e inglês</strong>
+                <span class="record-meta">Português nativo, inglês C1</span>
+              </li>
+            </ul>
+          </div>
+      </div>
+    <span class="folio">2</span>
+  </section>
+
+  <section class="page skills">
+    <h2>Ferramentas que uso</h2>
+    <div class="groups">
+      <div class="group">
+        <h3>Frontend e UI</h3>
+        <ul>
+          <li><img src="https://skillicons.dev/icons?i=html" alt="" /><div><strong>HTML</strong><span>Estrutura das páginas</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=css" alt="" /><div><strong>CSS</strong><span>Estilo, layout e animação</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=js" alt="" /><div><strong>JavaScript</strong><span>Interatividade nas páginas</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=ts" alt="" /><div><strong>TypeScript</strong><span>JavaScript com tipos</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=angular" alt="" /><div><strong>Angular</strong><span>Aplicações web completas</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=react" alt="" /><div><strong>React</strong><span>Interfaces por componentes</span></div></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Backend e dados</h3>
+        <ul>
+          <li><img src="https://skillicons.dev/icons?i=nodejs" alt="" /><div><strong>Node.js</strong><span>Servidores e APIs</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=java" alt="" /><div><strong>Java</strong><span>Aplicações orientadas a objetos</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=cs" alt="" /><div><strong>C# / .NET</strong><span>Aplicações e serviços</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=php" alt="" /><div><strong>PHP</strong><span>Sites dinâmicos no servidor</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=py" alt="" /><div><strong>Python</strong><span>Automação e scripts</span></div></li>
+          <li><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuresqldatabase/azuresqldatabase-original.svg" alt="" /><div><strong>SQL</strong><span>Consulta de bases de dados</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=git" alt="" /><div><strong>Git</strong><span>Controlo de versões</span></div></li>
+        </ul>
+      </div>
+      <div class="group">
+        <h3>Design, motion e 3D</h3>
+        <ul>
+          <li><img src="https://skillicons.dev/icons?i=figma" alt="" /><div><strong>Figma</strong><span>Interfaces e protótipos</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=ai" alt="" /><div><strong>Illustrator</strong><span>Logótipos e ícones vetoriais</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=ps" alt="" /><div><strong>Photoshop</strong><span>Edição de imagem</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=pr" alt="" /><div><strong>Premiere Pro</strong><span>Montagem e edição de vídeo</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=ae" alt="" /><div><strong>After Effects</strong><span>Motion graphics e efeitos</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=blender" alt="" /><div><strong>Blender</strong><span>Modelação e render 3D</span></div></li>
+          <li><img src="https://skillicons.dev/icons?i=unity" alt="" /><div><strong>Unity</strong><span>Jogos e 3D em tempo real</span></div></li>
+        </ul>
+      </div>
+    </div>
+    <span class="folio">3</span>
+  </section>
+
+  <section class="page project aubergine">
+    <div class="show">
+      <h2>KOMA</h2>
+      <a href="https://koma-list.vercel.app/"><img src="../files/koma.png" alt="KOMA" /></a>
+    </div>
+    <div class="panel">
+      <p class="text">Site full-stack para acompanhar filmes, séries e anime numa única biblioteca, com secções de jogos e livros. Junta dados de TMDB, AniList, IGDB e Open Library, progresso por episódio e temporada, notas de 1 a 10 e críticas, perfis públicos ou privados com estatísticas calculadas em PostgreSQL, amigos com mensagens privadas e suporte bilingue PT/EN.</p>
+      <p class="tags">Next.js, TypeScript, PostgreSQL, UI/UX</p>
+      <a class="link" href="https://koma-list.vercel.app/">koma-list.vercel.app ↗</a>
+    </div>
+    <span class="folio">4</span>
+  </section>
+
+  <section class="page project plum flip">
+    <div class="show">
+      <h2>v.graphiks</h2>
+      <a href="https://v-graphiks2.vercel.app/"><img src="../files/vgraphiks.png" alt="v.graphiks" /></a>
+    </div>
+    <div class="panel">
+      <p class="text">Website de estúdio criativo e laboratório visual com estética Obsidian Kinetic, efeitos neon, portefólio interativo, direção de arte e suporte bilingue PT/EN.</p>
+      <p class="tags">Web Design, Branding, UI/UX</p>
+      <a class="link" href="https://v-graphiks2.vercel.app/">v-graphiks2.vercel.app ↗</a>
+    </div>
+    <span class="folio">5</span>
+  </section>
+
+  <section class="page project wine">
+    <div class="show">
+      <h2>Vaultex</h2>
+      <a href="https://dlopes02.github.io/Vaultex/"><img src="../files/vaultex.png" alt="Vaultex" /></a>
+    </div>
+    <div class="panel">
+      <p class="text">PWA instalável de controlo financeiro pessoal com suporte offline e modo a dois (50/50) opcional, focada em simplicidade e privacidade. Inclui movimentos recorrentes, orçamentos, gráficos analíticos, modo privacidade, exportação PDF/CSV/JSON, tema claro/escuro e suporte PT/EN.</p>
+      <p class="tags">PWA, JavaScript, UI/UX, Finanças</p>
+      <a class="link" href="https://dlopes02.github.io/Vaultex/">dlopes02.github.io/Vaultex ↗</a>
+    </div>
+    <span class="folio">6</span>
+  </section>
+
+  <section class="page project night flip">
+    <div class="show">
+      <h2>ArcSight</h2>
+      <a href="https://dlopes02.github.io/ArcSight/"><img src="../files/arcsight.jpg" alt="ArcSight" /></a>
+    </div>
+    <div class="panel">
+      <p class="text">Aplicação web full-stack para jogadores de FPS (VIP Pro Edition). Converte sensibilidades entre jogos (cm/360°) e integra Arena 3D em Three.js, presets de Pro Players, PSA Finder, Hardware Lab, ranking e suporte PT/EN.</p>
+      <p class="tags">React, TypeScript, Three.js, Web App</p>
+      <a class="link" href="https://dlopes02.github.io/ArcSight/">dlopes02.github.io/ArcSight ↗</a>
+    </div>
+    <span class="folio">7</span>
+  </section>
+
+  <section class="page project plum">
+    <div class="show">
+      <h2>FutureFrame</h2>
+      <a href="https://github.com/dlopes02/FutureFrame"><img src="../files/futureframe.jpg" alt="FutureFrame" /></a>
+    </div>
+    <div class="panel">
+      <p class="text">Aplicação Windows (v1.6.1) de upscaling espacial em GPU (AMD FSR 1.0, NVIDIA NIS, Bicubic, Integer) e geração de frames em tempo real (2×–5× Optical Flow) em Direct3D 11 e HLSL, com perfis por jogo, Auto-Scale, HUD personalizável e interface PT/EN.</p>
+      <p class="tags">C# / .NET, Direct3D 11, HLSL, WPF</p>
+      <a class="link" href="https://github.com/dlopes02/FutureFrame">github.com/dlopes02/FutureFrame ↗</a>
+    </div>
+    <span class="folio">8</span>
+  </section>
+
+  <section class="page project aubergine flip">
+    <div class="show">
+      <h2>Noir Detail</h2>
+      <a href="https://dlopes02.github.io/NoirDetail/"><img src="../files/noir_detail.png" alt="Noir Detail" /></a>
+    </div>
+    <div class="panel">
+      <p class="text">Website de detailing premium ao domicílio para automóveis e motociclos, redesenhado com estética Dual-Surface e nova identidade visual (monograma ND). Inclui palco 3D interativo (Auto/Moto), fichas técnicas de serviços, preços sincronizados com estimador de valor e duração em tempo real, FAQ acessível e marcação direta via WhatsApp ou Email.</p>
+      <p class="tags">Web Design, JavaScript, UI/UX, Branding</p>
+      <a class="link" href="https://dlopes02.github.io/NoirDetail/">dlopes02.github.io/NoirDetail ↗</a>
+    </div>
+    <span class="folio">9</span>
+  </section>
+
+  <section class="page project wine">
+    <div class="show">
+      <h2>JavaDex</h2>
+      <a href="https://dlopes02.github.io/javadex/"><img src="../files/javadex.png" alt="JavaDex" /></a>
+    </div>
+    <div class="panel">
+      <p class="text">Plataforma web interativa de estudo prático de programação com percursos completos de Java, Python e C, arquitetura modular, nova interface responsiva e logótipo próprio. Inclui lições estruturadas com syntax highlighting, exercícios validados no browser, quizzes, flashcards, checklist de exame, notas pessoais, pesquisa instantânea, controlo de progresso local e tema claro/escuro.</p>
+      <p class="tags">JavaScript, UI/UX, Java · Python · C, Web App</p>
+      <a class="link" href="https://dlopes02.github.io/javadex/">dlopes02.github.io/javadex ↗</a>
+    </div>
+    <span class="folio">10</span>
+  </section>
+
+  <section class="page works dark">
+    <h2>Motion e vídeo</h2>
+    <div class="grid feature">
+      <article class="work big">
+        <a class="shot" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/Tipografia_Cinetica.mp4"><img src="../files/kinetic_typo.png" alt="Tipografia Cinética" /></a>
         <div>
-          <h1 class="cover-name">David Lopes</h1>
-          <p class="cover-title">Full-Stack Developer e Engenheiro de Multimédia</p>
-        </div>
-      </div>
-      <div class="cover-tag">Multimédia</div>
-    </div>
-
-    <div class="cover-center">
-      <div class="portfolio-title">PORTFOLIO</div>
-    </div>
-
-    <div class="cover-footer">
-      <div class="dots-container">
-        <span class="dot burgundy"></span>
-        <span class="dot mint"></span>
-        <span class="dot ice"></span>
-      </div>
-      <div class="cover-contacts">
-        <p><a href="https://dlopes02.github.io/MyWebsite/" target="_blank" rel="noreferrer"><strong>dlopes02.github.io/MyWebsite</strong></a></p>
-        <p><a href="mailto:davidjplopes@gmail.com">davidjplopes@gmail.com</a></p>
-        <p><a href="https://www.linkedin.com/in/david-lopes-774a16228" target="_blank" rel="noreferrer">linkedin.com/in/david-lopes-774a16228</a></p>
-        <p><a href="https://github.com/dlopes02" target="_blank" rel="noreferrer">github.com/dlopes02</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- About Me Slide (Page 2) -->
-  <section class="page">
-    <span class="page-number">02</span>
-    <h2 class="page-title">Sobre mim</h2>
-    <div class="content-split">
-      <div class="content-left">
-        <div class="text-block">
-          <p>Sou o David Lopes, Full-Stack Developer e UI designer com formação em Engenharia de Multimédia. Trabalho de ponta a ponta — do design de interfaces em Figma ao desenvolvimento de websites e aplicações com React, Angular, Node.js, PHP e SQL, complementado por 3D e motion.</p>
-          <p>Procuro oportunidades e projetos na área de desenvolvimento web, software e web design onde possa criar produtos digitais bem estruturados, rápidos e acessíveis.</p>
-        </div>
-      </div>
-      <div class="content-right">
-        <div class="portrait-frame">
-          <img src="../files/me.jpg" alt="David Lopes" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Skills Slide (Page 3) -->
-  <section class="page page--dark">
-    <span class="page-number">03</span>
-    <h2 class="page-title">Skill Set</h2>
-    <div class="content-split">
-      <div class="content-left">
-        <div class="skills-block">
-          <div class="skill-group">
-            <h3>Full-Stack Development</h3>
-            <p>HTML, CSS, JavaScript, TypeScript, React, Angular, Node.js, C# / .NET, Java, PHP, Python, SQL, Git.</p>
-          </div>
-          <div class="skill-group">
-            <h3>UI/UX & Web Design</h3>
-            <p>Figma, Adobe Illustrator, Adobe Photoshop. Desenho e prototipagem de interfaces intuitivas.</p>
-          </div>
-          <div class="skill-group">
-            <h3>Multimedia & 3D</h3>
-            <p>Premiere Pro, After Effects, Blender, Unity. Criação e edição de vídeo, motion graphics e modelos 3D.</p>
-          </div>
-        </div>
-      </div>
-      <div class="content-right">
-        <div class="skills-visual-grid">
-          <img src="https://skillicons.dev/icons?i=html" alt="HTML" />
-          <img src="https://skillicons.dev/icons?i=css" alt="CSS" />
-          <img src="https://skillicons.dev/icons?i=js" alt="JavaScript" />
-          <img src="https://skillicons.dev/icons?i=ts" alt="TypeScript" />
-          <img src="https://skillicons.dev/icons?i=react" alt="React" />
-          <img src="https://skillicons.dev/icons?i=angular" alt="Angular" />
-          <img src="https://skillicons.dev/icons?i=figma" alt="Figma" />
-          <img src="https://skillicons.dev/icons?i=git" alt="Git" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WEBSITES SECTION -->
-
-  <!-- Project 1 (Page 4) - KOMA -->
-  <section class="page">
-    <span class="page-number">04</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-right">
-        <a class="project-mockup" href="https://koma-list.vercel.app/" target="_blank" rel="noreferrer">
-          <img src="../files/koma.png" alt="KOMA" />
-        </a>
-      </div>
-      <div class="content-left" style="padding-left: 10mm;">
-        <div class="project-desc">
-          <h3>KOMA</h3>
-          <p>Site full-stack para acompanhar filmes, séries e anime numa única biblioteca, com secções de jogos e livros. Junta dados de TMDB, AniList, IGDB e Open Library, progresso por episódio e temporada, notas de 1 a 10 e críticas, perfis públicos ou privados com estatísticas calculadas em PostgreSQL, amigos com mensagens privadas e suporte bilingue PT/EN.</p>
-          <div class="project-tags">
-            <span class="project-tag">Next.js</span>
-            <span class="project-tag">TypeScript</span>
-            <span class="project-tag">PostgreSQL</span>
-            <span class="project-tag">UI/UX</span>
-          </div>
-          <a class="project-link" href="https://koma-list.vercel.app/" target="_blank" rel="noreferrer">koma-list.vercel.app</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 2 (Page 5) - v.graphiks -->
-  <section class="page">
-    <span class="page-number">05</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-left">
-        <div class="project-desc">
-          <h3>v.graphiks</h3>
-          <p>Website de estúdio criativo e laboratório visual com estética Obsidian Kinetic, efeitos neon, portefólio interativo, direção de arte e suporte bilingue PT/EN.</p>
-          <div class="project-tags">
-            <span class="project-tag">Web Design</span>
-            <span class="project-tag">Branding</span>
-            <span class="project-tag">UI/UX</span>
-          </div>
-          <a class="project-link" href="https://v-graphiks2.vercel.app/" target="_blank" rel="noreferrer">v-graphiks2.vercel.app</a>
-        </div>
-      </div>
-      <div class="content-right">
-        <a class="project-mockup" href="https://v-graphiks2.vercel.app/" target="_blank" rel="noreferrer">
-          <img src="../files/vgraphiks.png" alt="v.graphiks" />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 3 (Page 6) - Vaultex -->
-  <section class="page">
-    <span class="page-number">06</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-right">
-        <a class="project-mockup" href="https://dlopes02.github.io/Vaultex/" target="_blank" rel="noreferrer">
-          <img src="../files/vaultex.png" alt="Vaultex" />
-        </a>
-      </div>
-      <div class="content-left" style="padding-left: 10mm;">
-        <div class="project-desc">
-          <h3>Vaultex</h3>
-          <p>PWA instalável de controlo financeiro pessoal com suporte offline e modo a dois (50/50) opcional, focada em simplicidade e privacidade. Inclui movimentos recorrentes, orçamentos, gráficos analíticos, modo privacidade, exportação PDF/CSV/JSON, tema claro/escuro e suporte PT/EN.</p>
-          <div class="project-tags">
-            <span class="project-tag">PWA</span>
-            <span class="project-tag">JavaScript</span>
-            <span class="project-tag">UI/UX</span>
-            <span class="project-tag">Finanças</span>
-          </div>
-          <a class="project-link" href="https://dlopes02.github.io/Vaultex/" target="_blank" rel="noreferrer">dlopes02.github.io/Vaultex/</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 4 (Page 7) - ArcSight -->
-  <section class="page">
-    <span class="page-number">07</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-left">
-        <div class="project-desc">
-          <h3>ArcSight</h3>
-          <p>Aplicação web full-stack para jogadores de FPS (VIP Pro Edition). Converte sensibilidades entre jogos (cm/360°) e integra Arena 3D em Three.js, presets de Pro Players, PSA Finder, Hardware Lab, ranking e suporte PT/EN.</p>
-          <div class="project-tags">
-            <span class="project-tag">React</span>
-            <span class="project-tag">TypeScript</span>
-            <span class="project-tag">Three.js</span>
-            <span class="project-tag">Web App</span>
-          </div>
-          <a class="project-link" href="https://dlopes02.github.io/ArcSight/" target="_blank" rel="noreferrer">dlopes02.github.io/ArcSight/</a>
-        </div>
-      </div>
-      <div class="content-right">
-        <a class="project-mockup" href="https://dlopes02.github.io/ArcSight/" target="_blank" rel="noreferrer">
-          <img src="../files/arcsight.jpg" alt="ArcSight" />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 5 (Page 8) - FutureFrame -->
-  <section class="page">
-    <span class="page-number">08</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-right">
-        <a class="project-mockup" href="https://github.com/dlopes02/FutureFrame" target="_blank" rel="noreferrer">
-          <img src="../files/futureframe.jpg" alt="FutureFrame" />
-        </a>
-      </div>
-      <div class="content-left" style="padding-left: 10mm;">
-        <div class="project-desc">
-          <h3>FutureFrame</h3>
-          <p>Aplicação Windows (v1.6.1) de upscaling espacial em GPU (AMD FSR 1.0, NVIDIA NIS, Bicubic, Integer) e geração de frames em tempo real (2×–5× Optical Flow) em Direct3D 11 e HLSL, com perfis por jogo, Auto-Scale, HUD personalizável e interface PT/EN.</p>
-          <div class="project-tags">
-            <span class="project-tag">C# / .NET</span>
-            <span class="project-tag">Direct3D 11</span>
-            <span class="project-tag">HLSL</span>
-            <span class="project-tag">WPF</span>
-          </div>
-          <a class="project-link" href="https://github.com/dlopes02/FutureFrame" target="_blank" rel="noreferrer">github.com/dlopes02/FutureFrame</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 6 (Page 9) - Noir Detail -->
-  <section class="page">
-    <span class="page-number">09</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-left">
-        <div class="project-desc">
-          <h3>Noir Detail</h3>
-          <p>Website de detailing premium ao domicílio para automóveis e motociclos, redesenhado com estética Dual-Surface e nova identidade visual (monograma ND). Inclui palco 3D interativo (Auto/Moto), fichas técnicas de serviços, preços sincronizados com estimador de valor e duração em tempo real, FAQ acessível e marcação direta via WhatsApp ou Email.</p>
-          <div class="project-tags">
-            <span class="project-tag">Web Design</span>
-            <span class="project-tag">JavaScript</span>
-            <span class="project-tag">UI/UX</span>
-            <span class="project-tag">Branding</span>
-          </div>
-          <a class="project-link" href="https://dlopes02.github.io/NoirDetail/" target="_blank" rel="noreferrer">dlopes02.github.io/NoirDetail/</a>
-        </div>
-      </div>
-      <div class="content-right">
-        <a class="project-mockup" href="https://dlopes02.github.io/NoirDetail/" target="_blank" rel="noreferrer">
-          <img src="../files/noir_detail.png" alt="Noir Detail" />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 7 (Page 10) - JavaDex -->
-  <section class="page">
-    <span class="page-number">10</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-right">
-        <a class="project-mockup" href="https://dlopes02.github.io/javadex/" target="_blank" rel="noreferrer">
-          <img src="../files/javadex.png" alt="JavaDex" />
-        </a>
-      </div>
-      <div class="content-left" style="padding-left: 10mm;">
-        <div class="project-desc">
-          <h3>JavaDex</h3>
-          <p>Plataforma web interativa de estudo prático de programação com percursos completos de Java, Python e C, arquitetura modular, nova interface responsiva e logótipo próprio. Inclui lições estruturadas com syntax highlighting, exercícios validados no browser, quizzes, flashcards, checklist de exame, notas pessoais, pesquisa instantânea, controlo de progresso local e tema claro/escuro.</p>
-          <div class="project-tags">
-            <span class="project-tag">JavaScript</span>
-            <span class="project-tag">UI/UX</span>
-            <span class="project-tag">Java · Python · C</span>
-            <span class="project-tag">Web App</span>
-          </div>
-          <a class="project-link" href="https://dlopes02.github.io/javadex/" target="_blank" rel="noreferrer">dlopes02.github.io/javadex/</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- MULTIMEDIA SECTION -->
-
-  <!-- Project 8 (Page 11) - Tipografia Cinética -->
-  <section class="page">
-    <span class="page-number">11</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-left">
-        <div class="project-desc">
           <h3>Tipografia Cinética</h3>
           <p>Peça de motion graphics focada no ritmo sonoro, na hierarquia das palavras em movimento e na sincronização perfeita entre áudio e vídeo.</p>
-          <div class="project-tags">
-            <span class="project-tag">After Effects</span>
-            <span class="project-tag">Animação</span>
-            <span class="project-tag">Motion</span>
-          </div>
-          <a class="project-link" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/Tipografia_Cinetica.mp4" target="_blank">ficheiro: Tipografia_Cinetica.mp4</a>
+          <p class="tags">After Effects, Animação, Motion</p>
+          <a class="link" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/Tipografia_Cinetica.mp4">Ver vídeo ↗</a>
         </div>
-      </div>
-      <div class="content-right">
-        <a class="project-mockup" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/Tipografia_Cinetica.mp4" target="_blank">
-          <img src="../files/kinetic_typo.png" alt="Tipografia Cinética" />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 9 (Page 12) - Lower Third -->
-  <section class="page">
-    <span class="page-number">12</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-right">
-        <a class="project-mockup" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/Lower_third.mp4" target="_blank">
-          <img src="../files/lower_third.png" alt="Lower Third" />
-        </a>
-      </div>
-      <div class="content-left" style="padding-left: 10mm;">
-        <div class="project-desc">
+      </article>
+      <article class="work ">
+        <a class="shot" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/Lower_third.mp4"><img src="../files/lower_third.png" alt="Lower Third" /></a>
+        <div>
           <h3>Lower Third</h3>
           <p>Desenho e animação de grafismo de identificação para ecrã de vídeo. Apresenta uma entrada limpa, animação rápida e legibilidade imediata.</p>
-          <div class="project-tags">
-            <span class="project-tag">After Effects</span>
-            <span class="project-tag">Motion</span>
-            <span class="project-tag">Vídeo</span>
-          </div>
-          <a class="project-link" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/Lower_third.mp4" target="_blank">ficheiro: Lower_third.mp4</a>
+          <p class="tags">After Effects, Motion, Vídeo</p>
+          <a class="link" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/Lower_third.mp4">Ver vídeo ↗</a>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 10 (Page 13) - Projeto Mobile Ad -->
-  <section class="page">
-    <span class="page-number">13</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-left">
-        <div class="project-desc">
-          <h3>Projeto Mobile Ad</h3>
-          <p>Anúncio publicitário em vídeo otimizado para plataformas móveis, explorando o formato vertical, cortes de ritmo rápidos e mensagens de leitura instantânea.</p>
-          <div class="project-tags">
-            <span class="project-tag">Mobile Video</span>
-            <span class="project-tag">Edição</span>
-            <span class="project-tag">Promo</span>
-          </div>
-          <a class="project-link" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/ad_mobile_projeto.mp4" target="_blank">ficheiro: ad_mobile_projeto.mp4</a>
-        </div>
-      </div>
-      <div class="content-right">
-        <a class="project-mockup portrait-mockup" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/ad_mobile_projeto.mp4" target="_blank">
-          <img src="../files/mobile_ad_thumb.jpg" alt="Mobile Ad" />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 11 (Page 14) - Onboarding do Projeto Final -->
-  <section class="page">
-    <span class="page-number">14</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-right">
-        <a class="project-mockup" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/Final_Render_1.mp4" target="_blank">
-          <img src="../files/onboarding.png" alt="Onboarding Projeto Final" />
-        </a>
-      </div>
-      <div class="content-left" style="padding-left: 10mm;">
-        <div class="project-desc">
+      </article>
+      <article class="work ">
+        <a class="shot" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/Final_Render_1.mp4"><img src="../files/onboarding.png" alt="Onboarding do Projeto Final" /></a>
+        <div>
           <h3>Onboarding do Projeto Final</h3>
           <p>Vídeo demonstrativo e dinâmico desenhado para apresentar todo o fluxo, as transições principais e a experiência geral de utilizador do projeto final de curso.</p>
-          <div class="project-tags">
-            <span class="project-tag">Multimédia</span>
-            <span class="project-tag">UI/UX</span>
-            <span class="project-tag">Vídeo</span>
-          </div>
-          <a class="project-link" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/Final_Render_1.mp4" target="_blank">ficheiro: Final_Render_1.mp4</a>
+          <p class="tags">Multimédia, UI/UX, Vídeo</p>
+          <a class="link" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/Final_Render_1.mp4">Ver vídeo ↗</a>
         </div>
-      </div>
+      </article>
     </div>
+    <span class="folio">11</span>
   </section>
 
-  <!-- Project 12 (Page 15) - Logo Animado TW -->
-  <section class="page">
-    <span class="page-number">15</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-left">
-        <div class="project-desc">
+  <section class="page works dark">
+    <h2>Motion e vídeo</h2>
+    <div class="grid pair">
+      <article class="work big">
+        <a class="shot" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/ad_mobile_projeto.mp4"><img src="../files/mobile_ad_thumb.jpg" alt="Projeto Mobile Ad" /></a>
+        <div>
+          <h3>Projeto Mobile Ad</h3>
+          <p>Anúncio publicitário em vídeo otimizado para plataformas móveis, explorando o formato vertical, cortes de ritmo rápidos e mensagens de leitura instantânea.</p>
+          <p class="tags">Mobile Video, Edição, Promo</p>
+          <a class="link" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/ad_mobile_projeto.mp4">Ver vídeo ↗</a>
+        </div>
+      </article>
+      <article class="work big">
+        <a class="shot" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/logo_com_som_final.mp4"><img src="../files/logo_animado_thumb.jpg" alt="Logo Animado TW" /></a>
+        <div>
           <h3>Logo Animado TW</h3>
           <p>Trabalho de animação de marca (logo motion) desenvolvido no After Effects, focado em transmitir movimento fluido, ritmo e personalidade visual à marca.</p>
-          <div class="project-tags">
-            <span class="project-tag">After Effects</span>
-            <span class="project-tag">Animação</span>
-            <span class="project-tag">Branding</span>
-          </div>
-          <a class="project-link" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/logo_com_som_final.mp4" target="_blank">ficheiro: logo_com_som_final.mp4</a>
+          <p class="tags">After Effects, Animação, Branding</p>
+          <a class="link" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/logo_com_som_final.mp4">Ver vídeo ↗</a>
         </div>
-      </div>
-      <div class="content-right">
-        <a class="project-mockup" href="https://dlopes02.github.io/MyWebsite/portfolioPDF/video.html?src=files/logo_com_som_final.mp4" target="_blank">
-          <img src="../files/logo_animado_thumb.jpg" alt="Logo Animado" />
-        </a>
-      </div>
+      </article>
     </div>
+    <span class="folio">12</span>
   </section>
 
-  <!-- DESIGN & 3D SECTION -->
-
-  <!-- Project 13 (Page 16) - Banner Promocional TW -->
-  <section class="page">
-    <span class="page-number">16</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-right">
-        <a class="project-mockup contain-mockup light-bg" href="https://dlopes02.github.io/MyWebsite/files/ad_logo.png" target="_blank" rel="noreferrer">
-          <img src="../files/ad_logo.png" alt="Banner Promocional TW" />
-        </a>
-      </div>
-      <div class="content-left" style="padding-left: 10mm;">
-        <div class="project-desc">
-          <h3>Banner Promocional TW</h3>
-          <p>Design gráfico conceitual com foco especial na composição geométrica, na hierarquia tipográfica e no reforço da identidade visual da marca.</p>
-          <div class="project-tags">
-            <span class="project-tag">Photoshop</span>
-            <span class="project-tag">Design</span>
-            <span class="project-tag">Branding</span>
-          </div>
-          <a class="project-link" href="https://dlopes02.github.io/MyWebsite/files/ad_logo.png" target="_blank">ficheiro: ad_logo.png</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Project 14 (Page 17) - Cubo Rubik 3D -->
-  <section class="page">
-    <span class="page-number">17</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-left">
-        <div class="project-desc">
+  <section class="page works">
+    <h2>Design e 3D</h2>
+    <div class="grid feature">
+      <article class="work big">
+        <a class="shot" href="https://dlopes02.github.io/MyWebsite/files/cubo_rubik.jpg"><img src="../files/cubo_rubik.jpg" alt="Cubo Rubik 3D" /></a>
+        <div>
           <h3>Cubo Rubik 3D</h3>
           <p>Projeto de modelação 3D desenvolvido no Blender. Foco no realismo dos materiais plásticos, na iluminação de estúdio e no reflexo realista das superfícies.</p>
-          <div class="project-tags">
-            <span class="project-tag">3D Render</span>
-            <span class="project-tag">Blender</span>
-            <span class="project-tag">Iluminação</span>
-          </div>
-          <a class="project-link" href="https://dlopes02.github.io/MyWebsite/files/cubo_rubik.jpg" target="_blank">ficheiro: cubo_rubik.jpg</a>
+          <p class="tags">3D Render, Blender, Iluminação</p>
+          <a class="link" href="https://dlopes02.github.io/MyWebsite/files/cubo_rubik.jpg">Ver imagem ↗</a>
         </div>
-      </div>
-      <div class="content-right">
-        <a class="project-mockup" href="https://dlopes02.github.io/MyWebsite/files/cubo_rubik.jpg" target="_blank">
-          <img src="../files/cubo_rubik.jpg" alt="Cubo Rubik 3D" />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- PDF SECTION -->
-
-  <!-- Project 15 (Page 18) - Brand Book TW -->
-  <section class="page">
-    <span class="page-number">18</span>
-    <h2 class="page-title">Projetos</h2>
-    <div class="content-split">
-      <div class="content-right">
-        <a class="project-mockup" href="https://dlopes02.github.io/MyWebsite/files/Brand_Book.pdf" target="_blank" rel="noreferrer">
-          <img src="../files/brandbook.png" alt="Brand Book TW" />
-        </a>
-      </div>
-      <div class="content-left" style="padding-left: 10mm;">
-        <div class="project-desc">
+      </article>
+      <article class="work ">
+        <a class="shot" href="https://dlopes02.github.io/MyWebsite/files/ad_logo.png"><img src="../files/ad_logo.png" alt="Banner Promocional TW" /></a>
+        <div>
+          <h3>Banner Promocional TW</h3>
+          <p>Design gráfico conceitual com foco especial na composição geométrica, na hierarquia tipográfica e no reforço da identidade visual da marca.</p>
+          <p class="tags">Photoshop, Design, Branding</p>
+          <a class="link" href="https://dlopes02.github.io/MyWebsite/files/ad_logo.png">Ver imagem ↗</a>
+        </div>
+      </article>
+      <article class="work ">
+        <a class="shot" href="https://dlopes02.github.io/MyWebsite/files/Brand_Book.pdf"><img src="../files/brandbook.png" alt="Brand Book TW" /></a>
+        <div>
           <h3>Brand Book TW</h3>
           <p>Manual de identidade visual da marca TeamWork, abrangendo variações de logótipo, área de segurança, legibilidade em diferentes fundos, tipografia e paleta de cores.</p>
-          <div class="project-tags">
-            <span class="project-tag">PDF</span>
-            <span class="project-tag">Branding</span>
-            <span class="project-tag">Identidade Visual</span>
-          </div>
-          <a class="project-link" href="https://dlopes02.github.io/MyWebsite/files/Brand_Book.pdf" target="_blank" rel="noreferrer">ficheiro: Brand_Book.pdf</a>
+          <p class="tags">PDF, Branding, Identidade Visual</p>
+          <a class="link" href="https://dlopes02.github.io/MyWebsite/files/Brand_Book.pdf">Abrir PDF ↗</a>
         </div>
-      </div>
+      </article>
     </div>
+    <span class="folio">13</span>
   </section>
 
-  <!-- Thank You Page (Page 19) -->
-  <section class="page page--dark">
-    <div class="cover-header">
-      <div class="brand-lockup">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 32 32" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M5 7.5L9.5 4V28L5 24.5V7.5Z" fill="#FEFFFE" />
-            <path d="M12.5 4L27 16L12.5 28V22.4L20.3 16L12.5 9.6V4Z" fill="#B3DEC1" />
-            <path d="M13.5 13.4L16.1 16L13.5 18.6L10.9 16L13.5 13.4Z" fill="#E5FCF5" />
-          </svg>
-        </span>
-        <div>
-          <h1 class="cover-name">David Lopes</h1>
-          <p class="cover-title">Full-Stack Developer e Engenheiro de Multimédia</p>
-        </div>
-      </div>
+  <section class="page closing">
+    <div class="cover-copy">
+      <h2>Vamos falar?</h2>
+      <p class="lead">Procuro oportunidades e projetos em desenvolvimento web, software e web design.</p>
+      <ul class="contacts">
+        <li><a href="https://dlopes02.github.io/MyWebsite/">dlopes02.github.io/MyWebsite</a></li>
+        <li><a href="mailto:davidjplopes@gmail.com">davidjplopes@gmail.com</a></li>
+        <li><a href="https://www.linkedin.com/in/david-lopes-774a16228">linkedin.com/in/david-lopes-774a16228</a></li>
+        <li><a href="https://github.com/dlopes02">github.com/dlopes02</a></li>
+      </ul>
     </div>
-
-    <div class="cover-center cover-center--stack">
-      <h2 class="thankyou-title">Obrigado!</h2>
-      <p class="thankyou-subtitle">Se gostou do meu trabalho, visite o meu website ou entre em contacto.</p>
-    </div>
-
-    <div class="cover-footer">
-      <div class="dots-container">
-        <span class="dot burgundy"></span>
-        <span class="dot mint"></span>
-        <span class="dot ice"></span>
-      </div>
-      <div class="cover-contacts">
-        <p><a href="https://dlopes02.github.io/MyWebsite/" target="_blank" rel="noreferrer"><strong>dlopes02.github.io/MyWebsite</strong></a></p>
-        <p><a href="mailto:davidjplopes@gmail.com">davidjplopes@gmail.com</a></p>
-        <p><a href="https://www.linkedin.com/in/david-lopes-774a16228" target="_blank" rel="noreferrer">linkedin.com/in/david-lopes-774a16228</a></p>
-        <p><a href="https://github.com/dlopes02" target="_blank" rel="noreferrer">github.com/dlopes02</a></p>
-      </div>
-    </div>
+    <div class="stage"><svg class="emblem " viewBox="4 3 24 26" fill="none" aria-hidden="true"><g class="piece blade-a"><path class="piece-side" transform="translate(0.42 0.42)" d="M5 7.5L7.25 5.75V26.25L5 24.5Z" /><path fill="#EAEAEA" d="M5 7.5L7.25 5.75V26.25L5 24.5Z" /></g><g class="piece blade-b"><path class="piece-side" transform="translate(0.42 0.42)" d="M7.25 5.75L9.5 4V28L7.25 26.25Z" /><path fill="#893168" d="M7.25 5.75L9.5 4V28L7.25 26.25Z" /></g><g class="piece prism-b"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 6.8L23.65 16H20.3L12.5 9.6Z" /><path fill="#2E1C2B" d="M12.5 6.8L23.65 16H20.3L12.5 9.6Z" /></g><g class="piece prism-d"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 25.2L23.65 16H20.3L12.5 22.4Z" /><path fill="#EAEAEA" d="M12.5 25.2L23.65 16H20.3L12.5 22.4Z" /></g><g class="piece prism-a"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 4L27 16H23.65L12.5 6.8Z" /><path fill="#EAEAEA" d="M12.5 4L27 16H23.65L12.5 6.8Z" /></g><g class="piece prism-c"><path class="piece-side" transform="translate(0.42 0.42)" d="M12.5 28L27 16H23.65L12.5 25.2Z" /><path fill="#893168" d="M12.5 28L27 16H23.65L12.5 25.2Z" /></g></svg></div>
   </section>
 
 </body>

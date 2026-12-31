@@ -15,68 +15,54 @@ const translations = {
     'language.toggleAria': 'Switch to English',
     'theme.toDark': 'Ativar modo escuro',
     'theme.toLight': 'Ativar modo claro',
-    'hero.eyebrow': 'Full-Stack Development / UI Design / Multimédia',
-    'hero.title': 'Olá, sou o David.',
-    'hero.kicker': 'Full-Stack Developer e UI designer com background em Engenharia de Multimédia.',
-    'hero.text': 'Gosto de transformar ideias em interfaces claras, modernas e fáceis de usar, com atenção ao detalhe visual e à experiência do utilizador.',
+    'hero.title': 'Desenho e construo produtos digitais.',
+    'hero.partCode': 'Código',
+    'hero.kicker': 'Sou o David Lopes, Full-Stack Developer e UI designer em Lisboa, com formação em Engenharia de Multimédia.',
     'hero.projectsCta': 'Ver projetos',
     'hero.contactCta': 'Contacta-me',
     'hero.cvCta': 'Transferir CV',
-    'hero.portfolioCta': 'Transferir Portfólio (PDF)',
+    'hero.portfolioCta': 'Transferir portefólio (PDF)',
     'hero.portraitStatus': 'Aberto a oportunidades',
-    'hero.metaProjects': 'Projetos',
-    'hero.metaTools': 'Ferramentas',
-    'hero.metaDegree': 'Eng. Multimédia',
-    'hero.stripAria': 'Principais áreas de especialidade',
-    'hero.strip.fullstack': 'Full-Stack Web',
-    'hero.strip.uiux': 'UI/UX & Design Systems',
-    'hero.strip.motion': 'Motion Graphics & 3D',
-    'hero.strip.location': 'Lisboa · Remoto / Híbrido',
-    'about.eyebrow': 'Sobre mim',
-    'about.title': 'Perfil criativo e técnico',
-    'about.text': 'Sou o David Lopes, Full-Stack Developer e UI designer com formação em Engenharia de Multimédia. Trabalho de ponta a ponta — do design de interfaces em Figma ao desenvolvimento de websites e aplicações com React, Angular, Node.js, PHP e SQL, complementado por 3D e motion. Procuro oportunidades e projetos na área de desenvolvimento web, software e web design onde possa criar produtos digitais bem estruturados, rápidos e acessíveis.',
+    'about.title': 'Design e código, na mesma pessoa.',
+    'about.text': 'Trabalho de ponta a ponta, do design de interfaces em Figma ao desenvolvimento de websites e aplicações com React, Angular, Node.js, PHP e SQL. O 3D e o motion completam o que faço.',
     'about.education.label': 'Formação',
     'about.education.degree': 'Licenciatura em Engenharia Multimédia',
     'about.education.ctesp': 'CTeSP em Desenvolvimento de Produtos Multimédia',
-    'about.experience.label': 'Experiência técnica',
+    'about.experience.label': 'Experiência',
     'about.experience.lnec': 'Estágio em Modelação 3D (Blender)',
     'about.experience.lnecDetail': 'Modelação, texturização e visualização 3D de ativos técnicos em Blender.',
     'about.experience.it': 'Estágio em Informática',
     'about.experience.itDetail': 'Suporte técnico a utilizadores, manutenção de hardware/software e apoio a redes.',
-    'about.info.label': 'Localização & Idiomas',
+    'about.info.label': 'Localização e idiomas',
     'about.info.location': 'Lisboa, Portugal',
     'about.info.availability': 'Presencial, híbrido ou remoto',
-    'about.info.languages': 'Português & Inglês',
-    'about.info.levels': 'Português (Nativo) · Inglês (C1)',
-    'skills.eyebrow': 'Stack',
-    'skills.title': 'Skill Set',
-    'skills.intro': 'Ferramentas e áreas que uso para desenhar interfaces, desenvolver experiências web e criar conteúdos multimédia.',
-    'skills.group.frontend': 'Frontend & UI',
-    'skills.group.backend': 'Backend, Dados & Core',
-    'skills.group.creative': 'Design, Motion & 3D',
-    'skills.summary.html': 'Estrutura o conteúdo e a base semântica das páginas web.',
-    'skills.summary.css': 'Define estilos, layouts responsivos, animações e identidade visual.',
-    'skills.summary.javascript': 'Adiciona interação, lógica e comportamento dinâmico às interfaces.',
-    'skills.summary.typescript': 'Superset de JavaScript que adiciona tipagem estática e segurança ao código.',
-    'skills.summary.angular': 'Framework para aplicações web estruturadas, escaláveis e reativas.',
-    'skills.summary.react': 'Biblioteca para construir interfaces por componentes reutilizáveis.',
-    'skills.summary.nodejs': 'Ambiente JavaScript para criar servidores, APIs e ferramentas web.',
-    'skills.summary.java': 'Linguagem orientada a objetos para lógica, apps e bases sólidas de programação.',
-    'skills.summary.csharp': 'Desenvolvimento de aplicações Windows, lógica orientada a objetos e integração gráfica com .NET.',
-    'skills.summary.php': 'Linguagem server-side usada para sites dinâmicos e integração com bases de dados.',
-    'skills.summary.python': 'Linguagem versátil usada para automação, scripts, backend e análise de dados.',
-    'skills.summary.sql': 'Consulta, organiza e relaciona dados em bases de dados relacionais.',
-    'skills.summary.git': 'Sistema de controlo de versões para gerir e rastrear o histórico do código.',
-    'skills.summary.figma': 'Ferramenta de design e prototipagem colaborativa para interfaces digitais.',
-    'skills.summary.illustrator': 'Cria ilustrações vetoriais, logótipos, ícones e peças gráficas escaláveis.',
-    'skills.summary.photoshop': 'Edita imagens, composições visuais, mockups e tratamento gráfico.',
-    'skills.summary.premiere': 'Edita vídeo, ritmo, cortes, áudio e conteúdos para formatos digitais.',
-    'skills.summary.afterEffects': 'Produz motion graphics, animações, títulos e efeitos visuais.',
-    'skills.summary.blender': 'Modela, ilumina, anima e renderiza projetos 3D.',
-    'skills.summary.unity': 'Cria experiências interativas, jogos e protótipos em tempo real.',
-    'projects.eyebrow': 'Portefólio',
-    'projects.title': 'Projetos selecionados',
-    'projects.featuredBadge': '★ Projeto em destaque',
+    'about.info.languages': 'Português e inglês',
+    'about.info.levels': 'Português nativo, inglês C1',
+    'skills.title': 'Ferramentas que uso',
+    'skills.group.frontend': 'Frontend e UI',
+    'skills.group.backend': 'Backend e dados',
+    'skills.group.creative': 'Design, motion e 3D',
+    'skills.summary.html': 'Estrutura das páginas',
+    'skills.summary.css': 'Estilo, layout e animação',
+    'skills.summary.javascript': 'Interatividade nas páginas',
+    'skills.summary.typescript': 'JavaScript com tipos',
+    'skills.summary.angular': 'Aplicações web completas',
+    'skills.summary.react': 'Interfaces por componentes',
+    'skills.summary.nodejs': 'Servidores e APIs',
+    'skills.summary.java': 'Aplicações orientadas a objetos',
+    'skills.summary.csharp': 'Aplicações e serviços',
+    'skills.summary.php': 'Sites dinâmicos no servidor',
+    'skills.summary.python': 'Automação e scripts',
+    'skills.summary.sql': 'Consulta de bases de dados',
+    'skills.summary.git': 'Controlo de versões',
+    'skills.summary.figma': 'Interfaces e protótipos',
+    'skills.summary.illustrator': 'Logótipos e ícones vetoriais',
+    'skills.summary.photoshop': 'Edição de imagem',
+    'skills.summary.premiere': 'Montagem e edição de vídeo',
+    'skills.summary.afterEffects': 'Motion graphics e efeitos',
+    'skills.summary.blender': 'Modelação e render 3D',
+    'skills.summary.unity': 'Jogos e 3D em tempo real',
+    'projects.title': 'Projetos',
     'projects.categoriesAria': 'Categorias de projetos',
     'projects.filter.all': 'Todos',
     'projects.filter.web': 'Web & Software',
@@ -98,49 +84,39 @@ const translations = {
     'projects.futureframeAria': 'Abrir FutureFrame',
     'projects.arcsightAria': 'Abrir ArcSight',
     'projects.final.title': 'Onboarding do Projeto Final',
-    'projects.final.text': 'Vídeo demonstrativo para apresentar o fluxo e a experiência do projeto final.',
     'projects.banner.title': 'Banner Promocional TW',
-    'projects.banner.text': 'Design gráfico com foco em composição, tipografia e identidade visual.',
     'projects.logo.title': 'Logo Animado TW',
     'projects.kinetic.title': 'Tipografia Cinética',
-    'projects.kinetic.text': 'Peça motion focada em ritmo, hierarquia tipográfica e sincronização visual.',
     'projects.lowerThird.title': 'Lower Third',
-    'projects.lowerThird.text': 'Grafismo animado para identificação em vídeo, com entrada limpa e leitura rápida.',
     'projects.javadex.title': 'JavaDex',
-    'projects.javadex.text': 'Plataforma web interativa de estudo de programação com percursos completos de Java, Python e C, UI redesenhada e logótipo próprio, lições com syntax highlighting, exercícios validados no browser, quizzes, flashcards, checklist de exame, notas, pesquisa rápida e tema claro/escuro.',
+    'projects.javadex.text': 'Plataforma para estudar Java, Python e C, com exercícios validados no browser, quizzes e flashcards.',
     'projects.koma.image': 'files/koma.png',
     'projects.koma.title': 'KOMA',
-    'projects.koma.text': 'Site full-stack para acompanhar filmes, séries e anime numa única biblioteca, com secções de jogos e livros, dados de TMDB, AniList, IGDB e Open Library, progresso por episódio, notas e críticas, perfis públicos ou privados com estatísticas, amigos com mensagens privadas e PT/EN.',
+    'projects.koma.text': 'Filmes, séries, anime, jogos e livros numa só biblioteca, com progresso por episódio, críticas, perfis com estatísticas e mensagens entre amigos.',
     'projects.vgraphiks.image': 'files/vgraphiks.jpg',
     'projects.vgraphiks.title': 'v.graphiks',
-    'projects.vgraphiks.text': 'Website de estúdio criativo e laboratório visual com estética Obsidian Kinetic, efeitos neon, portefólio interativo e suporte PT/EN.',
+    'projects.vgraphiks.text': 'Site de um estúdio criativo, com portefólio interativo e versões em português e inglês.',
     'projects.vaultex.image': 'files/vaultex.png',
     'projects.vaultex.title': 'Vaultex',
-    'projects.vaultex.text': 'PWA de controlo financeiro pessoal (com modo a dois 50/50 opcional), despesas recorrentes, gráficos analíticos, modo privacidade, exportação PDF/CSV/JSON, tema claro/escuro, offline e PT/EN.',
+    'projects.vaultex.text': 'App de finanças pessoais que se instala e funciona offline, com despesas recorrentes, gráficos e um modo a dois para dividir contas.',
     'projects.arcsight.image': 'files/arcsight.jpg',
     'projects.arcsight.title': 'ArcSight',
-    'projects.arcsight.text': 'Conversor de sensibilidade FPS multi-jogos (VIP Pro Edition) com Arena 3D em Three.js, presets Pro, PSA Finder, Hardware Lab, ranking e PT/EN.',
+    'projects.arcsight.text': 'Converte a sensibilidade entre jogos FPS e permite treinar a mira numa arena 3D, diretamente no browser.',
     'projects.futureframe.image': 'files/futureframe.jpg',
     'projects.futureframe.title': 'FutureFrame',
-    'projects.futureframe.text': 'Aplicação Windows de upscaling em GPU (AMD FSR 1.0, NVIDIA NIS, Bicubic, Integer) e geração de frames 2×–5× (Optical Flow) em Direct3D 11, com Auto-Scale, HUD e PT/EN.',
+    'projects.futureframe.text': 'Aplicação Windows que aumenta a resolução na GPU e gera frames intermédios, de 2× a 5×.',
     'projects.noirDetailAria': 'Abrir Noir Detail',
     'projects.noirDetail.title': 'Noir Detail',
-    'projects.noirDetail.text': 'Website de detailing automóvel e moto ao domicílio com design Dual-Surface, nova identidade ND, palco 3D interativo (Auto/Moto), preços sincronizados, estimador de valor/tempo em tempo real e marcação WhatsApp/Email.',
-    'projects.logo.text': 'Animação de marca para reforçar movimento e personalidade visual.',
+    'projects.noirDetail.text': 'Site de detailing ao domicílio, com palco 3D, estimativa de preço em tempo real e marcação por WhatsApp ou email.',
     'projects.cube.title': 'Cubo Rubik 3D',
-    'projects.cube.text': 'Render 3D com materiais, luz e composição visual para apresentação.',
     'projects.mobile.title': 'Projeto Mobile Ad',
-    'projects.mobile.text': 'Formato vertical pensado para ritmo, leitura rápida e redes sociais.',
     'projects.report.title': 'Brand Book TW',
-    'projects.report.text': 'Manual de identidade visual da marca TeamWork, incluindo variações de logótipo, espaçamento, tipografia e paleta de cores.',
-    'tags.multimedia': 'Multimédia',
     'tags.video': 'Vídeo',
-    'tags.animation': 'Animação',
     'tags.typography': 'Tipografia',
     'tags.identity': 'Identidade Visual',
     'modal.close': 'Fechar',
-    'contact.eyebrow': 'Pronto a criar',
     'contact.title': 'Vamos falar?',
+    'contact.text': 'Procuro oportunidades e projetos em desenvolvimento web, software e web design.',
     'contact.copyEmail': 'Copiar email',
     'contact.copied': 'Email copiado!',
     'cmd.triggerAria': 'Abrir pesquisa rápida (Ctrl+K)',
@@ -179,68 +155,54 @@ const translations = {
     'language.toggleAria': 'Mudar para português',
     'theme.toDark': 'Switch to dark mode',
     'theme.toLight': 'Switch to light mode',
-    'hero.eyebrow': 'Full-Stack Development / UI Design / Multimedia',
-    'hero.title': 'Hi, I’m David.',
-    'hero.kicker': 'Full-Stack Developer and UI designer with a Multimedia Engineering background.',
-    'hero.text': 'I like turning ideas into clear, modern and easy-to-use interfaces, with care for visual detail and user experience.',
+    'hero.title': 'I design and build digital products.',
+    'hero.partCode': 'Code',
+    'hero.kicker': 'I’m David Lopes, a Full-Stack Developer and UI designer in Lisbon with a Multimedia Engineering background.',
     'hero.projectsCta': 'View projects',
     'hero.contactCta': 'Contact me',
     'hero.cvCta': 'Download CV',
-    'hero.portfolioCta': 'Download Portfolio (PDF)',
+    'hero.portfolioCta': 'Download portfolio (PDF)',
     'hero.portraitStatus': 'Open to opportunities',
-    'hero.metaProjects': 'Projects',
-    'hero.metaTools': 'Tools & Tech',
-    'hero.metaDegree': 'Multimedia Eng.',
-    'hero.stripAria': 'Core areas of expertise',
-    'hero.strip.fullstack': 'Full-Stack Web',
-    'hero.strip.uiux': 'UI/UX & Design Systems',
-    'hero.strip.motion': 'Motion Graphics & 3D',
-    'hero.strip.location': 'Lisbon · Remote / Hybrid',
-    'about.eyebrow': 'About me',
-    'about.title': 'Creative and technical profile',
-    'about.text': 'I am David Lopes, a Full-Stack Developer and UI designer with a Multimedia Engineering background. I work end-to-end — from interface design in Figma to building websites and applications with React, Angular, Node.js, PHP, and SQL, complemented by 3D and motion. I am looking for opportunities and projects in web development, software, and web design where I can build well-structured, fast, and accessible digital products.',
+    'about.title': 'Design and code, in one person.',
+    'about.text': 'I work end to end, from interface design in Figma to building websites and applications with React, Angular, Node.js, PHP and SQL. 3D and motion round out what I do.',
     'about.education.label': 'Education',
     'about.education.degree': 'BSc in Multimedia Engineering',
     'about.education.ctesp': 'Higher Technical Course in Multimedia Product Development',
-    'about.experience.label': 'Technical experience',
+    'about.experience.label': 'Experience',
     'about.experience.lnec': '3D Modeling Internship (Blender)',
     'about.experience.lnecDetail': '3D modeling, texturing and technical asset visualization in Blender.',
     'about.experience.it': 'IT Support Internship',
     'about.experience.itDetail': 'Technical user support, hardware/software maintenance and network assistance.',
-    'about.info.label': 'Location & Languages',
+    'about.info.label': 'Location and languages',
     'about.info.location': 'Lisbon, Portugal',
     'about.info.availability': 'On-site, hybrid or remote',
-    'about.info.languages': 'Portuguese & English',
-    'about.info.levels': 'Portuguese (Native) · English (C1)',
-    'skills.eyebrow': 'Stack',
-    'skills.title': 'Skill Set',
-    'skills.intro': 'Tools and areas I use to design interfaces, develop web experiences and create multimedia content.',
-    'skills.group.frontend': 'Frontend & UI',
-    'skills.group.backend': 'Backend, Data & Core',
-    'skills.group.creative': 'Design, Motion & 3D',
-    'skills.summary.html': 'Structures page content and semantic foundations for the web.',
-    'skills.summary.css': 'Defines visual style, responsive layouts, animation and brand identity.',
-    'skills.summary.javascript': 'Adds interaction, logic and dynamic behavior to interfaces.',
-    'skills.summary.typescript': 'Superset of JavaScript that adds static typing and code safety.',
-    'skills.summary.angular': 'Framework for structured, scalable and reactive web applications.',
-    'skills.summary.react': 'Library for building interfaces with reusable components.',
-    'skills.summary.nodejs': 'JavaScript runtime for creating servers, APIs and web tooling.',
-    'skills.summary.java': 'Object-oriented language for logic, apps and solid programming foundations.',
-    'skills.summary.csharp': 'Windows application development, object-oriented logic and graphics integration with .NET.',
-    'skills.summary.php': 'Server-side language for dynamic websites and database integration.',
-    'skills.summary.python': 'Versatile language used for automation, scripting, backend and data analysis.',
-    'skills.summary.sql': 'Queries, organizes and relates data in relational databases.',
-    'skills.summary.git': 'Version control system to manage and track code history.',
-    'skills.summary.figma': 'Collaborative design and prototyping tool for digital interfaces.',
-    'skills.summary.illustrator': 'Creates vector illustrations, logos, icons and scalable graphic assets.',
-    'skills.summary.photoshop': 'Edits images, visual compositions, mockups and graphic treatments.',
-    'skills.summary.premiere': 'Edits video, pacing, cuts, audio and content for digital formats.',
-    'skills.summary.afterEffects': 'Produces motion graphics, animations, titles and visual effects.',
-    'skills.summary.blender': 'Models, lights, animates and renders 3D projects.',
-    'skills.summary.unity': 'Creates interactive experiences, games and real-time prototypes.',
-    'projects.eyebrow': 'Portfolio',
-    'projects.title': 'Selected projects',
-    'projects.featuredBadge': '★ Featured project',
+    'about.info.languages': 'Portuguese and English',
+    'about.info.levels': 'Native Portuguese, C1 English',
+    'skills.title': 'Tools I use',
+    'skills.group.frontend': 'Frontend and UI',
+    'skills.group.backend': 'Backend and data',
+    'skills.group.creative': 'Design, motion and 3D',
+    'skills.summary.html': 'Page structure',
+    'skills.summary.css': 'Styling, layout and animation',
+    'skills.summary.javascript': 'Page interactivity',
+    'skills.summary.typescript': 'JavaScript with types',
+    'skills.summary.angular': 'Complete web applications',
+    'skills.summary.react': 'Component-based interfaces',
+    'skills.summary.nodejs': 'Servers and APIs',
+    'skills.summary.java': 'Object-oriented applications',
+    'skills.summary.csharp': 'Applications and services',
+    'skills.summary.php': 'Server-side dynamic websites',
+    'skills.summary.python': 'Automation and scripting',
+    'skills.summary.sql': 'Database queries',
+    'skills.summary.git': 'Version control',
+    'skills.summary.figma': 'Interfaces and prototypes',
+    'skills.summary.illustrator': 'Vector logos and icons',
+    'skills.summary.photoshop': 'Image editing',
+    'skills.summary.premiere': 'Video cutting and editing',
+    'skills.summary.afterEffects': 'Motion graphics and effects',
+    'skills.summary.blender': '3D modelling and rendering',
+    'skills.summary.unity': 'Games and real-time 3D',
+    'projects.title': 'Projects',
     'projects.categoriesAria': 'Project categories',
     'projects.filter.all': 'All',
     'projects.filter.web': 'Web & Software',
@@ -262,49 +224,39 @@ const translations = {
     'projects.futureframeAria': 'Open FutureFrame',
     'projects.arcsightAria': 'Open ArcSight',
     'projects.final.title': 'Final Project Onboarding',
-    'projects.final.text': 'Demo video presenting the flow and experience of the final project.',
     'projects.banner.title': 'TW Promotional Banner',
-    'projects.banner.text': 'Graphic design focused on composition, typography and visual identity.',
     'projects.logo.title': 'TW Animated Logo',
-    'projects.logo.text': 'Brand animation created to reinforce motion and visual personality.',
     'projects.kinetic.title': 'Kinetic Typography',
-    'projects.kinetic.text': 'Motion piece focused on rhythm, typographic hierarchy and visual synchronization.',
     'projects.lowerThird.title': 'Lower Third',
-    'projects.lowerThird.text': 'Animated video graphic for identification, with a clean entrance and quick readability.',
     'projects.javadex.title': 'JavaDex',
-    'projects.javadex.text': 'Interactive programming study platform featuring full Java, Python, and C learning tracks, a redesigned UI with custom logo, syntax-highlighted lessons, in-browser validated exercises, quizzes, flashcards, exam checklist, personal notes, quick search, and light/dark themes.',
+    'projects.javadex.text': 'A platform for studying Java, Python and C, with exercises checked in the browser, quizzes and flashcards.',
     'projects.koma.image': 'files/koma_en.png',
     'projects.koma.title': 'KOMA',
-    'projects.koma.text': 'Full-stack website to track movies, TV series and anime in a single library, with games and books sections, data from TMDB, AniList, IGDB and Open Library, per-episode progress, ratings and reviews, public or private profiles with stats, friends with private messages and PT/EN.',
+    'projects.koma.text': 'Movies, series, anime, games and books in a single library, with per-episode progress, reviews, profile stats and messages between friends.',
     'projects.vgraphiks.image': 'files/vgraphiks_en.jpg',
     'projects.vgraphiks.title': 'v.graphiks',
-    'projects.vgraphiks.text': 'Creative studio and visual lab website featuring an Obsidian Kinetic aesthetic, neon effects, interactive portfolio and PT/EN support.',
+    'projects.vgraphiks.text': 'Website for a creative studio, with an interactive portfolio and Portuguese and English versions.',
     'projects.vaultex.image': 'files/vaultex_en.png',
     'projects.vaultex.title': 'Vaultex',
-    'projects.vaultex.text': 'Installable financial management PWA (with optional 50/50 shared mode), recurring entries, analytical charts, privacy mode, PDF/CSV/JSON export, light/dark theme, offline support and PT/EN.',
+    'projects.vaultex.text': 'Personal finance app that installs and works offline, with recurring expenses, charts and a shared mode for splitting costs.',
     'projects.arcsight.image': 'files/arcsight_en.jpg',
     'projects.arcsight.title': 'ArcSight',
-    'projects.arcsight.text': 'Multi-game FPS sensitivity converter (VIP Pro Edition) with a real-time 3D Three.js Aim Arena, Pro presets, PSA Finder, Hardware Lab, leaderboards and PT/EN.',
+    'projects.arcsight.text': 'Converts sensitivity between FPS games and lets you train your aim in a 3D arena, right in the browser.',
     'projects.futureframe.image': 'files/futureframe_en.jpg',
     'projects.futureframe.title': 'FutureFrame',
-    'projects.futureframe.text': 'Windows GPU upscaling app (AMD FSR 1.0, NVIDIA NIS, Bicubic, Integer) with 2×–5× Optical Flow frame generation in Direct3D 11, Auto-Scale, HUD and PT/EN.',
+    'projects.futureframe.text': 'Windows app that upscales on the GPU and generates in-between frames, from 2× to 5×.',
     'projects.noirDetailAria': 'Open Noir Detail',
     'projects.noirDetail.title': 'Noir Detail',
-    'projects.noirDetail.text': 'Mobile car & motorcycle detailing website with a Dual-Surface design, new ND brand identity, interactive 3D showcase (Auto/Moto), synced pricing cards, real-time cost/duration estimator and WhatsApp/Email booking.',
+    'projects.noirDetail.text': 'Mobile detailing website with a 3D showcase, real-time price estimates and booking by WhatsApp or email.',
     'projects.cube.title': '3D Rubik’s Cube',
-    'projects.cube.text': '3D render with materials, lighting and visual composition for presentation.',
     'projects.mobile.title': 'Mobile Ad Project',
-    'projects.mobile.text': 'Vertical format designed for rhythm, quick reading and social media.',
     'projects.report.title': 'TW Brand Book',
-    'projects.report.text': 'Visual identity manual for the TeamWork brand, covering logo variations, spacing, typography and color palette.',
-    'tags.multimedia': 'Multimedia',
     'tags.video': 'Video',
-    'tags.animation': 'Animation',
     'tags.typography': 'Typography',
     'tags.identity': 'Visual Identity',
     'modal.close': 'Close',
-    'contact.eyebrow': 'Ready to create',
-    'contact.title': 'Let’s talk?',
+    'contact.title': 'Shall we talk?',
+    'contact.text': 'I’m looking for opportunities and projects in web development, software and web design.',
     'contact.copyEmail': 'Copy email',
     'contact.copied': 'Email copied!',
     'cmd.triggerAria': 'Open quick search (Ctrl+K)',
@@ -397,7 +349,7 @@ function setTheme(theme) {
   }
   const themeMeta = document.querySelector('meta[name="theme-color"]');
   if (themeMeta) {
-    themeMeta.setAttribute('content', isDark ? '#160318' : '#FEFFFE');
+    themeMeta.setAttribute('content', isDark ? '#050404' : '#EAEAEA');
   }
   try {
     localStorage.setItem('portfolio-theme', isDark ? 'dark' : 'light');
@@ -494,45 +446,6 @@ function setupHeaderScroll() {
       window.requestAnimationFrame(updateHeader);
     }
   }, { passive: true });
-}
-
-function setupHeroCountUp() {
-  const counters = Array.from(document.querySelectorAll('.portrait-meta [data-count-to]'));
-  if (!counters.length) return;
-
-  if (prefersReducedMotion()) {
-    counters.forEach((el) => {
-      const target = Number(el.dataset.countTo) || 0;
-      const suffix = el.dataset.countSuffix || '';
-      el.textContent = `${target}${suffix}`;
-    });
-    return;
-  }
-
-  const duration = 550;
-  const startDelay = 70;
-
-  window.setTimeout(() => {
-    const startTime = performance.now();
-
-    const step = (now) => {
-      const progress = Math.min(1, (now - startTime) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-
-      counters.forEach((el) => {
-        const target = Number(el.dataset.countTo) || 0;
-        const suffix = el.dataset.countSuffix || '';
-        const value = progress >= 1 ? target : Math.round(target * eased);
-        el.textContent = `${value}${suffix}`;
-      });
-
-      if (progress < 1) {
-        window.requestAnimationFrame(step);
-      }
-    };
-
-    window.requestAnimationFrame(step);
-  }, startDelay);
 }
 
 function setupLanguageToggle() {
@@ -920,7 +833,7 @@ function setupVideos() {
     video.addEventListener('play', () => {
       video.muted = false;
       video.volume = 0.1;
-      container?.classList.add('is-playing');
+      container?.classList.add('is-playing', 'has-started');
 
       videos.forEach((otherVideo) => {
         if (otherVideo !== video && !otherVideo.paused) {
@@ -964,7 +877,7 @@ function setupProjectFilters() {
     const btnRect = activeBtn.getBoundingClientRect();
     if (!btnRect.width || !btnRect.height) return;
 
-    const x = btnRect.left - containerRect.left;
+    const x = btnRect.left - containerRect.left + filtersContainer.scrollLeft;
     const y = btnRect.top - containerRect.top;
 
     if (instant || !pillInitialized) {
@@ -1162,6 +1075,178 @@ function setupParallax() {
   window.addEventListener('resize', scheduleParallax, { passive: true });
 }
 
+function setupScenes() {
+  if (prefersReducedMotion()) return;
+
+  const root = document.documentElement;
+  const header = document.querySelector('.site-header');
+  const hero = document.querySelector('.hero');
+  const pin = document.querySelector('.hero-pin');
+  const stage = document.querySelector('.hero-stage');
+  const contactEmblem = document.querySelector('.contact-emblem');
+  const contact = document.querySelector('.contact');
+  const inkFill = document.querySelector('.ink-fill');
+  const aboutScene = document.querySelector('.about-scene');
+  const aboutPin = document.querySelector('.about-pin');
+  const twin = document.querySelector('.twin');
+  const skillsScene = document.querySelector('.skills-scene');
+  const skillsPin = document.querySelector('.skills-pin');
+  const skillGroups = Array.from(document.querySelectorAll('.skill-group'));
+  const slanted = Array.from(document.querySelectorAll('.about, .skills-section, .contact'));
+  if (!header || !hero || !pin || !stage) return;
+
+  root.classList.add('has-motion');
+
+  // One-off entrances. A clipped heading never counts as visible, so its next sibling is watched instead
+  const entrances = new Map();
+  document.querySelectorAll('.section h2').forEach((heading) => {
+    heading.classList.add('wipe');
+    entrances.set(heading.nextElementSibling || heading.parentElement, heading);
+  });
+  document.querySelectorAll('.record, .skills-list').forEach((element) => entrances.set(element, element));
+
+  const entranceObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entrances.get(entry.target).classList.add('in');
+      entranceObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  entrances.forEach((revealed, watched) => entranceObserver.observe(watched));
+
+  // Scroll-linked values: each one eases towards its target
+  const pinned = window.matchMedia('(min-width: 861px) and (min-height: 600px)');
+  const clamp = (value) => Math.max(0, Math.min(1, value));
+  const introLength = 1300;
+  const introStart = window.scrollY < 40 ? performance.now() : -introLength;
+  const values = new Map();
+  let headerHeight = 0;
+  let frame = 0;
+
+  const ease = (key, target, start = target) => {
+    const current = values.has(key) ? values.get(key) : start;
+    const next = Math.abs(target - current) < 0.001 ? target : current + (target - current) * 0.16;
+    values.set(key, next);
+    return next;
+  };
+
+  // How far a pinned block has travelled through its taller scene
+  const pinProgress = (sceneRect, pinnedBlock) =>
+    clamp((headerHeight - sceneRect.top) / Math.max(1, sceneRect.height - pinnedBlock.offsetHeight));
+
+  // Moves between whole steps and rests for a while on each one
+  const restAtSteps = (value, steps) => {
+    const step = Math.min(steps - 1, Math.floor(value));
+    const part = clamp((value - step - 0.22) / 0.56);
+    return step + part * part * (3 - 2 * part);
+  };
+
+  const measure = () => {
+    headerHeight = header.offsetHeight;
+    const centre = stage.offsetLeft + stage.offsetWidth / 2;
+    pin.style.setProperty('--shift', `${pin.clientWidth / 2 - centre}px`);
+  };
+
+  const render = (now) => {
+    frame = 0;
+    const vh = window.innerHeight;
+    const before = Array.from(values.values());
+    const heroRect = hero.getBoundingClientRect();
+
+    if (heroRect.bottom > 0) {
+      let target;
+      if (pinned.matches) {
+        target = clamp((headerHeight - heroRect.top) / ((heroRect.height - pin.offsetHeight) * 0.8));
+      } else {
+        target = clamp((vh * 0.3 - stage.getBoundingClientRect().top) / vh) * 0.9;
+      }
+      const progress = ease('hero', target);
+      const intro = Math.pow(1 - clamp((now - introStart) / introLength), 3);
+      pin.style.setProperty('--p', (pinned.matches ? progress : 0).toFixed(4));
+      pin.style.setProperty('--e', Math.max(progress, intro).toFixed(4));
+      pin.classList.toggle('is-apart', progress > 0.35);
+    }
+
+    slanted.forEach((section) => {
+      const top = section.getBoundingClientRect().top;
+      if (top > vh * 1.1) return;
+      section.style.setProperty('--in', clamp((vh - top) / (vh - headerHeight)).toFixed(4));
+    });
+
+    if (aboutScene && aboutPin && twin && inkFill) {
+      const sceneRect = aboutScene.getBoundingClientRect();
+      let build;
+      let sweep;
+      let fill;
+      if (pinned.matches) {
+        const arrived = clamp((vh - sceneRect.top) / (vh - headerHeight));
+        const along = pinProgress(sceneRect, aboutPin);
+        build = clamp((arrived - 0.5) * 0.8 + along * 2.4);
+        sweep = clamp((along - 0.32) / 0.5);
+        fill = clamp(along * 1.35);
+      } else {
+        const twinRect = twin.getBoundingClientRect();
+        const inkRect = inkFill.getBoundingClientRect();
+        const along = clamp((vh * 0.95 - twinRect.top) / (vh * 0.85));
+        build = clamp(along * 2);
+        sweep = clamp((along - 0.4) / 0.4);
+        fill = clamp((vh * 0.85 - inkRect.top) / (vh * 0.35 + inkRect.height));
+      }
+      twin.style.setProperty('--b', ease('build', build).toFixed(4));
+      twin.style.setProperty('--sweep', ease('sweep', sweep).toFixed(4));
+      inkFill.style.setProperty('--fill', ease('ink', fill).toFixed(4));
+    }
+
+    if (skillsScene && skillsPin && skillGroups.length) {
+      const sceneRect = skillsScene.getBoundingClientRect();
+      let track = 0;
+      if (pinned.matches) {
+        const steps = skillGroups.length - 1;
+        track = ease('track', restAtSteps(clamp((pinProgress(sceneRect, skillsPin) - 0.08) / 0.84) * steps, steps));
+      }
+      skillsPin.style.setProperty('--t', track.toFixed(4));
+      skillGroups.forEach((group, index) => {
+        let settled;
+        if (!pinned.matches) {
+          settled = clamp((vh - group.getBoundingClientRect().top) / (vh * 0.6));
+        } else if (index === 0) {
+          settled = clamp(((vh - sceneRect.top) / (vh - headerHeight) - 0.35) / 0.65);
+        } else {
+          settled = clamp(1.15 - (index - track) * 1.15);
+        }
+        group.style.setProperty('--s', ease(`skills-${index}`, settled).toFixed(4));
+      });
+    }
+
+    if (contact && contactEmblem) {
+      const rect = contact.getBoundingClientRect();
+      const arrived = clamp((vh - rect.top) / Math.min(vh, rect.height));
+      const apart = ease('contact', 1 - clamp((arrived - 0.3) / 0.6));
+      contactEmblem.style.setProperty('--e', apart.toFixed(4));
+    }
+
+    const after = Array.from(values.values());
+    const moving = after.some((value, index) => value !== before[index]);
+    if (moving || now - introStart < introLength) schedule();
+  };
+
+  const schedule = () => {
+    if (!frame) frame = window.requestAnimationFrame(render);
+  };
+
+  measure();
+  schedule();
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', () => {
+    measure();
+    schedule();
+  }, { passive: true });
+  window.addEventListener('load', () => {
+    measure();
+    schedule();
+  }, { passive: true });
+}
+
 function setupCopyEmail() {
   const button = document.querySelector('[data-copy-email]');
   if (!button) return;
@@ -1226,9 +1311,9 @@ function setupCommandPalette() {
     const d = getCurrentDictionary();
     return [
       { group: d['cmd.group.nav'], label: d['nav.home'], meta: '#home', keywords: 'inicio home topo top', run: () => document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' }) },
+      { group: d['cmd.group.nav'], label: d['nav.projects'], meta: '#projetos', keywords: 'projetos projects portfolio', run: () => document.getElementById('projetos')?.scrollIntoView({ behavior: 'smooth' }) },
       { group: d['cmd.group.nav'], label: d['nav.about'], meta: '#about', keywords: 'sobre about formacao istec lnec', run: () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) },
       { group: d['cmd.group.nav'], label: d['nav.skills'], meta: '#skills', keywords: 'skills stack react angular js html css python blender c# csharp dotnet', run: () => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }) },
-      { group: d['cmd.group.nav'], label: d['nav.projects'], meta: '#projetos', keywords: 'projetos projects portfolio', run: () => document.getElementById('projetos')?.scrollIntoView({ behavior: 'smooth' }) },
       { group: d['cmd.group.nav'], label: d['nav.contacts'], meta: '#contacto', keywords: 'contactos contact email', run: () => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' }) },
 
       { group: d['cmd.group.projects'], label: 'KOMA', meta: 'Next.js · Full-Stack ↗', keywords: 'filmes series anime jogos livros games books tmdb anilist igdb postgresql nextjs drizzle biblioteca velvet cinema destaque featured', run: () => window.open('https://koma-list.vercel.app/', '_blank', 'noreferrer') },
@@ -1379,8 +1464,8 @@ function setupCommandPalette() {
 document.addEventListener('DOMContentLoaded', () => {
   setupThemeToggle();
   setupLanguageToggle();
+  setupScenes();
   setupHeaderScroll();
-  setupHeroCountUp();
   setupMenu();
   setupActiveNav();
   setupScrollProgress();

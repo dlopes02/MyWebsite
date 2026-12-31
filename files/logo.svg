@@ -1,12 +1,12 @@
 <svg viewBox="0 0 32 32" width="32" height="32" fill="none" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <linearGradient id="tabBg" x1="2" y1="2" x2="30" y2="30" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#750D37" />
-      <stop offset="100%" stop-color="#210124" />
+      <stop offset="0%" stop-color="#4A1942" />
+      <stop offset="100%" stop-color="#4A1942" />
     </linearGradient>
   </defs>
-  <rect x="1" y="1" width="30" height="30" rx="7" fill="url(#tabBg)" stroke="#B3DEC1" stroke-opacity="0.35" stroke-width="1.2" />
-  <path d="M7.5 10.2L11.2 7.2V24.8L7.5 21.8V10.2Z" fill="#FEFFFE" />
-  <path d="M13.6 7.2L25 16L13.6 24.8V20.6L19.6 16L13.6 11.4V7.2Z" fill="#E5FCF5" />
-  <path d="M14.3 14.1L16.2 16L14.3 17.9L12.4 16L14.3 14.1Z" fill="#B3DEC1" />
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="url(#tabBg)" stroke="#4A1942" stroke-width="1.2" />
+  <path d="M7.5 10.2L11.2 7.2V24.8L7.5 21.8V10.2Z" fill="#EAEAEA" />
+  <path d="M13.6 7.2L25 16L13.6 24.8V20.6L19.6 16L13.6 11.4V7.2Z" fill="#DC9CC4" />
+  <path d="M14.3 14.1L16.2 16L14.3 17.9L12.4 16L14.3 14.1Z" fill="#EAEAEA" />
 </svg>

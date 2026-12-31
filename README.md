@@ -7,10 +7,11 @@ Portefólio pessoal criado para apresentar o meu trabalho como Full-Stack Develo
 ## Visão Geral
 
 Este portefólio é um site estático e responsivo com estética editorial (*color blocking*), que inclui:
-- Hero editorial com retrato, métricas animadas, faixa de especialidades e acesso rápido ao CV e Portfólio em PDF
-- Secção *Sobre mim* com formação, experiência técnica expansível e disponibilidade
-- *Skill Set* interativo em bloco escuro de alto contraste, organizado em 3 categorias (`Frontend & UI`, `Backend, Dados & Core`, `Design, Motion & 3D`) com descrições por tecnologia
-- Projetos selecionados (15) sobre superfície de estúdio com cartões em relevo, projetos em destaque e filtros animados (`Todos`, `Web & Software`, `Multimédia`, `Design & 3D`)
+- Hero em bloco de cor com retrato em moldura, posicionamento, contacto e acesso ao CV e Portfólio em PDF
+- Secção *Sobre* com formação, experiência, localização e idiomas em lista editorial
+- Ferramentas em bloco escuro, organizadas em 3 áreas (`Frontend e UI`, `Backend e dados`, `Design, motion e 3D`), com uma descrição breve de cada uma
+- 15 projetos com um destaque principal, grelha de projetos web e grelha compacta de multimédia e design, com filtros animados e contagem (`Todos`, `Web & Software`, `Multimédia`, `Design & 3D`)
+- Cenas ligadas ao scroll na capa, no *Sobre* e nas ferramentas, desligadas com `prefers-reduced-motion`
 - Links diretos para demonstração online e código no GitHub nos projetos Web e Software
 - Modo Claro (padrão) e Modo Escuro com transição circular (View Transitions API) e proteção anti-FOUC
 - Modo bilingue Português / Inglês (com preferência guardada em `localStorage`)
@@ -20,7 +21,7 @@ Este portefólio é um site estático e responsivo com estética editorial (*col
 ## Tecnologias
 
 - **HTML5**: estrutura semântica, acessibilidade (*skip link*, `aria-pressed`, `role="dialog"`) e meta tags Open Graph
-- **CSS3**: contentor editorial centrado (`1280px`) com fundos *full-bleed*, *color blocking* em tema claro/escuro, animações de entrada, parallax fluido e suporte a `prefers-reduced-motion`
+- **CSS3**: contentor editorial centrado (`1360px`) com fundos *full-bleed*, *color blocking* em tema claro/escuro, parallax subtil e suporte a `prefers-reduced-motion`
 - **JavaScript (Vanilla)**: alternador de idioma PT/EN, alternador de tema claro/escuro, *Command Palette* (`Ctrl+K`), *sliding pills* na navegação e filtros, filtros FLIP de projetos, modal de imagem, controlo de vídeos e cópia rápida de email
 
 ## Estrutura do Projeto
