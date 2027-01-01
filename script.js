@@ -1294,6 +1294,7 @@ function setupCommandPalette() {
   let activeIndex = 0;
   let visibleCommands = [];
   let previousFocus = null;
+  let feedbackTimer;
 
   const normalize = (str) =>
     str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -1304,7 +1305,10 @@ function setupCommandPalette() {
       allFilterBtn.click();
     }
     const heading = document.querySelector(`.project-card [data-i18n="${i18nTitleKey}"]`);
-    heading?.closest('.project-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const card = heading?.closest('.project-card');
+    // Drop the FLIP offset left by the filter reset, otherwise the scroll targets the card's old position
+    card?.style.removeProperty('transform');
+    card?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   const buildCommands = () => {
@@ -1334,7 +1338,7 @@ function setupCommandPalette() {
 
       { group: d['cmd.group.actions'], label: d['cmd.action.cv'], meta: 'PDF', keywords: 'cv curriculo resume download', run: () => { const a = document.createElement('a'); a.href = 'files/David_Lopes_CV.pdf'; a.download = ''; a.click(); } },
       { group: d['cmd.group.actions'], label: d['cmd.action.portfolio'], meta: 'PDF', keywords: 'portfolio pdf download', run: () => { const a = document.createElement('a'); a.href = 'files/David_Lopes_Portfolio.pdf'; a.download = ''; a.click(); } },
-      { group: d['cmd.group.actions'], label: d['cmd.action.copyEmail'], meta: 'Email', keywords: 'copiar copy email gmail', run: () => document.querySelector('[data-copy-email]')?.click() },
+      { group: d['cmd.group.actions'], label: d['cmd.action.copyEmail'], meta: 'Email', keywords: 'copiar copy email gmail', feedback: d['contact.copied'], run: () => document.querySelector('[data-copy-email]')?.click() },
       { group: d['cmd.group.actions'], label: d['cmd.action.lang'], meta: 'PT / EN', keywords: 'idioma language portugues english', run: () => document.querySelector('[data-lang-toggle]')?.click() },
       { group: d['cmd.group.actions'], label: isDarkTheme() ? d['cmd.action.themeToLight'] : d['cmd.action.themeToDark'], meta: isDarkTheme() ? 'Light' : 'Dark', keywords: 'tema theme escuro claro dark light mode', run: () => document.querySelector('[data-theme-toggle]')?.click() },
       { group: d['cmd.group.actions'], label: d['cmd.action.github'], meta: 'GitHub ↗', keywords: 'github codigo code repo', run: () => window.open('https://github.com/dlopes02', '_blank', 'noreferrer') },
@@ -1343,11 +1347,13 @@ function setupCommandPalette() {
   };
 
   const renderList = (query = '') => {
-    const q = normalize(query.trim());
+    clearTimeout(feedbackTimer);
+    const words = normalize(query).split(/\s+/).filter(Boolean);
     const allCommands = buildCommands();
-    visibleCommands = q
-      ? allCommands.filter((cmd) => normalize(`${cmd.label} ${cmd.group} ${cmd.meta} ${cmd.keywords}`).includes(q))
-      : allCommands;
+    visibleCommands = allCommands.filter((cmd) => {
+      const text = normalize(`${cmd.label} ${cmd.group} ${cmd.meta} ${cmd.keywords}`);
+      return words.every((word) => text.includes(word));
+    });
 
     activeIndex = 0;
     list.innerHTML = '';
@@ -1403,6 +1409,7 @@ function setupCommandPalette() {
   };
 
   const closePalette = () => {
+    clearTimeout(feedbackTimer);
     backdrop.hidden = true;
     updateBodyScrollLock();
     input.value = '';
@@ -1420,6 +1427,15 @@ function setupCommandPalette() {
   const executeCommand = (index) => {
     const cmd = visibleCommands[index];
     if (!cmd) return;
+    if (cmd.feedback) {
+      // Nothing else on screen changes, so confirm in the list before closing
+      cmd.run();
+      const label = list.querySelector(`[data-cmd-index="${index}"] span`);
+      if (label) label.textContent = cmd.feedback;
+      clearTimeout(feedbackTimer);
+      feedbackTimer = window.setTimeout(closePalette, 1200);
+      return;
+    }
     closePalette();
     cmd.run();
   };
