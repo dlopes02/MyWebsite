@@ -575,6 +575,7 @@ html.theme-transitioning :is(body, .site-header, .section) {
   stroke: var(--tint);
   stroke-width: 0.045;
   opacity: calc(var(--e, 0) * 0.85);
+  pointer-events: none;
 }
 
 .emblem-guides rect {
