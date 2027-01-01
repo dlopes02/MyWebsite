@@ -74,7 +74,7 @@ Não é preciso instalar dependências. O site funciona como uma página estáti
 ## Contactos
 
 - **Website:** https://davidjplopes.vercel.app/
-- **LinkedIn:** https://www.linkedin.com/in/david-lopes-774a16228/
+- **LinkedIn:** https://www.linkedin.com/in/davidjplopes
 - **GitHub:** https://github.com/dlopes02
 - **Email:** `davidjplopes@gmail.com`
 

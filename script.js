@@ -1352,7 +1352,7 @@ function setupCommandPalette() {
       { group: d['cmd.group.actions'], label: d['cmd.action.lang'], meta: 'PT / EN', keywords: 'idioma language portugues english', run: () => document.querySelector('[data-lang-toggle]')?.click() },
       { group: d['cmd.group.actions'], label: isDarkTheme() ? d['cmd.action.themeToLight'] : d['cmd.action.themeToDark'], meta: isDarkTheme() ? 'Light' : 'Dark', keywords: 'tema theme escuro claro dark light mode', run: () => document.querySelector('[data-theme-toggle]')?.click() },
       { group: d['cmd.group.actions'], label: d['cmd.action.github'], meta: 'GitHub ↗', keywords: 'github codigo code repo', run: () => followLink('https://github.com/dlopes02', { target: '_blank', rel: 'noreferrer' }) },
-      { group: d['cmd.group.actions'], label: d['cmd.action.linkedin'], meta: 'LinkedIn ↗', keywords: 'linkedin perfil profile', run: () => followLink('https://www.linkedin.com/in/david-lopes-774a16228/', { target: '_blank', rel: 'noreferrer' }) }
+      { group: d['cmd.group.actions'], label: d['cmd.action.linkedin'], meta: 'LinkedIn ↗', keywords: 'linkedin perfil profile', run: () => followLink('https://www.linkedin.com/in/davidjplopes', { target: '_blank', rel: 'noreferrer' }) }
     ];
   };
 
