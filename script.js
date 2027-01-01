@@ -1299,6 +1299,16 @@ function setupCommandPalette() {
   const normalize = (str) =>
     str.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
+  // Real links behave like the ones on the page, while window.open can be stopped by popup blockers
+  const followLink = (href, attributes = {}) => {
+    const link = document.createElement('a');
+    Object.assign(link, { href, ...attributes });
+    link.hidden = true;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  };
+
   const scrollToProject = (i18nTitleKey) => {
     const allFilterBtn = document.querySelector('.project-filters [data-project-filter="all"]');
     if (allFilterBtn && !allFilterBtn.classList.contains('active')) {
@@ -1314,19 +1324,19 @@ function setupCommandPalette() {
   const buildCommands = () => {
     const d = getCurrentDictionary();
     return [
-      { group: d['cmd.group.nav'], label: d['nav.home'], meta: '#home', keywords: 'inicio home topo top', run: () => document.getElementById('home')?.scrollIntoView({ behavior: 'smooth' }) },
-      { group: d['cmd.group.nav'], label: d['nav.projects'], meta: '#projetos', keywords: 'projetos projects portfolio', run: () => document.getElementById('projetos')?.scrollIntoView({ behavior: 'smooth' }) },
-      { group: d['cmd.group.nav'], label: d['nav.about'], meta: '#about', keywords: 'sobre about formacao istec lnec', run: () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) },
-      { group: d['cmd.group.nav'], label: d['nav.skills'], meta: '#skills', keywords: 'skills stack react angular js html css python blender c# csharp dotnet', run: () => document.getElementById('skills')?.scrollIntoView({ behavior: 'smooth' }) },
-      { group: d['cmd.group.nav'], label: d['nav.contacts'], meta: '#contacto', keywords: 'contactos contact email', run: () => document.getElementById('contacto')?.scrollIntoView({ behavior: 'smooth' }) },
+      { group: d['cmd.group.nav'], label: d['nav.home'], meta: '#home', keywords: 'inicio home topo top', run: () => followLink('#home') },
+      { group: d['cmd.group.nav'], label: d['nav.projects'], meta: '#projetos', keywords: 'projetos projects portfolio', run: () => followLink('#projetos') },
+      { group: d['cmd.group.nav'], label: d['nav.about'], meta: '#about', keywords: 'sobre about formacao istec lnec', run: () => followLink('#about') },
+      { group: d['cmd.group.nav'], label: d['nav.skills'], meta: '#skills', keywords: 'skills stack react angular js html css python blender c# csharp dotnet', run: () => followLink('#skills') },
+      { group: d['cmd.group.nav'], label: d['nav.contacts'], meta: '#contacto', keywords: 'contactos contact email', run: () => followLink('#contacto') },
 
-      { group: d['cmd.group.projects'], label: 'KOMA', meta: 'Next.js · Full-Stack ↗', keywords: 'filmes series anime jogos livros games books tmdb anilist igdb postgresql nextjs drizzle biblioteca velvet cinema destaque featured', run: () => window.open('https://koma-list.vercel.app/', '_blank', 'noreferrer') },
-      { group: d['cmd.group.projects'], label: 'v.graphiks', meta: 'Web Design ↗', keywords: 'branding identidade visual destaque featured', run: () => window.open('https://v-graphiks2.vercel.app/', '_blank', 'noreferrer') },
-      { group: d['cmd.group.projects'], label: 'Vaultex', meta: 'PWA · Web App ↗', keywords: 'financas finance pwa offline app javascript', run: () => window.open('https://dlopes02.github.io/Vaultex/', '_blank', 'noreferrer') },
-      { group: d['cmd.group.projects'], label: 'ArcSight', meta: 'React · 3D ↗', keywords: 'fps sensitivity aim arena threejs typescript webgl react valorant cs2', run: () => window.open('https://dlopes02.github.io/ArcSight/', '_blank', 'noreferrer') },
-      { group: d['cmd.group.projects'], label: 'FutureFrame', meta: 'C# · GPU ↗', keywords: 'upscaling fsr nis frame generation optical flow direct3d hlsl windows csharp dotnet', run: () => window.open('https://github.com/dlopes02/FutureFrame', '_blank', 'noreferrer') },
-      { group: d['cmd.group.projects'], label: 'Noir Detail', meta: 'Web · Branding ↗', keywords: 'detailing auto moto branding ui ux estimador precos whatsapp', run: () => window.open('https://dlopes02.github.io/NoirDetail/', '_blank', 'noreferrer') },
-      { group: d['cmd.group.projects'], label: 'JavaDex', meta: 'Web ↗', keywords: 'java python c javascript estudo flashcards quizzes', run: () => window.open('https://dlopes02.github.io/javadex/', '_blank', 'noreferrer') },
+      { group: d['cmd.group.projects'], label: 'KOMA', meta: 'Next.js · Full-Stack ↗', keywords: 'filmes series anime jogos livros games books tmdb anilist igdb postgresql nextjs drizzle biblioteca velvet cinema destaque featured', run: () => followLink('https://koma-list.vercel.app/', { target: '_blank', rel: 'noreferrer' }) },
+      { group: d['cmd.group.projects'], label: 'v.graphiks', meta: 'Web Design ↗', keywords: 'branding identidade visual destaque featured', run: () => followLink('https://v-graphiks2.vercel.app/', { target: '_blank', rel: 'noreferrer' }) },
+      { group: d['cmd.group.projects'], label: 'Vaultex', meta: 'PWA · Web App ↗', keywords: 'financas finance pwa offline app javascript', run: () => followLink('https://dlopes02.github.io/Vaultex/', { target: '_blank', rel: 'noreferrer' }) },
+      { group: d['cmd.group.projects'], label: 'ArcSight', meta: 'React · 3D ↗', keywords: 'fps sensitivity aim arena threejs typescript webgl react valorant cs2', run: () => followLink('https://dlopes02.github.io/ArcSight/', { target: '_blank', rel: 'noreferrer' }) },
+      { group: d['cmd.group.projects'], label: 'FutureFrame', meta: 'C# · GPU ↗', keywords: 'upscaling fsr nis frame generation optical flow direct3d hlsl windows csharp dotnet', run: () => followLink('https://github.com/dlopes02/FutureFrame', { target: '_blank', rel: 'noreferrer' }) },
+      { group: d['cmd.group.projects'], label: 'Noir Detail', meta: 'Web · Branding ↗', keywords: 'detailing auto moto branding ui ux estimador precos whatsapp', run: () => followLink('https://dlopes02.github.io/NoirDetail/', { target: '_blank', rel: 'noreferrer' }) },
+      { group: d['cmd.group.projects'], label: 'JavaDex', meta: 'Web ↗', keywords: 'java python c javascript estudo flashcards quizzes', run: () => followLink('https://dlopes02.github.io/javadex/', { target: '_blank', rel: 'noreferrer' }) },
       { group: d['cmd.group.projects'], label: d['projects.kinetic.title'], meta: 'Motion', keywords: 'after effects animacao tipografia video', run: () => scrollToProject('projects.kinetic.title') },
       { group: d['cmd.group.projects'], label: d['projects.lowerThird.title'], meta: 'Motion', keywords: 'after effects video grafismo', run: () => scrollToProject('projects.lowerThird.title') },
       { group: d['cmd.group.projects'], label: d['projects.mobile.title'], meta: 'Video', keywords: 'mobile ad promo vertical redes sociais', run: () => scrollToProject('projects.mobile.title') },
@@ -1334,15 +1344,15 @@ function setupCommandPalette() {
       { group: d['cmd.group.projects'], label: d['projects.logo.title'], meta: 'Motion', keywords: 'logo animado tw teamwork after effects branding', run: () => scrollToProject('projects.logo.title') },
       { group: d['cmd.group.projects'], label: d['projects.banner.title'], meta: 'Design', keywords: 'banner promocional tw photoshop branding', run: () => scrollToProject('projects.banner.title') },
       { group: d['cmd.group.projects'], label: d['projects.cube.title'], meta: '3D', keywords: 'cubo rubik 3d blender render', run: () => scrollToProject('projects.cube.title') },
-      { group: d['cmd.group.projects'], label: d['projects.report.title'], meta: 'PDF ↗', keywords: 'brand book tw teamwork identidade', run: () => window.open('files/Brand_Book.pdf', '_blank', 'noreferrer') },
+      { group: d['cmd.group.projects'], label: d['projects.report.title'], meta: 'PDF ↗', keywords: 'brand book tw teamwork identidade', run: () => followLink('files/Brand_Book.pdf', { target: '_blank', rel: 'noreferrer' }) },
 
-      { group: d['cmd.group.actions'], label: d['cmd.action.cv'], meta: 'PDF', keywords: 'cv curriculo resume download', run: () => { const a = document.createElement('a'); a.href = 'files/David_Lopes_CV.pdf'; a.download = ''; a.click(); } },
-      { group: d['cmd.group.actions'], label: d['cmd.action.portfolio'], meta: 'PDF', keywords: 'portfolio pdf download', run: () => { const a = document.createElement('a'); a.href = 'files/David_Lopes_Portfolio.pdf'; a.download = ''; a.click(); } },
+      { group: d['cmd.group.actions'], label: d['cmd.action.cv'], meta: 'PDF', keywords: 'cv curriculo resume download', run: () => followLink('files/David_Lopes_CV.pdf', { download: '' }) },
+      { group: d['cmd.group.actions'], label: d['cmd.action.portfolio'], meta: 'PDF', keywords: 'portfolio pdf download', run: () => followLink('files/David_Lopes_Portfolio.pdf', { download: '' }) },
       { group: d['cmd.group.actions'], label: d['cmd.action.copyEmail'], meta: 'Email', keywords: 'copiar copy email gmail', feedback: d['contact.copied'], run: () => document.querySelector('[data-copy-email]')?.click() },
       { group: d['cmd.group.actions'], label: d['cmd.action.lang'], meta: 'PT / EN', keywords: 'idioma language portugues english', run: () => document.querySelector('[data-lang-toggle]')?.click() },
       { group: d['cmd.group.actions'], label: isDarkTheme() ? d['cmd.action.themeToLight'] : d['cmd.action.themeToDark'], meta: isDarkTheme() ? 'Light' : 'Dark', keywords: 'tema theme escuro claro dark light mode', run: () => document.querySelector('[data-theme-toggle]')?.click() },
-      { group: d['cmd.group.actions'], label: d['cmd.action.github'], meta: 'GitHub ↗', keywords: 'github codigo code repo', run: () => window.open('https://github.com/dlopes02', '_blank', 'noreferrer') },
-      { group: d['cmd.group.actions'], label: d['cmd.action.linkedin'], meta: 'LinkedIn ↗', keywords: 'linkedin perfil profile', run: () => window.open('https://www.linkedin.com/in/david-lopes-774a16228/', '_blank', 'noreferrer') }
+      { group: d['cmd.group.actions'], label: d['cmd.action.github'], meta: 'GitHub ↗', keywords: 'github codigo code repo', run: () => followLink('https://github.com/dlopes02', { target: '_blank', rel: 'noreferrer' }) },
+      { group: d['cmd.group.actions'], label: d['cmd.action.linkedin'], meta: 'LinkedIn ↗', keywords: 'linkedin perfil profile', run: () => followLink('https://www.linkedin.com/in/david-lopes-774a16228/', { target: '_blank', rel: 'noreferrer' }) }
     ];
   };
 
@@ -1413,7 +1423,7 @@ function setupCommandPalette() {
     backdrop.hidden = true;
     updateBodyScrollLock();
     input.value = '';
-    previousFocus?.focus();
+    previousFocus?.focus({ preventScroll: true });
   };
 
   const openPalette = () => {
